@@ -64,10 +64,15 @@ test('two Firebase clients receive message live without refresh',async()=>{
   assert.equal((await result).home,'311A');
 });
 test('product publication syncs to second client with valid owner and price',async()=>{
-  const product={ownerUid:'one',ownerName:'Vecino Uno',home:'311A',name:'Pan',priceCLP:1500,createdAt:serverTimestamp()};
+  const product={ownerUid:'one',ownerName:'Vecino Uno',home:'311A',name:'Pan',priceCLP:1500,status:'available',createdAt:serverTimestamp()};
   await assertSucceeds(set(ref(db('one'),path+'products/p1'),product));
   assert.equal((await get(feed('two','products'))).child('p1/priceCLP').val(),1500);
-  for(const patch of [{priceCLP:-1},{priceCLP:1.5},{priceCLP:1000000001},{name:''},{ownerUid:'two'},{ownerName:'Falso'}])
+  await assertFails(update(ref(db('two'),path+'products/p1'),{status:'sold'}));
+  await assertSucceeds(update(ref(db('one'),path+'products/p1'),{status:'sold'}));
+  await assert.equal((await get(feed('two','products'))).child('p1/status').val(),'sold');
+  await assertFails(update(ref(db('one'),path+'products/p1'),{status:'available'}));
+  await assertFails(update(ref(db('one'),path+'products/p1'),{priceCLP:1}));
+  for(const patch of [{priceCLP:-1},{priceCLP:1.5},{priceCLP:1000000001},{name:''},{ownerUid:'two'},{ownerName:'Falso'},{status:'invalid'}])
     await assertFails(set(ref(db('one'),path+'products/p2'),{...product,...patch}));
 });
 test('unauthenticated and foreign community access is denied for every feed',async()=>{
