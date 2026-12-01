@@ -1,9 +1,11 @@
 name: Verify Android and Firebase
 on:
-  push:
-    branches: ['ev5/mvp', 'feat/chat-autonomous-*']
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -38,9 +40,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android 35 from runner SDK
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build, unit tests and lint
         run: |
           chmod +x gradlew
