@@ -89,8 +89,8 @@
             "createdAt"
           ],
           "$id": {
-            ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && !data.exists() && newData.exists()",
-            ".validate": "newData.hasChildren([\"ownerUid\", \"ownerName\", \"home\", \"name\", \"priceCLP\", \"createdAt\"])",
+            ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && ((!data.exists() && newData.exists()) || (data.exists() && newData.exists() && data.child('ownerUid').val() == auth.uid && data.child('status').val() == 'available' && newData.child('status').val() == 'sold' && newData.child('ownerUid').val() == data.child('ownerUid').val() && newData.child('ownerName').val() == data.child('ownerName').val() && newData.child('home').val() == data.child('home').val() && newData.child('name').val() == data.child('name').val() && newData.child('priceCLP').val() == data.child('priceCLP').val() && newData.child('createdAt').val() == data.child('createdAt').val()))",
+            ".validate": "newData.hasChildren(['ownerUid','ownerName','home','name','priceCLP','createdAt','status'])",
             "ownerUid": {
               ".validate": "newData.val() == auth.uid"
             },
@@ -111,6 +111,9 @@
             },
             "$other": {
               ".validate": false
+            },
+            "status": {
+              ".validate": "newData.val() == 'available' || newData.val() == 'sold'"
             }
           }
         }
