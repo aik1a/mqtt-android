@@ -90,7 +90,8 @@ try {
     console.log('Local MQTT broker stopped'); process.exit(0);
   }
   if(command==='status') {
-    console.log(present()?'Local TLS broker running on 127.0.0.1:8883':'Local MQTT broker not running');
+    if(!present()) throw new Error('Broker is not running; see docker logs '+container);
+    console.log('Local TLS broker running on 127.0.0.1:8883');
     process.exit(0);
   }
   prepare();
@@ -106,6 +107,11 @@ try {
     docker(['run','-d','--name',container,'-p','127.0.0.1:8883:8883',
       '-v',config+':/mosquitto/config:ro','eclipse-mosquitto:2',
       'mosquitto','-c','/mosquitto/config/mosquitto.conf']);
+  }
+  await new Promise(resolve=>setTimeout(resolve,1200));
+  if(!present()) {
+    const logs=docker(['logs',container],true);
+    throw new Error('Broker terminated after startup. Container logs: '+logs.slice(-3000));
   }
   console.log('Broker URL in Android emulators: ssl://10.0.2.2:8883');
   console.log('Android test CA certificate: '+join(config,'ca.crt'));
