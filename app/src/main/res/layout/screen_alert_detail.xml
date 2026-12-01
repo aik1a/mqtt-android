@@ -1,0 +1,11 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver a alertas" />
+        <TextView android:id="@+id/alert_detail_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:padding="12dp" />
+        <Button android:id="@+id/alert_read" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Confirmar lectura" />
+        <Button android:id="@+id/alert_attend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Marcar atendida" />
+        <Button android:id="@+id/alert_close" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cerrar incidente" />
+        <Button android:id="@+id/alert_resend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reenviar alarma con el mismo ID" />
+        <Button android:id="@+id/retry" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Actualizar detalle" />
+    </LinearLayout>
+</ScrollView>
