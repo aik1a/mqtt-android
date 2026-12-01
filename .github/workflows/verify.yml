@@ -110,6 +110,10 @@ jobs:
           else:
               raise SystemExit('Emulators unavailable after startup')
           PY
+      - name: Enable KVM acceleration for emulator
+        run: |
+          test -e /dev/kvm || { echo 'KVM unavailable on GitHub runner'; exit 1; }
+          sudo chmod 666 /dev/kvm
       - name: Run instrumented Android UI flow
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -119,6 +123,7 @@ jobs:
           profile: pixel_4
           disable-animations: true
           emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
           script: ./gradlew --no-daemon connectedEmulatorDebugAndroidTest --stacktrace
       - name: Collect instrumented test reports
         if: always()
