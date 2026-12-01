@@ -79,6 +79,10 @@ function prepare() {
   ].join('\n'));
   updateCredentials('demo-neighbor');
   updateCredentials('demo-admin');
+  // The password CLI may create a root-owned 0600 file inside Docker.
+  // Apply permissions from another root container; the host user may not own it.
+  docker(['run','--rm','-v',config+':/work','alpine:3.20','sh','-ec',
+    'chmod 644 /work/passwords /work/acl /work/server.crt /work/server.key /work/mosquitto.conf']);
 }
 const command=process.argv[2]||'start';
 try {
@@ -98,6 +102,7 @@ try {
   if(command==='add-user') {
     const uid=process.argv[3];
     updateCredentials(uid);
+    docker(['run','--rm','-v',config+':/work','alpine:3.20','sh','-ec','chmod 644 /work/passwords']);
     if(present()) docker(['restart',container]);
     console.log('Created local MQTT identity for UID '+uid+'. Read credentials from '+credentialsFile);
     process.exit(0);
