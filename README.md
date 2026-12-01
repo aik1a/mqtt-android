@@ -70,3 +70,17 @@ La rama de trabajo del PR #1 incluye un cliente MQTT con TLS/QoS1, registro de i
 - [Verificación GitHub Actions](.github/workflows/verify.yml): Gradle, lint, tests Node y reglas Firebase.
 
 Para producción, además de `google-services.json` y el backend de FCM ya explicados, configurar un broker accesible por `ssl://HOST:8883` con certificado de confianza y credenciales individuales por usuario, publicando solo en su UID y suscribiéndose a alertas de su comunidad. El campo de contraseña de MQTT es temporal y no se almacena. El servicio MQTT corre asociado a la actividad: Android en segundo plano o cerrado puede suspenderlo; **no se garantiza avisar a todos en cualquier estado**.
+
+## Laboratorio autónomo de integración (Windows)
+
+Guía: [Firebase Emulator Suite + dos Android + broker MQTT TLS local](docs/LAB_LOCAL_FIREBASE_MQTT.md).
+
+Desde la raíz del repo, con Docker Desktop y Node 20+:
+
+    node scripts/local-mqtt.mjs start
+
+Los certificados, usuarios y contraseñas locales se generan solo en la carpeta ignorada .local-mqtt. Para el proyecto Firebase existente mqtt-45087, guardar el google-services.json original en app/ y ejecutar:
+
+    node scripts/check-firebase-config.mjs
+
+**Diferencia de entornos:** emulatorDebug usa demo-comunidad y no entrega FCM real; productionDebug requiere mqtt-45087 y configuración externa. No confundir los tests sintéticos aprobados de CI con una prueba de recepción real en un Android.
