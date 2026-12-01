@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 TMP=$(mktemp -d)
-chmod 755 "$TMP" # required to read broker config after privilege drop
+BROKER_DIR="/etc/mosquitto/community-ci-${GITHUB_RUN_ID:-local}"
 BROKER_PID=""
 SUB_PID=""
 cleanup() {
   if [[ -n "$SUB_PID" ]]; then kill "$SUB_PID" 2>/dev/null || :; fi
-  if [[ -n "$BROKER_PID" ]]; then kill "$BROKER_PID" 2>/dev/null || :; fi
+  if [[ -n "$BROKER_PID" ]]; then sudo kill "$BROKER_PID" 2>/dev/null || :; fi
+  sudo rm -rf "$BROKER_DIR"
   rm -rf "$TMP"
 }
 trap cleanup EXIT
@@ -26,21 +27,28 @@ user foreign
 topic write comunidades/otra/alertas/foreign
 topic read comunidades/otra/alertas/+
 ACL
+# Ubuntu's Mosquitto AppArmor profile restricts config/cert paths to /etc/mosquitto.
+sudo mkdir -p "$BROKER_DIR"
+sudo cp passwords acl server.crt server.key "$BROKER_DIR/"
+sudo chown -R mosquitto:mosquitto "$BROKER_DIR"
+sudo chmod 750 "$BROKER_DIR"
 cat >mosquitto.conf <<CONF
-user $(id -un)
+user mosquitto
 listener 18883 127.0.0.1
 allow_anonymous false
-password_file $TMP/passwords
-acl_file $TMP/acl
-certfile $TMP/server.crt
-keyfile $TMP/server.key
+password_file $BROKER_DIR/passwords
+acl_file $BROKER_DIR/acl
+certfile $BROKER_DIR/server.crt
+keyfile $BROKER_DIR/server.key
 persistence false
-log_dest file $TMP/broker.log
+log_dest stdout
 CONF
-mosquitto -c "$TMP/mosquitto.conf" &
+sudo cp mosquitto.conf "$BROKER_DIR/mosquitto.conf"
+sudo chmod 644 "$BROKER_DIR/mosquitto.conf"
+sudo mosquitto -c "$BROKER_DIR/mosquitto.conf" -v &
 BROKER_PID=$!
 sleep 2
-kill -0 "$BROKER_PID" || { cat broker.log; exit 1; }
+sudo kill -0 "$BROKER_PID" || { echo 'Broker did not start' >&2; exit 1; }
 A=(-h localhost -p 18883 --cafile server.crt -u resident_a -P Only-For-Local-Test-A)
 B=(-h localhost -p 18883 --cafile server.crt -u resident_b -P Only-For-Local-Test-B)
 C=(-h localhost -p 18883 --cafile server.crt -u foreign -P Only-For-Local-Test-C)
