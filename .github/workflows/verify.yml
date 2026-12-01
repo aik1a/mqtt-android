@@ -72,3 +72,60 @@ jobs:
           sudo apt-get install -y mosquitto mosquitto-clients openssl
       - name: Test TLS, QoS 1 and broker topic ACL with two clients
         run: bash scripts/test_mqtt_tls_acl.sh
+
+  android_instrumentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install Firebase emulators
+        working-directory: backend
+        run: npm ci
+      - name: Start Firebase Auth and RTDB emulators
+        run: |
+          cd backend
+          nohup npx firebase emulators:start --project demo-comunidad --config ../firebase.json --only auth,database > "$RUNNER_TEMP/firebase.log" 2>&1 &
+          python3 - <<'PY'
+          import socket,time
+          for i in range(75):
+              try:
+                  for port in (9099,9000):
+                      sock=socket.create_connection(('127.0.0.1',port),timeout=1)
+                      sock.close()
+                  print('Firebase emulators ready')
+                  break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Emulators unavailable after startup')
+          PY
+      - name: Run instrumented Android UI flow
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          emulator-boot-timeout: 600
+          script: ./gradlew --no-daemon connectedEmulatorDebugAndroidTest --stacktrace
+      - name: Collect instrumented test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-device-test-results
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            app/build/reports/androidTests/
+            app/build/outputs/androidTest-results/
+            app/build/outputs/logs/
