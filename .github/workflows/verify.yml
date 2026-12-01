@@ -76,6 +76,14 @@ jobs:
           sudo apt-get install -y mosquitto mosquitto-clients openssl
       - name: Test TLS, QoS 1 and broker topic ACL with two clients
         run: bash scripts/test_mqtt_tls_acl.sh
+      - name: Smoke test local broker launcher
+        run: |
+          node scripts/local-mqtt.mjs start
+          node scripts/local-mqtt.mjs status
+          node scripts/local-mqtt.mjs stop
+      - name: Cleanup local broker
+        if: always()
+        run: node scripts/local-mqtt.mjs stop || true
 
   android_instrumentation:
     runs-on: ubuntu-latest
