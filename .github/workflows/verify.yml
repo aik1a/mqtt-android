@@ -44,7 +44,9 @@ jobs:
           java-version: '17'
       - name: Install Android 35 from runner SDK
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          SDKMANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -path '*/bin/sdkmanager' -print -quit)
+          test -n "$SDKMANAGER"
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build, unit tests and lint
         run: |
           chmod +x gradlew
