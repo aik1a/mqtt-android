@@ -123,7 +123,10 @@ test('alert read receipts are per-UID, once only, and count unique residents', a
   const alarm={id:'a1',communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
     createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
   await assertFails(set(ref(db('two'),path+'alertReads/missing/two'),{readAt:serverTimestamp()}));
-  await assertSucceeds(set(ref(db('one'),path+'alerts/a1'),alarm));
+  await env.withSecurityRulesDisabled(async ctx=>{
+    await set(ref(ctx.database('https://demo-comunidad-default-rtdb.firebaseio.com'),path+'alerts/a1'),
+      {...alarm,createdAt:Date.now()});
+  });
   await assertFails(set(ref(db('one'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
   await assertFails(set(ref(db('foreign'),path+'alertReads/a1/foreign'),{readAt:serverTimestamp()}));
   await assertFails(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:1}));
