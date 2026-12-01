@@ -1,0 +1,97 @@
+# Laboratorio local — Comunidad Conectada, Firebase y MQTT
+
+**Alcance:** pruebas en dos emuladores Android sin usar ni modificar Firebase real. Proyecto de prueba: demo-comunidad. Proyecto existente del estudiante: mqtt-45087.
+
+## 1. Preparación Windows (Node 20+, JDK 17, Android Studio y Docker Desktop)
+
+Usar la rama feat/chat-autonomous-20261201. Encender Docker Desktop.
+
+Terminal 1, desde backend:
+
+    npm ci
+    npx firebase emulators:start --project demo-comunidad --config ../firebase.json --only auth,database
+
+Terminal 2, desde backend (PowerShell):
+
+    $env:FIREBASE_AUTH_EMULATOR_HOST="127.0.0.1:9099"
+    $env:FIREBASE_DATABASE_EMULATOR_HOST="127.0.0.1:9000"
+    node seed-emulator.js
+
+Crea dos identidades ficticias:
+
+- demo-neighbor@example.test, UID demo-neighbor, rol neighbor
+- demo-admin@example.test, UID demo-admin, rol admin
+
+Las claves de inicio de sesión quedan en backend/.emulator-data/credentials.json, ignorado por Git.
+
+Terminal 3, desde la raíz:
+
+    node scripts/local-mqtt.mjs start
+
+El comando crea una CA temporal (30 días), certificados, ACL por UID y broker TLS Mosquitto en Docker. Solo escucha en el host local; Android Emulator lo ve como ssl://10.0.2.2:8883. Las contraseñas para demo-neighbor y demo-admin están en .local-mqtt/credentials.json. La carpeta completa está ignorada por Git. No se crea ningún broker público.
+
+## 2. Instalar la CA de prueba en ambos emuladores
+
+Copiar .local-mqtt/config/ca.crt a cada emulador:
+
+    adb devices
+    adb -s emulator-5554 push .local-mqtt/config/ca.crt /sdcard/Download/cc-mqtt-ca.crt
+    adb -s emulator-5556 push .local-mqtt/config/ca.crt /sdcard/Download/cc-mqtt-ca.crt
+
+Adaptar los seriales al resultado de adb devices. Luego en cada Android abrir Ajustes > Seguridad > Cifrado y credenciales > Instalar certificado > CA, elegir cc-mqtt-ca.crt. Android puede pedir configurar un bloqueo de pantalla.
+
+Solo el flavor emulator confía en CA de usuario. El flavor production conserva el trust store estándar. Nunca instalar la CA de pruebas en equipos de uso habitual.
+
+## 3. Compilar e instalar
+
+Desde la raíz del repositorio en PowerShell:
+
+    .\gradlew.bat assembleEmulatorDebug
+
+Instalar el APK resultante en dos emuladores (Android Studio o adb install). Ambos apuntan a la misma RTDB emulada mediante 10.0.2.2.
+
+## 4. Pruebas Android A → Android B
+
+1. Iniciar sesión con vecino en emulador A y administrador en emulador B.
+2. Abrir Alertas comunitarias. La pantalla autocompleta el UID y la URL ssl://10.0.2.2:8883.
+3. Introducir la contraseña MQTT local correspondiente a cada UID, conectar y confirmar suscripción en ambos.
+4. Desde A activar alerta; verificar nodo de alerta en RTDB y recepción/notificación en B.
+5. Desde B abrir el incidente, confirmar lectura, marcar atendida y cerrar.
+6. Verificar que hay una sola lectura por UID, y que la alerta no se duplica al reenviar el mismo ID.
+7. Cortar/restaurar red en uno de los emuladores y comprobar reconexión y resuscripción.
+8. Guardar capturas, fecha, commit, resultado real y logs. No presentar una simulación como ejecución.
+
+Broker local detenido con:
+
+    node scripts/local-mqtt.mjs stop
+
+## 5. Firebase real existente: mqtt-45087
+
+Este flujo no despliega, modifica ni factura el proyecto real.
+
+1. Guardar el google-services.json original de mqtt-45087 en app/google-services.json (ignorado por Git).
+2. Desde la raíz ejecutar:
+
+       node scripts/check-firebase-config.mjs
+       .\gradlew.bat assembleProductionDebug
+
+3. Para preflight administrativo opcional, desde backend con credenciales almacenadas solo en el PC:
+
+       $env:GOOGLE_APPLICATION_CREDENTIALS="C:\ruta\privada\service-account.json"
+       $env:FIREBASE_DATABASE_URL="https://TU-INSTANCIA.firebasedatabase.app"
+       npm run verify:production
+
+   Si hay FCM_TEST_TOKEN, se usa únicamente validateOnly: no genera una notificación real. El envío real exige el proceso npm start, Android con Google Play Services y una publicación nueva del administrador.
+4. Publicar reglas de Firebase exclusivamente después de revisar su efecto sobre datos existentes; nunca enviar service-account ni tokens por chat.
+
+## 6. Qué certifica cada prueba
+
+| Evidencia | Acredita | No acredita |
+|---|---|---|
+| 18 casos RTDB + 6 tests Node | reglas, perfiles, dispatcher con gateway FCM simulado | entrega FCM real |
+| 6 casos TLS/ACL Mosquitto CI | dos clientes sintéticos con TLS, QoS1 y permisos | dos Android reales |
+| Prueba instrumental Android | flujo visible en emulador, cuando apruebe | FCM productivo |
+| Demo 2 emuladores | funcionamiento conjunto del cliente Android + broker local | notificaciones tras force-stop |
+| Capturas real Firebase | entrega FCM en dispositivo, cuando se haga | compatibilidad con todos los Android |
+
+**Cierre académico:** completar los 14 casos obligatorios, las pruebas de usabilidad con tres participantes reales y la auditoría final; no declarar aprobadas pruebas que no se ejecutaron.
