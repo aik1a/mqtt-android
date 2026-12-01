@@ -28,6 +28,8 @@ jobs:
         working-directory: backend
         run: |
           node --check verify-production.js
+          node --check ../scripts/local-mqtt.mjs
+          node --check ../scripts/check-firebase-config.mjs
           npm test
       - name: Firebase emulator rules and integration
         working-directory: backend
