@@ -24,9 +24,11 @@ jobs:
       - name: Install dependencies
         working-directory: backend
         run: npm ci
-      - name: Unit tests
+      - name: Unit tests and production probe syntax
         working-directory: backend
-        run: npm test
+        run: |
+          node --check verify-production.js
+          npm test
       - name: Firebase emulator rules and integration
         working-directory: backend
         run: npm run test:integration
