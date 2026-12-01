@@ -184,6 +184,16 @@ public class MainActivity extends Activity {
         ArrayAdapter<String> adapter=new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,new ArrayList<>());
         ListView list=findViewById(R.id.list);list.setAdapter(adapter);
         if(kind.equals("announcements")) list.setOnItemClickListener((p,v,position,id)->detail(items.get(position).getKey()));
+        if(products) list.setOnItemClickListener((p,v,position,id)->{
+            DataSnapshot item=items.get(position);
+            if(!Objects.equals(auth.getUid(),str(item,"ownerUid"))) {note("Solo el propietario puede cambiar la disponibilidad.");return;}
+            if("sold".equals(str(item,"status"))) {note("Este producto ya está vendido.");return;}
+            new android.app.AlertDialog.Builder(this).setTitle("Disponibilidad del producto")
+                .setMessage("¿Marcar este producto como vendido?")
+                .setNegativeButton("Cancelar",null)
+                .setPositiveButton("Marcar vendido",(dialog,which)->store.markSold(profile,auth.getUid(),item.getKey())
+                    .addOnCompleteListener(this,t->note(t.isSuccessful()?"Producto marcado como vendido.":error(t.getException())))).show();
+        });
         int generation=screen;String uid=auth.getUid();
         watched=store.channel(profile.communityId,kind).orderByChild("createdAt").limitToLast(50);
         listener=new ValueEventListener() {
@@ -226,7 +236,7 @@ public class MainActivity extends Activity {
         Long date=s.child("createdAt").getValue(Long.class);
         String when=date==null?"Pendiente de servidor":DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(date));
         if(kind.equals("messages")) return str(s,"name")+" · #"+str(s,"home")+"\n"+str(s,"text")+"\n"+when;
-        if(kind.equals("products")) return str(s,"name")+" · $"+str(s,"priceCLP")+" CLP\n"+str(s,"ownerName")+" · #"+str(s,"home")+"\n"+when;
+        if(kind.equals("products")) return str(s,"name")+" · $"+str(s,"priceCLP")+" CLP\n"+str(s,"ownerName")+" · #"+str(s,"home")+"\n"+("sold".equals(str(s,"status"))?"VENDIDO":"DISPONIBLE")+" · "+when;
         return str(s,"title")+"\n"+str(s,"body")+"\n"+str(s,"authorName")+" · "+when;
     }
     private String str(DataSnapshot s,String key) {Object v=s.child(key).getValue();return v==null?"":v.toString();}
