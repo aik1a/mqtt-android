@@ -1,5 +1,7 @@
 name: Verify Android and Firebase
 on:
+  push:
+    branches: ['feat/chat-autonomous-*']
   pull_request:
   workflow_dispatch:
 
