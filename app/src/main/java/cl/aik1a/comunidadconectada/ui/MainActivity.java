@@ -255,7 +255,9 @@ public class MainActivity extends Activity {
 
     private void alerts() {
         show(R.layout.screen_alerts,"alerts");items.clear();
-        ((TextView)findViewById(R.id.alerts_title)).setText("Alertas comunitarias · últimos 50");
+        ((TextView)findViewById(R.id.alerts_title)).setText("Alertas comunitarias · últimos 50\nTu UID: "+auth.getUid());
+        ((EditText)findViewById(R.id.mqtt_username)).setText(auth.getUid());
+        if(BuildConfig.USE_EMULATORS) ((EditText)findViewById(R.id.mqtt_url)).setText("ssl://10.0.2.2:8883");
         click(R.id.back,this::home);
         click(R.id.retry,this::alerts);
         click(R.id.mqtt_connect,()->{
