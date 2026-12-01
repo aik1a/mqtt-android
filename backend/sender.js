@@ -3,7 +3,7 @@ import { getDatabase } from 'firebase-admin/database';
 import { getMessaging } from 'firebase-admin/messaging';
 import { readFile, writeFile, rename, mkdir, rmdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { recipients, validAnnouncement, envelope, deliverOne } from './delivery.js';
+import { dispatchAnnouncement } from './dispatch.js';
 
 const databaseURL = process.env.FIREBASE_DATABASE_URL;
 if (!databaseURL || !/^https:\/\/[^/]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(databaseURL))
@@ -26,24 +26,13 @@ await persist();
 let queue = Promise.resolve();
 let stopping = false;
 async function processAnnouncement(cid, id, value) {
-  const job = cid + '/' + id;
-  if (state.done[job]) return;
-  const author = (await db.ref('users/' + value.authorUid).get()).val();
-  if (!validAnnouncement(value, author, cid)) return;
-  const users = (await db.ref('users').get()).val();
-  const devices = (await db.ref('deviceTokens').get()).val();
-  for (const recipient of recipients(users, devices, cid)) {
-    const key = job + '/' + recipient.key;
-    // Membership and device ownership are checked again immediately before send.
-    const member = (await db.ref('users/' + recipient.uid).get()).val();
-    const currentDevices = (await db.ref('deviceTokens/' + recipient.uid).get()).val();
-    if (member?.communityId !== cid || !Object.values(currentDevices ?? {}).some(d => d.token === recipient.token)) continue;
-    const outcome = await deliverOne({ state: state.deliveries, key, persist,
-      send: () => getMessaging().send(envelope(cid, id, recipient.token)) });
-    if (outcome === 'uncertain') console.error('FCM outcome uncertain; inspect local state before any manual retry.');
-  }
-  state.done[job] = true;
-  await persist();
+  const result = await dispatchAnnouncement({
+    db, send: message => getMessaging().send(message),
+    cid, id, value, state, persist
+  });
+  if (result.uncertain > 0)
+    console.error('FCM outcomes uncertain:', result.uncertain,
+      '- inspect local state before any manual retry.');
 }
 const subscriptions = new Map();
 function subscribe(cid) {
