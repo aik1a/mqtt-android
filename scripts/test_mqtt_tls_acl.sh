@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 TMP=$(mktemp -d)
+chmod 755 "$TMP" # required to read broker config after privilege drop
 BROKER_PID=""
 SUB_PID=""
 cleanup() {
@@ -26,6 +27,7 @@ topic write comunidades/otra/alertas/foreign
 topic read comunidades/otra/alertas/+
 ACL
 cat >mosquitto.conf <<CONF
+user $(id -un)
 listener 18883 127.0.0.1
 allow_anonymous false
 password_file $TMP/passwords
@@ -35,7 +37,7 @@ keyfile $TMP/server.key
 persistence false
 log_dest file $TMP/broker.log
 CONF
-mosquitto -c mosquitto.conf &
+mosquitto -c "$TMP/mosquitto.conf" &
 BROKER_PID=$!
 sleep 2
 kill -0 "$BROKER_PID" || { cat broker.log; exit 1; }
