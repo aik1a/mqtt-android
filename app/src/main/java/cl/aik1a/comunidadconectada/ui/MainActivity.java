@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private DatabaseReference connection;
     private ValueEventListener connectionListener;
     private boolean active, busy;
+    private String pendingAlertWriteId;
     private int screen;
     private String page="home", feed="messages", pendingId, pendingCommunity, pendingAlertId, pendingAlertCommunity;
     private final ArrayList<DataSnapshot> items=new ArrayList<>();
@@ -267,17 +268,21 @@ public class MainActivity extends Activity {
             } catch (Exception e) {note(e instanceof IllegalArgumentException?e.getMessage():"No se pudo iniciar MQTT.");}
         });
         click(R.id.activate_alert,()->{
-            if(!mqtt.connected()) {note("Conecta primero al broker MQTT para intentar distribuir la alerta.");return;}
+            if(pendingAlertWriteId!=null) {
+                note("Ya existe una alerta pendiente. ID: "+pendingAlertWriteId);return;
+            }
             new android.app.AlertDialog.Builder(this).setTitle("Activar alerta comunitaria")
-                .setMessage("Se informará a la comunidad que solicitas ayuda. ¿Confirmas?")
+                .setMessage("Se registrará la solicitud de ayuda. Si MQTT está desconectado, podrás reenviar la misma alerta después.")
                 .setNegativeButton("Cancelar",null).setPositiveButton("Activar",(dialog,which)->{
-                    String id=UUID.randomUUID().toString(),uid=auth.getUid();
-                    running("Guardando alerta en Realtime Database…");
+                    final String id=UUID.randomUUID().toString(),uid=auth.getUid(),cid=profile.communityId,
+                        name=profile.name,home=profile.home;
+                    pendingAlertWriteId=id;
+                    note("Alerta pendiente de confirmación RTDB. ID: "+id);
                     alertStore.create(profile,uid,id).addOnCompleteListener(this,t->{
-                        busy=false;
+                        pendingAlertWriteId=null;
                         if(t.isSuccessful()) {
-                            mqtt.publish(profile.communityId,uid,id,profile.name,profile.home,System.currentTimeMillis());
-                            note("Alerta registrada. Esperando confirmación del broker MQTT…");
+                            mqtt.publish(cid,uid,id,name,home,System.currentTimeMillis());
+                            note(mqtt.connected()?"Alerta registrada; procesando MQTT…":"Alerta guardada; MQTT sin conexión. Reenvía desde el detalle.");
                         } else note(error(t.getException()));
                     });
                 }).show();
