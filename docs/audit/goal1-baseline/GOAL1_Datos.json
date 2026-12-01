@@ -1,0 +1,2088 @@
+{
+  "schema_version": "1.0",
+  "title": "GOAL 1 — Auditoría y arquitectura de Comunidad Conectada",
+  "audited_at": "2026-12-01T15:08:12.353840-03:00",
+  "timezone": "America/Santiago",
+  "scope": "Solo auditoría y arquitectura; sin implementación de los demás Goals",
+  "repository": {
+    "repository": "aik1a/mqtt-android",
+    "baseline_branch": "ev5/mvp",
+    "baseline_sha": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921",
+    "baseline_tree": "209139447a77924445423ba7c1cf55343fc9aa41",
+    "parent_sha": "a76815dbd5c364b54128e5266ee420f5866b84bf",
+    "parent_tree": "209139447a77924445423ba7c1cf55343fc9aa41",
+    "main_sha_at_clone": "c0e5abf867b467be54ff576e04a7f119d01c19a4",
+    "audit_branch": "audit/goal1-baseline",
+    "tracked_file_count": 43,
+    "tracked_files": [
+      ".gitattributes",
+      ".gitignore",
+      "README.md",
+      "app/build.gradle",
+      "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/AuthUiTest.java",
+      "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/FirebaseFlowTest.java",
+      "app/src/emulator/AndroidManifest.xml",
+      "app/src/main/AndroidManifest.xml",
+      "app/src/main/java/cl/aik1a/comunidadconectada/CommunityApp.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/auth/Validation.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/model/Profile.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java",
+      "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java",
+      "app/src/main/res/drawable/ic_notification.xml",
+      "app/src/main/res/layout/activity_main.xml",
+      "app/src/main/res/layout/screen_auth.xml",
+      "app/src/main/res/layout/screen_detail.xml",
+      "app/src/main/res/layout/screen_feed.xml",
+      "app/src/main/res/layout/screen_home.xml",
+      "app/src/main/res/layout/screen_profile.xml",
+      "app/src/main/res/layout/screen_register.xml",
+      "app/src/main/res/values/styles.xml",
+      "app/src/test/java/cl/aik1a/comunidadconectada/auth/ValidationTest.java",
+      "backend/delivery.js",
+      "backend/package-lock.json",
+      "backend/package.json",
+      "backend/seed-emulator.js",
+      "backend/sender.js",
+      "backend/test/delivery.test.js",
+      "backend/test/integration/auth.test.js",
+      "backend/test/integration/database.test.js",
+      "build.gradle",
+      "database.rules.json",
+      "firebase.json",
+      "gradle.properties",
+      "gradle/wrapper/gradle-wrapper.jar",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "gradlew.bat",
+      "settings.gradle"
+    ],
+    "application_unchanged": true,
+    "source_history": [
+      "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921 2026-11-25T17:16:43-03:00 209139447a77924445423ba7c1cf55343fc9aa41 fix: isolate emulator Firebase options from private production configuration",
+      "a76815dbd5c364b54128e5266ee420f5866b84bf 2026-11-25T17:14:46-03:00 209139447a77924445423ba7c1cf55343fc9aa41 feat: implement I1 authentication community feeds secured RTDB and trusted FCM sender",
+      "c0e5abf867b467be54ff576e04a7f119d01c19a4 2026-11-25T17:04:53-03:00 e1b5eed08f22dba451181dd7a821f6825bfbd28f chore: initialize native Android Java XML Groovy skeleton",
+      "a3e2e7a6f707f82e629643ea7b0b856f223fd3f1 2026-11-25T17:00:08-03:00 353beb7451d827c25291a437f835b1571a6eb043 chore: initialize Comunidad Conectada repository"
+    ],
+    "apk_artifacts": [
+      {
+        "path": "app/build/outputs/apk/androidTest/emulator/debug/app-emulator-debug-androidTest.apk",
+        "bytes": 577735,
+        "sha256": "10ca13ca1aafb5dfb5c3a473e70e56895ebd5144e2bddcfa3b0148d2903c649b"
+      },
+      {
+        "path": "app/build/outputs/apk/emulator/debug/app-emulator-debug.apk",
+        "bytes": 4503530,
+        "sha256": "c9d120a377c90c719ba11a5b40e414bfebb90ecca6761bf887ac5a16e4895c99"
+      },
+      {
+        "path": "app/build/outputs/apk/production/debug/app-production-debug.apk",
+        "bytes": 4503366,
+        "sha256": "ff2c76f431a69d0fa946147fe82f62b2d348d184c48c03b8759748d74c387a76"
+      }
+    ],
+    "lint": [
+      {
+        "path": "app/build/reports/lint-results-emulatorDebug.xml",
+        "errors": 0,
+        "warnings": 44,
+        "issue_counts": {
+          "GradleDependency": 5,
+          "DataExtractionRules": 1,
+          "Overdraw": 1,
+          "MissingApplicationIcon": 1,
+          "Autofill": 3,
+          "SetTextI18n": 5,
+          "HardcodedText": 28
+        }
+      },
+      {
+        "path": "app/build/reports/lint-results-productionDebug.xml",
+        "errors": 0,
+        "warnings": 44,
+        "issue_counts": {
+          "GradleDependency": 5,
+          "DataExtractionRules": 1,
+          "Overdraw": 1,
+          "MissingApplicationIcon": 1,
+          "Autofill": 3,
+          "SetTextI18n": 5,
+          "HardcodedText": 28
+        }
+      }
+    ],
+    "junit": [
+      {
+        "path": "app/build/outputs/androidTest-results/connected/debug/flavors/emulator/TEST-goal1-api35(AVD) - 15-_app-emulator.xml",
+        "name": "cl.aik1a.comunidadconectada.ui.AuthUiTest",
+        "tests": "3",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-01T18:05:08",
+        "time": "47.333",
+        "cases": [
+          "emptyLoginShowsValidation",
+          "registrationRequiresName",
+          "registerChatProductProfileLogoutAndLogin"
+        ]
+      },
+      {
+        "path": "app/build/test-results/testEmulatorDebugUnitTest/TEST-cl.aik1a.comunidadconectada.auth.ValidationTest.xml",
+        "name": "cl.aik1a.comunidadconectada.auth.ValidationTest",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "timestamp": "2026-12-01T17:35:53",
+        "time": "0.004",
+        "cases": [
+          "rejectsMissingFields",
+          "rejectsBlankAndOversizedContent",
+          "validatesProductPrices",
+          "rejectsBadEmailHomeAndShortPassword",
+          "acceptsAlphanumericHomeAndSharedHome"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Informe_Tecnico_Comunidad_Conectada_revisado.docx",
+      "sha256": "b4dd8ef43786ee4e45aee7f4986a25b6df7ef25099fd48019573f5ef1091d36e",
+      "bytes": 332047
+    },
+    {
+      "name": "Programacion en Android - EV5 - Firebase MQTT (1).docx",
+      "sha256": "f9c542af76eddc61321b333caed1a7104743b1a634be9083cedb8c9a98423b20",
+      "bytes": 5551334
+    },
+    {
+      "name": "Programacion en Android - EV5 - Firebase MQTT Rubrica (1).xlsx",
+      "sha256": "abf28b9b3c0f56619e8cb6315d3365b30805fe50a5128ba969502081c209cc6f",
+      "bytes": 112461
+    }
+  ],
+  "source_identity_limitation": "Se usaron copias locales con nombres sin los sufijos duplicados de la solicitud. read_thread devolvió attachments=[] y sin cursor anterior; no permite probar identidad binaria con los tres adjuntos originales. Comparación documental válida para estas huellas; revalidar si los originales difieren.",
+  "rubric_integrity": {
+    "sheet": "Rubrica",
+    "weights_total": 100,
+    "preexisting_cached_score": 100,
+    "preexisting_marks": "F9,F11,F13,F15,F17,F19,F21,F23,F25 y G27",
+    "inconsistency": "G27 marca Bueno (80), pero L26 es el valor constante 100, no la fórmula equivalente a los demás criterios. M30 almacena 100. Las marcas no son evidencia ni nota otorgada por esta auditoría.",
+    "awarded_grade": null
+  },
+  "checks": [
+    {
+      "id": "backend-unit",
+      "started_utc": "2026-12-01T17:31:13.538764+00:00",
+      "duration_seconds": 0.11,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "node",
+        "--test",
+        "test/delivery.test.js"
+      ],
+      "exit_code": 1,
+      "log": "backend-unit.log"
+    },
+    {
+      "id": "backend-unit-retry",
+      "started_utc": "2026-12-01T17:32:00.429111+00:00",
+      "duration_seconds": 0.61,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "node",
+        "--test",
+        "test/delivery.test.js"
+      ],
+      "exit_code": 0,
+      "log": "backend-unit-retry.log"
+    },
+    {
+      "id": "backend-install",
+      "started_utc": "2026-12-01T17:31:18.618043+00:00",
+      "duration_seconds": 63.66,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "npm.cmd",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0,
+      "log": "backend-install.log"
+    },
+    {
+      "id": "backend-integration",
+      "started_utc": "2026-12-01T17:33:19.160426+00:00",
+      "duration_seconds": 34.08,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:integration"
+      ],
+      "exit_code": 0,
+      "log": "backend-integration.log"
+    },
+    {
+      "id": "gradle-version",
+      "started_utc": "2026-12-01T17:33:54.894270+00:00",
+      "duration_seconds": 7.59,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository",
+      "command": [
+        "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\gradlew.bat",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "gradle-version.log"
+    },
+    {
+      "id": "android-baseline",
+      "started_utc": "2026-12-01T17:34:21.300618+00:00",
+      "duration_seconds": 137.81,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository",
+      "command": [
+        "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\gradlew.bat",
+        "--no-daemon",
+        "--console=plain",
+        "assembleEmulatorDebug",
+        "testEmulatorDebugUnitTest",
+        "lintEmulatorDebug"
+      ],
+      "exit_code": 0,
+      "log": "android-baseline.log"
+    },
+    {
+      "id": "android-production-unconfigured",
+      "started_utc": "2026-12-01T17:37:18.825304+00:00",
+      "duration_seconds": 337.67,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository",
+      "command": [
+        "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\gradlew.bat",
+        "--no-daemon",
+        "--console=plain",
+        "assembleProductionDebug",
+        "lintProductionDebug"
+      ],
+      "exit_code": 0,
+      "log": "android-production-unconfigured.log"
+    },
+    {
+      "id": "backend-android-instrumentation",
+      "started_utc": "2026-12-01T17:43:11.195953+00:00",
+      "duration_seconds": 122.98,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend\\node_modules\\.bin\\firebase.cmd",
+        "emulators:exec",
+        "--project",
+        "demo-comunidad",
+        "--config",
+        "../firebase.json",
+        "--only",
+        "auth,database",
+        "..\\gradlew.bat --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+      ],
+      "exit_code": 1,
+      "log": "backend-android-instrumentation.log"
+    },
+    {
+      "id": "backend-android-instrumentation-retry",
+      "started_utc": "2026-12-01T17:47:37.750471+00:00",
+      "duration_seconds": 111.03,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend\\node_modules\\.bin\\firebase.cmd",
+        "emulators:exec",
+        "--project",
+        "demo-comunidad",
+        "--config",
+        "../firebase.json",
+        "--only",
+        "auth,database",
+        "..\\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+      ],
+      "exit_code": 1,
+      "log": "backend-android-instrumentation-retry.log"
+    },
+    {
+      "id": "backend-android-instrumentation-api35-direct",
+      "started_utc": "2026-12-01T18:02:21.587521+00:00",
+      "duration_seconds": 3.44,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "node_modules/firebase-tools/lib/bin/firebase.js",
+        "emulators:exec",
+        "--project",
+        "demo-comunidad",
+        "--config",
+        "../firebase.json",
+        "--only",
+        "auth,database",
+        "..\\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+      ],
+      "exit_code": 1,
+      "log": "backend-android-instrumentation-api35-direct.log"
+    },
+    {
+      "id": "backend-android-instrumentation-api35-final",
+      "started_utc": "2026-12-01T18:03:30.828634+00:00",
+      "duration_seconds": 107.84,
+      "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/firebase-tools/lib/bin/firebase.js",
+        "emulators:exec",
+        "--project",
+        "demo-comunidad",
+        "--config",
+        "../firebase.json",
+        "--only",
+        "auth,database",
+        "..\\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+      ],
+      "exit_code": 1,
+      "log": "backend-android-instrumentation-api35-final.log"
+    }
+  ],
+  "instrumentation": {
+    "status": "3 tests de interfaz, 1 fallos y 0 omitidos",
+    "completed_existing_suite": false,
+    "device": "AVD goal1-api35, emulator-5582; Android15 API35 x86_64, Google APIs; ejecución sin ventana",
+    "test_scope": "Solo Auth/RTDB local; no acredita FCM real, MQTT ni dos dispositivos Android"
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "area": "Plataforma",
+      "requisito": "Android nativo en Java y XML",
+      "fuente": "Pauta T3R2; informe §3",
+      "estado": "Implementado y compilado",
+      "evidencia": [
+        "app/build.gradle:4",
+        "app/src/main/res/layout/activity_main.xml:1",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:25"
+      ],
+      "validacion": "android-baseline: assembleEmulatorDebug exitoso",
+      "brecha": "No equivale a aceptación funcional completa",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R02",
+      "area": "Construcción",
+      "requisito": "Wrapper, JDK y SDK reproducibles",
+      "fuente": "Informe P171; README",
+      "estado": "Verificado",
+      "evidencia": [
+        "build.gradle:2",
+        "gradle/wrapper/gradle-wrapper.properties:3",
+        "app/build.gradle:6"
+      ],
+      "validacion": "Gradle 8.9, Temurin 17.0.21.1+2; SDK 35 y Build Tools 35.0.0; checksum del wrapper fijado",
+      "brecha": "El equipo inicial usaba Java 26; se preparó toolchain local",
+      "backlog": [
+        "B01"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R03",
+      "area": "Entorno",
+      "requisito": "Separación emulator y production",
+      "fuente": "Informe P172–177; README",
+      "estado": "Implementado; producción sin acreditar",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/CommunityApp.java:11",
+        "app/build.gradle:18"
+      ],
+      "validacion": "Emulator Auth/RTDB local; no se añadió google-services.json",
+      "brecha": "No se verificaron proyecto real, reglas desplegadas, ADC ni FCM real",
+      "backlog": [
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R04",
+      "area": "Identidad",
+      "requisito": "Registro nombre, vivienda, correo y contraseña; UID único",
+      "fuente": "Pauta P46,P52; informe T7 P01",
+      "estado": "Implementado; integración backend aprobada",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java:9",
+        "app/src/main/java/cl/aik1a/comunidadconectada/model/Profile.java:5"
+      ],
+      "validacion": "backend-integration: registro/login/perfil UID y vivienda compartida; ValidationTest",
+      "brecha": "El flujo Android API35 falló esperando el perfil tras registrar la cuenta; la causa raíz no quedó confirmada. Ver B13 y XML.",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R05",
+      "area": "Identidad",
+      "requisito": "Vivienda alfanumérica y residentes con misma vivienda",
+      "fuente": "Pauta P52; informe P40",
+      "estado": "Verificado en validaciones e integración",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/Validation.java:7",
+        "backend/test/integration/database.test.js:22"
+      ],
+      "validacion": "JUnit acepta 311A y dos formularios con misma vivienda; reglas permiten perfiles de UID distintos",
+      "brecha": "Las dos identidades no se demostraron en dos teléfonos",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R06",
+      "area": "Identidad",
+      "requisito": "Inicio de sesión y recuperación",
+      "fuente": "Pauta P47–48; informe P02",
+      "estado": "Implementado; integración backend aprobada",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:97",
+        "backend/test/integration/auth.test.js:8"
+      ],
+      "validacion": "Auth Emulator comprueba login, contraseña inválida y solicitud de reset",
+      "brecha": "No acredita correo real enviado ni uso humano del enlace",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R07",
+      "area": "Identidad",
+      "requisito": "Consultar perfil y editar nombre",
+      "fuente": "Pauta P49; informe P02",
+      "estado": "Implementado; reglas probadas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:132",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:166",
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:45"
+      ],
+      "validacion": "Reglas permiten nombre y rechazan cambiar vivienda, comunidad y rol",
+      "brecha": "Falta acta de aceptación Android completa",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R08",
+      "area": "Sesión",
+      "requisito": "Cierre de sesión también sin conexión",
+      "fuente": "Pauta P47,P129; informe P87,P141",
+      "estado": "Parcial; riesgo identificado",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:157",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java:27"
+      ],
+      "validacion": "Inspección: signOut se ejecuta solo tras completar removeValue",
+      "brecha": "Sin red la tarea puede permanecer pendiente; no se reprodujo el fallo en production",
+      "backlog": [
+        "B08"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R09",
+      "area": "Permisos",
+      "requisito": "Administrador asignado de forma controlada",
+      "fuente": "Pauta P41,P127; informe P04",
+      "estado": "Implementado; pruebas negativas aprobadas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/model/Profile.java:6",
+        "database.rules.json:8",
+        "backend/seed-emulator.js:10"
+      ],
+      "validacion": "Intentos directos de autoasignar admin, cambiar comunidad/rol y publicar anuncios rechazados",
+      "brecha": "No verifica configuración desplegada en proyecto real",
+      "backlog": [
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R10",
+      "area": "Validación",
+      "requisito": "Campos obligatorios y errores comprensibles",
+      "fuente": "Pauta P51,P128; informe P01",
+      "estado": "Implementado; unidad aprobada",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/Validation.java:4",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:90"
+      ],
+      "validacion": "5 pruebas JUnit de validación y pruebas de reglas negativas; AuthUiTest: 2 validaciones UI aprobadas en API35",
+      "brecha": "Claridad/usabilidad de textos requiere participantes reales",
+      "backlog": [
+        "B15"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R11",
+      "area": "Chat",
+      "requisito": "Enviar, almacenar y recibir sin refresco manual",
+      "fuente": "Pauta P55–61; informe P03",
+      "estado": "Implementado; dos clientes SDK aprobados",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:11",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:188",
+        "backend/test/integration/database.test.js:58"
+      ],
+      "validacion": "Listener de segundo cliente Firebase recibió mensaje del primero",
+      "brecha": "Dos clientes SDK no son dos dispositivos Android",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R12",
+      "area": "Chat",
+      "requisito": "Mostrar nombre, vivienda, contenido, fecha y hora",
+      "fuente": "Pauta P56–60; informe P03",
+      "estado": "Implementado; presentación sin aceptación completa",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:225",
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:31"
+      ],
+      "validacion": "Autoría y fecha de servidor validadas por reglas y pruebas",
+      "brecha": "Falta evidencia visual de dos equipos y formato de fecha",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R13",
+      "area": "Datos",
+      "requisito": "Historial limitado o paginado",
+      "fuente": "Pauta P61; informe P43",
+      "estado": "Implementado y probado",
+      "evidencia": [
+        "database.rules.json:30",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:188",
+        "backend/test/integration/database.test.js:81"
+      ],
+      "validacion": "Consulta de 55 devuelve 50; lectura sin límite y límite 51 se deniegan",
+      "brecha": "No hay paginación hacia registros más antiguos; el requisito admite límite",
+      "backlog": [
+        "B16"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R14",
+      "area": "Productos",
+      "requisito": "Publicar producto con propietario y precio válido",
+      "fuente": "Pauta rúbrica Rubrica!E18:F18; informe P06",
+      "estado": "Implementado; validaciones e integración aprobadas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:37",
+        "database.rules.json:91"
+      ],
+      "validacion": "Precio entero de 0 a 1.000.000.000; dueño/identidad verificados y segundo cliente lee producto",
+      "brecha": "No hay compra ni pago dentro del alcance",
+      "backlog": [
+        "B07"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R15",
+      "area": "Productos",
+      "requisito": "Cambiar disponibilidad a vendido solo por propietario",
+      "fuente": "Rubrica!F18; informe P41,P90,T7 P06",
+      "estado": "No implementado",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:37",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:229",
+        "database.rules.json:92"
+      ],
+      "validacion": "No existe status; reglas solo admiten creación; $other rechaza campos extra",
+      "brecha": "Faltan modelo, comando, UI y reglas de transición",
+      "backlog": [
+        "B07"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R16",
+      "area": "Anuncios",
+      "requisito": "Solo admin publica; comunidad lee y abre detalle",
+      "fuente": "Pauta P64–69; informe P04–05",
+      "estado": "Implementado; reglas e integración aprobadas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:177",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:215",
+        "database.rules.json:63"
+      ],
+      "validacion": "Pruebas verifican rechazo de vecino, creación admin y lectura directa de detalle",
+      "brecha": "No equivale a apertura desde notificación FCM en Android",
+      "backlog": [
+        "B10",
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R17",
+      "area": "FCM",
+      "requisito": "Enviar desde entorno confiable",
+      "fuente": "Rubrica!F20; pauta T3R5; informe P93",
+      "estado": "Implementado; unidad aprobada",
+      "evidencia": [
+        "backend/sender.js:28",
+        "backend/delivery.js:23",
+        "backend/test/delivery.test.js:18"
+      ],
+      "validacion": "6 tests de funciones del emisor; aislamiento de comunidad/rol, payload y estados",
+      "brecha": "No se ejecutó Admin SDK contra proyecto real ni solicitud FCM real",
+      "backlog": [
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R18",
+      "area": "FCM",
+      "requisito": "Registrar tokens por instalación y desvincularlos",
+      "fuente": "Informe P94,P140–141; pauta P133",
+      "estado": "Implementado; reglas probadas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java:11",
+        "database.rules.json:119"
+      ],
+      "validacion": "Privacidad y escritura del token por UID probadas en RTDB Emulator",
+      "brecha": "Rotación, cambio de cuenta y cierre offline sin evidencia real",
+      "backlog": [
+        "B08",
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R19",
+      "area": "FCM",
+      "requisito": "Recibir notificación y abrir anuncio correspondiente",
+      "fuente": "Pauta P68–69; informe P05",
+      "estado": "Implementado; ejecución FCM pendiente",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java:19",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:75",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:147"
+      ],
+      "validacion": "Inspección de validación de ID, comunidad, sesión y PendingIntent inmutable",
+      "brecha": "Sin entrega real, tap ni prueba entre dispositivos",
+      "backlog": [
+        "B09",
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R20",
+      "area": "FCM",
+      "requisito": "Completar trabajo del receptor con ciclo de vida válido",
+      "fuente": "Informe P104,P149",
+      "estado": "Riesgo sin reproducción",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java:23"
+      ],
+      "validacion": "Dos consultas asíncronas RTDB después del retorno de onMessageReceived; sin WorkManager",
+      "brecha": "Puede perder procesamiento si termina el proceso; requiere prueba con latencia/fondo",
+      "backlog": [
+        "B09"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R21",
+      "area": "Notificaciones",
+      "requisito": "Permiso Android 13 y canal local",
+      "fuente": "Pauta P83,P132; informe P94,P110",
+      "estado": "Parcial",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:142",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java:32",
+        "app/src/main/AndroidManifest.xml:3"
+      ],
+      "validacion": "Existe permiso y canal announcements; flavor emulator no solicita FCM real",
+      "brecha": "Falta canal community_alerts y matriz con permiso denegado",
+      "backlog": [
+        "B05",
+        "B10",
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R22",
+      "area": "MQTT",
+      "requisito": "Botón con confirmación y UUID",
+      "fuente": "Pauta P77–80; informe P07",
+      "estado": "Diseñado; sin código",
+      "evidencia": [
+        "app/src/main/res/layout/screen_home.xml:1",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:153"
+      ],
+      "validacion": "Árbol completo sin botón ni clases de alertas",
+      "brecha": "P0 obligatorio de Parte 2",
+      "backlog": [
+        "B02",
+        "B03"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R23",
+      "area": "MQTT",
+      "requisito": "Broker con elección explicada e integración Android",
+      "fuente": "Pauta P93; Rubrica!F22; informe P51",
+      "estado": "Diseñado; sin código",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "Informe elige EMQX/Paho; no hay dependencia MQTT, cliente ni endpoint versionado",
+      "brecha": "No se comprobó broker desplegado",
+      "backlog": [
+        "B04"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R24",
+      "area": "MQTT",
+      "requisito": "Tópicos por comunidad, autenticación y ACL por UID",
+      "fuente": "Pauta P94–95; informe P138",
+      "estado": "Diseñado; sin configuración verificable",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "Contrato documental comunidades/{cid}/alertas/{uid}; suscripción +",
+      "brecha": "No hay credenciales de prueba, ACL exportada ni prueba de rechazo",
+      "backlog": [
+        "B04",
+        "B06"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R25",
+      "area": "MQTT",
+      "requisito": "TLS verificado para Internet",
+      "fuente": "Pauta P96; informe P136",
+      "estado": "Diseñado; sin código",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "Sin transporte MQTT en árbol auditado",
+      "brecha": "No hay handshake, validación de certificado ni prueba de rechazo",
+      "backlog": [
+        "B04",
+        "B06"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R26",
+      "area": "MQTT",
+      "requisito": "Publicación y suscripción; nombre y vivienda al receptor",
+      "fuente": "Pauta P81–83,P87; informe P07",
+      "estado": "No implementado",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:156"
+      ],
+      "validacion": "Ningún método de publicar/suscribir MQTT ni notificación de alarma",
+      "brecha": "Falta recorrido completo A→broker→B",
+      "backlog": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R27",
+      "area": "MQTT",
+      "requisito": "QoS explicado; QoS 1 elegido en informe",
+      "fuente": "Pauta P99; informe P52",
+      "estado": "Solo diseño",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "QoS 1 es recomendación de pauta y decisión del informe, no evidencia de código",
+      "brecha": "Acreditar PUBACK sin confundirlo con recepción o lectura",
+      "backlog": [
+        "B04",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R28",
+      "area": "MQTT",
+      "requisito": "Reconexión y resuscripción sin duplicados",
+      "fuente": "Pauta P97; informe P09",
+      "estado": "No implementado",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "No cliente, conexiones ni callbacks MQTT",
+      "brecha": "Falta máquina de estados, dueño único y pruebas de interrupción",
+      "backlog": [
+        "B04",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R29",
+      "area": "MQTT",
+      "requisito": "Deduplicación por ID de alerta",
+      "fuente": "Pauta P98; informe P08",
+      "estado": "No implementado",
+      "evidencia": [
+        "app/build.gradle:25"
+      ],
+      "validacion": "Deduplicación FCM del backend no sustituye deduplicación MQTT",
+      "brecha": "Usar clave comunidad/receptor/ID persistida y notificación estable",
+      "backlog": [
+        "B05",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R30",
+      "area": "MQTT",
+      "requisito": "No volver a notificar alarmas antiguas",
+      "fuente": "Pauta P100; informe P10",
+      "estado": "Solo diseño",
+      "evidencia": [
+        "database.rules.json:27"
+      ],
+      "validacion": "Informe propone retain=false e historial RTDB; no existen ambos flujos",
+      "brecha": "Separar listener de historial y evento nuevo",
+      "backlog": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R31",
+      "area": "Incidentes",
+      "requisito": "Persistir historial RTDB e identidad canónica",
+      "fuente": "Pauta P84,T5; informe P72–81",
+      "estado": "No implementado",
+      "evidencia": [
+        "database.rules.json:27"
+      ],
+      "validacion": "communities contiene messages, announcements y products; alerts queda denegado por raíz",
+      "brecha": "Falta repositorio alerts, esquema y permisos",
+      "backlog": [
+        "B02",
+        "B03",
+        "B06"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R32",
+      "area": "Incidentes",
+      "requisito": "Estado activa, atendida y cerrada; admin controla transición",
+      "fuente": "Pauta P85,T5R7; informe P11",
+      "estado": "No implementado",
+      "evidencia": [
+        "database.rules.json:27"
+      ],
+      "validacion": "Sin modelo de incidente, UI ni reglas de transición",
+      "brecha": "Probar creación positiva y rechazo de cierre por vecino",
+      "backlog": [
+        "B03",
+        "B06",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R33",
+      "area": "Resiliencia",
+      "requisito": "Distinguir pendiente de enviada y preservar ID en reintento",
+      "fuente": "Pauta P129–130; informe P09,P148",
+      "estado": "Parcial para chat; ausente para alarmas",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:9",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:201"
+      ],
+      "validacion": "Pendiente de chat vive en mapa estático mientras proceso activo",
+      "brecha": "Sin outbox duradero ni deliveryState de alarmas",
+      "backlog": [
+        "B03",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R34",
+      "area": "Innovación",
+      "requisito": "Lectura única por UID y contador de lectores",
+      "fuente": "Pauta P112–114; Rubrica!F26; informe P12",
+      "estado": "Diseñado; sin código",
+      "evidencia": [
+        "database.rules.json:27"
+      ],
+      "validacion": "No alertReads, pantalla de lectura ni contador; ruta actualmente denegada",
+      "brecha": "No confundir PUBACK con lectura; idempotencia y aislamiento",
+      "backlog": [
+        "B11",
+        "B06",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R35",
+      "area": "Seguridad",
+      "requisito": "Denegar anónimos y otras comunidades",
+      "fuente": "Pauta P125–127; informe P04,P13",
+      "estado": "Probado para rutas existentes",
+      "evidencia": [
+        "database.rules.json:3",
+        "backend/test/integration/database.test.js:73"
+      ],
+      "validacion": "Pruebas negativas SDK de feeds, perfiles privados y tokens aprobadas",
+      "brecha": "No cubre broker ni reglas aún inexistentes de alerts/reads",
+      "backlog": [
+        "B06",
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R36",
+      "area": "Seguridad",
+      "requisito": "No versionar ni registrar secretos privados",
+      "fuente": "Pauta P133; informe P140",
+      "estado": "Inspección de árbol sin claves privadas versionadas",
+      "evidencia": [
+        ".gitignore:11",
+        "backend/sender.js:13"
+      ],
+      "validacion": "No google-services.json ni service-account en 43 rutas versionadas; configuración Admin externa",
+      "brecha": "No es auditoría exhaustiva de secretos ni de servicios desplegados",
+      "backlog": [
+        "B10"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R37",
+      "area": "Ciclo de vida",
+      "requisito": "Retirar listeners/conexiones al salir",
+      "fuente": "Pauta P131; informe P115",
+      "estado": "Implementado para RTDB; MQTT ausente",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:66",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:81",
+        "backend/sender.js:63"
+      ],
+      "validacion": "Retirada en onStop y cambio de pantalla; mapa de suscripciones backend",
+      "brecha": "Rotación/navegación y reconexión requieren pruebas de regresión",
+      "backlog": [
+        "B12",
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R38",
+      "area": "QA",
+      "requisito": "Pruebas unitarias ligadas a funcionalidades",
+      "fuente": "Pauta T6R2; Rubrica!F24",
+      "estado": "Parcialmente verificado",
+      "evidencia": [
+        "app/src/test/java/cl/aik1a/comunidadconectada/auth/ValidationTest.java:5",
+        "backend/test/delivery.test.js:5"
+      ],
+      "validacion": "5 JUnit + 6 Node aprobadas; validación y funciones FCM",
+      "brecha": "No hay unidades para alertas/deduplicación aún inexistentes",
+      "backlog": [
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R39",
+      "area": "QA",
+      "requisito": "Integración real local Firebase y broker autorizado",
+      "fuente": "Pauta P138,T6R3; informe P155",
+      "estado": "Firebase aprobado; MQTT ausente",
+      "evidencia": [
+        "backend/test/integration/auth.test.js:8",
+        "backend/test/integration/database.test.js:22"
+      ],
+      "validacion": "13 pruebas con emuladores locales reales; sin mocks de reglas/transportes Firebase",
+      "brecha": "Falta broker de prueba autenticado y casos MQTT",
+      "backlog": [
+        "B12"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R40",
+      "area": "QA",
+      "requisito": "Interfaz automatizada, dos equipos y estados Android",
+      "fuente": "Pauta T6R4,P105,P167; informe P14",
+      "estado": "API35: 2 validaciones UI aprobadas; recorrido de registro/perfil fallido",
+      "evidencia": [
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/AuthUiTest.java:12",
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/FirebaseFlowTest.java:29"
+      ],
+      "validacion": "3 tests ejecutados: 2 pasan, 1 falla en FirebaseFlowTest.java:37 esperando Vecino UI. Auth registra UID en logcat; no se alcanzaron las fases de chat/producto/perfil del test.",
+      "brecha": "No cubren admin, FCM, MQTT, force-stop ni dos dispositivos",
+      "backlog": [
+        "B14"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R41",
+      "area": "QA",
+      "requisito": "Usabilidad con al menos tres personas",
+      "fuente": "Pauta P143; informe P159",
+      "estado": "Plan sin ejecución acreditada",
+      "evidencia": [],
+      "validacion": "No hay actas de participantes en fuentes ni repositorio",
+      "brecha": "Requiere participantes reales; no sustituir con perfiles simulados",
+      "backlog": [
+        "B15"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R42",
+      "area": "QA",
+      "requisito": "Rendimiento con clientes, mensajes y duración",
+      "fuente": "Pauta P143,T6R6; informe P161",
+      "estado": "Plan sin mediciones",
+      "evidencia": [],
+      "validacion": "No se encontraron resultados CPU, memoria o latencia medidos",
+      "brecha": "Carga solo en entorno autorizado; 50 mensajes y muestras reproducibles",
+      "backlog": [
+        "B16"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R43",
+      "area": "Informe",
+      "requisito": "Problema, objetivos, arquitectura, implementación, seguridad y referencias",
+      "fuente": "Pauta P148–158; Rubrica!E8:E10; informe §§1–10",
+      "estado": "Documentado con brechas declaradas",
+      "evidencia": [],
+      "validacion": "Informe revisado diferencia implementación y diseño; P143 declara ausencia de capturas/logs",
+      "brecha": "Actualizar resultados con estas ejecuciones y revisión final; FUENTES.md/ARQUITECTURA.md citados no están en árbol",
+      "backlog": [
+        "B17"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R44",
+      "area": "Defensa",
+      "requisito": "Presentación, demo en dos equipos y explicación personal del código",
+      "fuente": "Pauta P162–180; Rubrica!E12,F26",
+      "estado": "No acreditado",
+      "evidencia": [],
+      "validacion": "Hay guion en informe, sin presentación ni acta de defensa en fuentes inspeccionadas",
+      "brecha": "El dominio oral del estudiante no se puede inferir de archivos",
+      "backlog": [
+        "B17"
+      ],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "R45",
+      "area": "Opcional",
+      "requisito": "Inicio con Google integrado al perfil",
+      "fuente": "Pauta P36,P193; informe P33",
+      "estado": "Opcional no implementado",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java:9"
+      ],
+      "validacion": "Solo correo/contraseña; fuera del alcance base declarado",
+      "brecha": "No bloquear MVP por bonificación opcional",
+      "backlog": [],
+      "commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    }
+  ],
+  "teacher_rubric": [
+    {
+      "id": "C01",
+      "hoja": "Rubrica",
+      "fila": 8,
+      "celdas": "E8:M8",
+      "criterio": "Desarrollo del informe",
+      "peso": 10,
+      "estado": "Documentado; pruebas y resultados finales incompletos",
+      "evidencia": "Informe §§1–10 y Tabla7; no capturas/logs originales",
+      "referencias": "R43; B17",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C02",
+      "hoja": "Rubrica",
+      "fila": 10,
+      "celdas": "E10:M10",
+      "criterio": "Propósito y requerimientos",
+      "peso": 10,
+      "estado": "Documentado",
+      "evidencia": "Informe §§1–2 y matrices de permisos; alcance separa diseñado/implementado",
+      "referencias": "R43",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C03",
+      "hoja": "Rubrica",
+      "fila": 12,
+      "celdas": "E12:M12",
+      "criterio": "Organización y dominio del código",
+      "peso": 10,
+      "estado": "Arquitectura ubicable; dominio personal no evaluado",
+      "evidencia": "MainActivity→AuthRepository/CommunityRepository→Firebase; emisor separado",
+      "referencias": "R44; B17",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C04",
+      "hoja": "Rubrica",
+      "fila": 14,
+      "celdas": "E14:M14",
+      "criterio": "Autenticación y perfiles",
+      "peso": 10,
+      "estado": "Implementado; backend y validación UI parciales aprobados, flujo Android de registro/perfil fallido",
+      "evidencia": "AuthRepository, Profile, MainActivity, reglas users; P01/P02 parciales",
+      "referencias": "R04–R10; B08/B14",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C05",
+      "hoja": "Rubrica",
+      "fila": 16,
+      "celdas": "E16:M16",
+      "criterio": "Realtime Database y seguridad",
+      "peso": 10,
+      "estado": "Rutas existentes verificadas localmente; extensiones ausentes",
+      "evidencia": "13 pruebas integración; rules con denegación por defecto",
+      "referencias": "R11/R13/R35; B06/B10",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C06",
+      "hoja": "Rubrica",
+      "fila": 18,
+      "celdas": "E18:M18",
+      "criterio": "Chat general y ventas",
+      "peso": 10,
+      "estado": "Parcial: envío/lectura existen; estado de producto ausente",
+      "evidencia": "CommunityRepository y MainActivity; rules products solo crean",
+      "referencias": "R11–R15; B07/B14",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C07",
+      "hoja": "Rubrica",
+      "fila": 20,
+      "celdas": "E20:M20",
+      "criterio": "Anuncios y notificaciones",
+      "peso": 10,
+      "estado": "Implementación localizada y tests parciales; FCM real pendiente",
+      "evidencia": "sender.js, delivery.js, servicio Android y detalle; sin entrega FCM real",
+      "referencias": "R16–R20; B09/B10",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C08",
+      "hoja": "Rubrica",
+      "fila": 22,
+      "celdas": "E22:M22",
+      "criterio": "Alertas mediante MQTT",
+      "peso": 10,
+      "estado": "No implementado",
+      "evidencia": "Sin dependencia, cliente, UI, historial ni ACL en árbol",
+      "referencias": "R22–R32; B02–B06/B12",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C09",
+      "hoja": "Rubrica",
+      "fila": 24,
+      "celdas": "E24:M24",
+      "criterio": "Pruebas y mejoras",
+      "peso": 10,
+      "estado": "26 aprobados y 1 fallo en suite base + API35; falta aceptación completa, personas y rendimiento",
+      "evidencia": "Reportes de esta auditoría; plan P01–P14 sin actas completas",
+      "referencias": "R38–R42; B12–B16",
+      "puntuacion_docente": null
+    },
+    {
+      "id": "C10",
+      "hoja": "Rubrica",
+      "fila": 26,
+      "celdas": "E26:M26",
+      "criterio": "Innovación, investigación y defensa",
+      "peso": 10,
+      "estado": "Fuentes/diseño presentes; lectura única no implementada; defensa no evaluada",
+      "evidencia": "Informe §§3,7,9,10; sin alertReads ni demostración personal",
+      "referencias": "R34/R44; B11/B17",
+      "puntuacion_docente": null
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "P01",
+      "caso": "Registro vacío y vivienda 311A",
+      "estado": "Parcial: validaciones aprobadas; recorrido Android de registro/perfil falla",
+      "evidencia": "ValidationTest 5; auth.test; reglas perfil",
+      "pendiente": "B13: el test no observa Vecino UI tras crear la cuenta; no afirmar P01 Android completo"
+    },
+    {
+      "id": "P02",
+      "caso": "Acceso, editar nombre, recuperación y cierre",
+      "estado": "Parcial: Auth/reglas aprobados",
+      "evidencia": "auth.test.js; database.test.js nombre",
+      "pendiente": "Reset local no correo real; cierre offline pendiente"
+    },
+    {
+      "id": "P03",
+      "caso": "Mensaje A→B con identidad y fecha",
+      "estado": "Parcial: dos clientes SDK aprobado",
+      "evidencia": "database.test.js:58",
+      "pendiente": "No demostración en dos teléfonos"
+    },
+    {
+      "id": "P04",
+      "caso": "Vecino publica anuncio o cambia rol",
+      "estado": "Aprobado en RTDB Emulator por solicitud directa",
+      "evidencia": "database.test.js:26,30,42",
+      "pendiente": "Verificar reglas realmente desplegadas"
+    },
+    {
+      "id": "P05",
+      "caso": "Admin anuncia, B recibe FCM y abre detalle",
+      "estado": "No ejecutado de extremo a extremo",
+      "evidencia": "Unidad emisor y reglas parciales",
+      "pendiente": "Requiere proyecto real, ADC y dos equipos"
+    },
+    {
+      "id": "P06",
+      "caso": "Producto, precio inválido y vendido por dueño",
+      "estado": "Parcial; vendido no implementado",
+      "evidencia": "ValidationTest y database.test.js:66",
+      "pendiente": "No puede aprobarse caso completo"
+    },
+    {
+      "id": "P07",
+      "caso": "Alarma MQTT con emisor/vivienda e historial",
+      "estado": "No ejecutable: módulo ausente",
+      "evidencia": "Árbol y app/build.gradle",
+      "pendiente": "B02–B06"
+    },
+    {
+      "id": "P08",
+      "caso": "Mismo UUID dos veces, un aviso",
+      "estado": "No ejecutable: módulo ausente",
+      "evidencia": "Sin receptor/deduplicación MQTT",
+      "pendiente": "B05/B12"
+    },
+    {
+      "id": "P09",
+      "caso": "Sin red, mismo ID, reconexión única",
+      "estado": "No ejecutable para alarmas",
+      "evidencia": "Solo pendiente en memoria para publicaciones Firebase",
+      "pendiente": "B03/B04/B12"
+    },
+    {
+      "id": "P10",
+      "caso": "Historial viejo sin notificación nueva",
+      "estado": "No ejecutable: módulo ausente",
+      "evidencia": "Sin alerts ni retain configurado",
+      "pendiente": "B03–B05/B12"
+    },
+    {
+      "id": "P11",
+      "caso": "Vecino no cierra; admin atiende/cierra",
+      "estado": "No ejecutable: módulo ausente",
+      "evidencia": "Sin modelo/operaciones/reglas alerts",
+      "pendiente": "B03/B06/B12"
+    },
+    {
+      "id": "P12",
+      "caso": "Dos confirmaciones, un lector UID",
+      "estado": "No ejecutable: módulo ausente",
+      "evidencia": "Sin alertReads ni contador",
+      "pendiente": "B06/B11/B12"
+    },
+    {
+      "id": "P13",
+      "caso": "Anónimo, ajeno y MQTT no autorizado",
+      "estado": "Parcial: Firebase aprobado; broker pendiente",
+      "evidencia": "database.test.js:73 y tokens privados",
+      "pendiente": "Sin broker/ACL verificables"
+    },
+    {
+      "id": "P14",
+      "caso": "Abierta, fondo, cerrada, detenida y sin permiso",
+      "estado": "Sin acta de ejecución por estado",
+      "evidencia": "Informe define procedimiento; código reconoce límites",
+      "pendiente": "No inferir garantías de Android/FCM/MQTT"
+    }
+  ],
+  "internal_audit": [
+    {
+      "criterio": "Compilación y reproducibilidad",
+      "peso": 10,
+      "estado": "Compilación emulator y JUnit/lint aprobados; ver production e instrumentación",
+      "condicion_cierre": "Compilar y ejecutar; preservar versiones/logs",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Autenticación y perfiles",
+      "peso": 10,
+      "estado": "Unidad y SDK aprobados; recorrido Android registro/perfil falla; cierre offline pendiente",
+      "condicion_cierre": "Registro, acceso, roles, cierre y recuperación con evidencia",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Chat y productos",
+      "peso": 10,
+      "estado": "SDK chat/producto probados; vendido ausente",
+      "condicion_cierre": "Sincronización en dos equipos y estado de producto",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Anuncios y FCM",
+      "peso": 10,
+      "estado": "Reglas/unidad probadas; FCM real pendiente",
+      "condicion_cierre": "Envío real, recepción y apertura con mismos IDs",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "MQTT",
+      "peso": 20,
+      "estado": "Solo diseño",
+      "condicion_cierre": "TLS, ACL, publicación, recepción, QoS y reconexión",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Alertas e innovación",
+      "peso": 10,
+      "estado": "Solo diseño",
+      "condicion_cierre": "Historial, estados y lectura única probados",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Seguridad",
+      "peso": 10,
+      "estado": "Reglas existentes probadas; extensiones/ACL pendientes",
+      "condicion_cierre": "Pruebas positivas y negativas por UID/comunidad/rol",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Resiliencia",
+      "peso": 5,
+      "estado": "Pendientes Firebase en memoria; alarmas y ciclo FCM sin acreditar",
+      "condicion_cierre": "Desconexión, proceso, duplicados y permisos",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "QA y evidencias",
+      "peso": 10,
+      "estado": "26 tests aprobados (24 JVM/Node/Firebase y 2 UI); 1 flujo UI API35 falla; 3 fallos previos de inyector API37 conservados",
+      "condicion_cierre": "Todos los casos obligatorios con resultado y evidencia",
+      "puntos_obtenidos": null
+    },
+    {
+      "criterio": "Informe y manual",
+      "peso": 5,
+      "estado": "Revisado separa diseño; fuentes locales identificadas",
+      "condicion_cierre": "Informe concuerda con release y evidencia; manual reproducible",
+      "puntos_obtenidos": null
+    }
+  ],
+  "risks": [
+    {
+      "id": "K01",
+      "nivel": "Crítico para cumplimiento",
+      "hallazgo": "Parte 2 MQTT ausente en código y dependencias",
+      "tipo": "Ausencia confirmada",
+      "evidencia": [
+        "app/build.gradle:25",
+        "árbol Git de 43 archivos"
+      ],
+      "impacto": "No permite demostrar alarma obligatoria",
+      "tratamiento": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B12"
+      ]
+    },
+    {
+      "id": "K02",
+      "nivel": "Alto para cumplimiento",
+      "hallazgo": "Sin alerts, alertReads ni transiciones de incidentes",
+      "tipo": "Ausencia confirmada",
+      "evidencia": [
+        "database.rules.json:27"
+      ],
+      "impacto": "Historial, estados y mejora propia no disponibles",
+      "tratamiento": [
+        "B03",
+        "B06",
+        "B11"
+      ]
+    },
+    {
+      "id": "K03",
+      "nivel": "Alto para cumplimiento",
+      "hallazgo": "Productos inmutables sin disponible/vendido",
+      "tipo": "Ausencia confirmada",
+      "evidencia": [
+        "database.rules.json:92",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:229"
+      ],
+      "impacto": "Incumple gestión de estado de rúbrica y P06 completo",
+      "tratamiento": [
+        "B07"
+      ]
+    },
+    {
+      "id": "K04",
+      "nivel": "Alto funcional",
+      "hallazgo": "Cierre condicionado a retirada remota de token",
+      "tipo": "Riesgo por inspección; no fallo reproducido",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:159",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java:31"
+      ],
+      "impacto": "Sin red puede retener sesión o dejar interfaz ocupada",
+      "tratamiento": [
+        "B08",
+        "B14"
+      ]
+    },
+    {
+      "id": "K05",
+      "nivel": "Alto de fiabilidad",
+      "hallazgo": "Receptor FCM inicia consultas asíncronas sin trabajo gestionado",
+      "tipo": "Riesgo por inspección apoyado por documentación Firebase",
+      "evidencia": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java:23",
+        "https://firebase.google.com/docs/cloud-messaging/android/receive-messages"
+      ],
+      "impacto": "Proceso puede terminar antes de mostrar notificación",
+      "tratamiento": [
+        "B09",
+        "B10"
+      ]
+    },
+    {
+      "id": "K06",
+      "nivel": "Alto de validación",
+      "hallazgo": "FCM real y despliegue de reglas no acreditados",
+      "tipo": "Evidencia faltante",
+      "evidencia": [
+        "README.md:30",
+        "backend/sender.js:8"
+      ],
+      "impacto": "Código y tests locales no prueban entrega producción",
+      "tratamiento": [
+        "B10"
+      ]
+    },
+    {
+      "id": "K07",
+      "nivel": "Medio operativo",
+      "hallazgo": "Emisor FCM local único y estado incierto sin reenvío automático",
+      "tipo": "Decisión documentada y probada parcialmente",
+      "evidencia": [
+        "backend/delivery.js:23",
+        "backend/sender.js:19",
+        "backend/sender.js:69"
+      ],
+      "impacto": "Equipo apagado, caída o lock obsoleto puede omitir avisos; no exactly-once",
+      "tratamiento": [
+        "B10",
+        "B17"
+      ]
+    },
+    {
+      "id": "K08",
+      "nivel": "Alto de evidencia",
+      "hallazgo": "Usabilidad, rendimiento y defensa no acreditados",
+      "tipo": "Planes sin resultados",
+      "evidencia": [
+        "Informe P143,P159,P161,P180"
+      ],
+      "impacto": "No cumple exigencia de evidencias ni dominio personal demostrable",
+      "tratamiento": [
+        "B15",
+        "B16",
+        "B17"
+      ]
+    },
+    {
+      "id": "K09",
+      "nivel": "Medio de reproducibilidad",
+      "hallazgo": "Entorno inicial Java26/Node26; dependencia de herramientas requiere Node18/20/22",
+      "tipo": "Advertencia observada de npm",
+      "evidencia": [
+        "backend-install.log",
+        "gradle-version.log"
+      ],
+      "impacto": "Futuros ejecutores pueden fallar pese a los tests aprobados aquí",
+      "tratamiento": [
+        "B01"
+      ]
+    },
+    {
+      "id": "K10",
+      "nivel": "Medio documental",
+      "hallazgo": "Rúbrica precargada con 100/100 y fórmula excepcional L26",
+      "tipo": "Inspección de celdas",
+      "evidencia": [
+        "Rubrica!F9:F25",
+        "Rubrica!G27",
+        "Rubrica!L26",
+        "Rubrica!M30"
+      ],
+      "impacto": "Puede aparentar aprobación; G27 marca Bueno pero L26 sigue fijo en 100",
+      "tratamiento": [
+        "B17"
+      ]
+    },
+    {
+      "id": "K11",
+      "nivel": "Medio de procedencia",
+      "hallazgo": "Copias locales no tienen exactamente los sufijos de los adjuntos citados",
+      "tipo": "Limitación explícita",
+      "evidencia": [
+        "sources.json",
+        "read_thread devolvió attachments=[]"
+      ],
+      "impacto": "La evaluación documental debe revisarse si los originales tienen distinto contenido",
+      "tratamiento": [
+        "B17"
+      ]
+    },
+    {
+      "id": "K12",
+      "nivel": "Bajo/medio de mantenimiento",
+      "hallazgo": "Lint emulator: 44 advertencias y 0 errores",
+      "tipo": "Resultado ejecutado",
+      "evidencia": [
+        "lint-results-emulatorDebug.xml"
+      ],
+      "impacto": "Textos incrustados, autofill, reglas de extracción, icono y avisos de dependencias requieren clasificación; no demuestran vulnerabilidad por sí solos",
+      "tratamiento": [
+        "B01",
+        "B17"
+      ]
+    },
+    {
+      "id": "K13",
+      "nivel": "Medio de verificación",
+      "hallazgo": "Espresso 3.6.1 falla al inyectar eventos en Android17 API37",
+      "tipo": "3 fallos reproducidos del ejecutor de pruebas",
+      "evidencia": [
+        "backend-android-instrumentation-retry.log",
+        "reports/api37/TEST-goal1-audit(AVD) - 17-_app-emulator.xml"
+      ],
+      "impacto": "NoSuchMethodException InputManager.getInstance antes de ejecutar los recorridos; no permite concluir si la función de aplicación pasa o falla en API37",
+      "tratamiento": [
+        "B01",
+        "B13"
+      ]
+    },
+    {
+      "id": "K14",
+      "nivel": "Alto de verificación funcional",
+      "hallazgo": "Recorrido Android API35 falla esperando el perfil después del registro",
+      "tipo": "Fallo de test reproducido una vez; causa raíz no confirmada",
+      "evidencia": [
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/FirebaseFlowTest.java:37",
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java:12",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:132",
+        "backend-android-instrumentation-api35-final.log",
+        "api35-flow-diagnostic.log"
+      ],
+      "impacto": "Auth notificó un UID en logcat, pero el perfil esperado no apareció dentro del plazo del test. El caso no valida aún el resto del recorrido Android.",
+      "tratamiento": [
+        "B13",
+        "B14"
+      ]
+    }
+  ],
+  "backlog": [
+    {
+      "id": "B01",
+      "prioridad": "P1",
+      "responsable_sugerido": "Integración/QA",
+      "tarea": "Fijar entorno reproducible de verificación",
+      "rutas": [
+        "README.md",
+        "app/build.gradle",
+        "backend/package.json"
+      ],
+      "dependencias": [],
+      "criterios_aceptacion": [
+        "Documentar JDK17/Gradle8.9/SDK35/BuildTools35 y Node LTS compatible",
+        "Repetir comandos con lockfile y conservar logs, reportes y SHA de APK",
+        "No cambiar versiones masivamente sin regresión"
+      ],
+      "riesgo": "Java26 del equipo y Node26 fuera del rango de una dependencia de herramientas; no es fallo de aplicación",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B02",
+      "prioridad": "P0",
+      "responsable_sugerido": "Android/Backend",
+      "tarea": "Cerrar contrato de incidente, lectura y transporte",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/model/ (nuevos modelos)",
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/ (nuevo repositorio)",
+        "database.rules.json"
+      ],
+      "dependencias": [],
+      "criterios_aceptacion": [
+        "Fijar payload id/communityId/uid/name/home/createdAt/state y origen canónico RTDB",
+        "Separar state activa/atendida/cerrada de deliveryState pendiente/enviado/error",
+        "Fijar tópico por UID y clave comunidad/receptor/id; documentar timestamp y migración"
+      ],
+      "riesgo": "Sin contrato compartido, MQTT/RTDB/UI pueden divergir",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B03",
+      "prioridad": "P0",
+      "responsable_sugerido": "Android",
+      "tarea": "Implementar persistencia y recorrido de incidentes",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/ (nuevo AlertRepository)",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:153",
+        "app/src/main/res/layout/ (nuevas pantallas)"
+      ],
+      "dependencias": [
+        "B02",
+        "B06"
+      ],
+      "criterios_aceptacion": [
+        "Confirmación explícita genera UUID una vez; escritura RTDB precede envío MQTT",
+        "Historial y detalle muestran emisor, vivienda y fechas; cargar historial no notifica",
+        "Outbox sobrevive reinicio; reintento conserva UUID; PUBACK actualiza transporte sin cerrar incidente",
+        "Solo admin atiende/cierra; errores visibles sin éxito falso"
+      ],
+      "riesgo": "Parte 2 obligatoria ausente",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B04",
+      "prioridad": "P0",
+      "responsable_sugerido": "Android/MQTT",
+      "tarea": "Incorporar cliente MQTT y broker autenticado",
+      "rutas": [
+        "app/build.gradle",
+        "app/src/main/java/cl/aik1a/comunidadconectada/mqtt/ (nuevo transporte)",
+        "configuración privada del broker (externa)"
+      ],
+      "dependencias": [
+        "B02"
+      ],
+      "criterios_aceptacion": [
+        "Cliente compatible con min24/target35; TLS con certificado verificado",
+        "Publicación comunidades/{cid}/alertas/{uid}, QoS1 y retain=false; suscripción comunidades/{cid}/alertas/+",
+        "Reconectar y restablecer una sola suscripción; credenciales individuales fuera del repositorio",
+        "Registrar versión, endpoint sin secretos y configuración autorizada del broker"
+      ],
+      "riesgo": "Parte 2 no tiene transporte ni dependencia",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B05",
+      "prioridad": "P0",
+      "responsable_sugerido": "Android",
+      "tarea": "Recibir, validar y deduplicar alarmas",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/mqtt/ (nuevo receptor)",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/ (nuevo notificador)",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:75"
+      ],
+      "dependencias": [
+        "B03",
+        "B04"
+      ],
+      "criterios_aceptacion": [
+        "Comprobar sesión, comunidad, UID tópico/payload y registro canónico antes de notificar",
+        "Persistir IDs tratados con límite y limpiar por cuenta; mismo UUID produce un aviso aun tras reconexión",
+        "Canal community_alerts, nombre/vivienda, PendingIntent inmutable y apertura de detalle",
+        "Dos IDs distintos con mismo texto se notifican; historial viejo no dispara aviso"
+      ],
+      "riesgo": "Un QoS1 sin deduplicación duplica alarmas",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B06",
+      "prioridad": "P0",
+      "responsable_sugerido": "Seguridad/Backend",
+      "tarea": "Extender reglas RTDB y ACL MQTT con pruebas directas",
+      "rutas": [
+        "database.rules.json",
+        "backend/test/integration/database.test.js",
+        "ACL/configuración del broker (externa)"
+      ],
+      "dependencias": [
+        "B02"
+      ],
+      "criterios_aceptacion": [
+        "Crear alerta solo con UID/comunidad propios; identidad y createdAt canónicos",
+        "Vecino no atiende/cierra; admin sí según transiciones permitidas",
+        "Lectura solo bajo UID propio, una por incidente, sin sobrescribir a otros",
+        "Broker niega anónimo, credencial inválida, otra comunidad y publicación de UID ajeno",
+        "Conservar pruebas positivas además de todas las denegaciones"
+      ],
+      "riesgo": "Habilitar escritura sin autorización introduciría un defecto de seguridad",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B07",
+      "prioridad": "P1",
+      "responsable_sugerido": "Android/Backend",
+      "tarea": "Agregar disponibilidad de productos",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java:37",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:175",
+        "database.rules.json:86",
+        "backend/test/integration/database.test.js:66"
+      ],
+      "dependencias": [],
+      "criterios_aceptacion": [
+        "Crear status disponible; definir migración de registros antiguos sin status",
+        "Dueño cambia a vendido y estado se sincroniza; terceros no modifican estado ni otros campos",
+        "Probar precio inválido, propiedad, cambio permitido/rechazado y persistencia en segundo cliente"
+      ],
+      "riesgo": "Rúbrica exige gestión del estado, hoy ausente",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B08",
+      "prioridad": "P1",
+      "responsable_sugerido": "Android/Seguridad",
+      "tarea": "Resolver cierre de sesión sin depender indefinidamente de red",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:157",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java:27"
+      ],
+      "dependencias": [],
+      "criterios_aceptacion": [
+        "Definir retirada segura del token con estado/reintento acotado",
+        "Cerrar sesión local, retirar listeners y avisos sin acceso residual de cuenta anterior",
+        "Probar sin red, proceso reiniciado y cambio A→B; evitar que notificaciones de A se muestren en B"
+      ],
+      "riesgo": "Actual removeValue puede dejar cierre pendiente; fallo aún no reproducido",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B09",
+      "prioridad": "P1",
+      "responsable_sugerido": "Android",
+      "tarea": "Gestionar duración del procesamiento FCM",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java:19",
+        "app/build.gradle"
+      ],
+      "dependencias": [],
+      "criterios_aceptacion": [
+        "Completar consultas y notificación en ciclo de vida gestionado con reintento acotado",
+        "Volver a validar UID/comunidad antes de mostrar y al abrir detalle",
+        "Inyectar latencia y terminar proceso en fondo; documentar resultado real y permiso denegado"
+      ],
+      "riesgo": "Consultas asíncronas exceden potencialmente la ventana del callback",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B10",
+      "prioridad": "P1",
+      "responsable_sugerido": "Backend/QA",
+      "tarea": "Acreditar configuración y entrega FCM real",
+      "rutas": [
+        "backend/sender.js",
+        "backend/delivery.js",
+        "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java",
+        "app/google-services.json (privado, no versionar)"
+      ],
+      "dependencias": [
+        "B08",
+        "B09"
+      ],
+      "criterios_aceptacion": [
+        "Proyecto de prueba propio, email/password, RTDB cerrada y reglas desplegadas verificadas",
+        "Emisor único con ADC externo y estado persistente; cuenta admin asignada de forma controlada",
+        "Registrar anuncio A, solicitud FCM y recepción/tap en B con mismos IDs",
+        "Probar rotación de token, otra comunidad, falta de permiso, primer/fondo/cerrada/force-stop; no afirmar garantía universal"
+      ],
+      "riesgo": "Requiere configuración y credenciales del propietario; no habilitar costos sin autorización",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B11",
+      "prioridad": "P1",
+      "responsable_sugerido": "Android/Backend",
+      "tarea": "Implementar mejora de lectura única",
+      "rutas": [
+        "app/src/main/java/cl/aik1a/comunidadconectada/data/ (AlertRepository)",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/ (detalle de alerta)",
+        "database.rules.json"
+      ],
+      "dependencias": [
+        "B03",
+        "B06"
+      ],
+      "criterios_aceptacion": [
+        "Guardar alertReads/{alertId}/{uid}/readAt una sola vez e idempotente",
+        "Dos pulsaciones, retransmisión y dos instalaciones del mismo UID cuentan una persona",
+        "Admin ve lectores únicos; lectura no cambia state ni se infiere de PUBACK"
+      ],
+      "riesgo": "La mejora elegida solo existe en el informe",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B12",
+      "prioridad": "P0",
+      "responsable_sugerido": "QA",
+      "tarea": "Pruebas de contratos MQTT y regresión negativa",
+      "rutas": [
+        "app/src/test/ (nuevos tests de alertas)",
+        "backend/test/integration/",
+        "pruebas del broker (nuevas)"
+      ],
+      "dependencias": [
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B11"
+      ],
+      "criterios_aceptacion": [
+        "Cubrir P07–P13 con dos clientes autorizados y pruebas negativas SDK/broker",
+        "Mismo UUID repetido, reconexiones, retain viejo, RTDB antes/después PUBACK y actualización fallida",
+        "Demostrar una suscripción y una notificación por incidente; guardar logs con IDs y commit",
+        "La ausencia de un módulo no se marca como test aprobado"
+      ],
+      "riesgo": "Pruebas actuales no tocan MQTT ni lecturas",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B13",
+      "prioridad": "P0",
+      "responsable_sugerido": "QA/Android",
+      "tarea": "Diagnosticar y resolver el bloqueo del recorrido Android de registro y perfil",
+      "rutas": [
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/",
+        "entorno AVD",
+        "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java:12",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:132",
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/FirebaseFlowTest.java:37"
+      ],
+      "dependencias": [
+        "B01"
+      ],
+      "criterios_aceptacion": [
+        "Determinar si falla escritura de perfil RTDB, conectividad/WebSocket, consulta loadProfile, callback o sincronización del test. Conservar UID y estado de Task y conexión sin exponer tokens; no ampliar el timeout sin diagnóstico.",
+        "Dispositivo/AVD debe mostrar boot_completed=1 y adb device",
+        "Ejecutar los tres tests existentes contra Auth/RTDB Emulator y archivar XML real",
+        "Si falla distinguir entorno, test y aplicación; no alterar tests para ocultar fallos"
+      ],
+      "riesgo": "El recorrido Android se interrumpe antes de demostrar chat, productos, edición y sesión; los tests backend aprobados no sustituyen este fallo.",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921",
+      "estado_auditoria": "API35: 2/3 tests pasan; FirebaseFlowTest falla en línea37 tras esperar Vecino UI. El log muestra creación y cambio de sesión Auth. No se confirmó la causa raíz ni se modificaron aplicación o tests."
+    },
+    {
+      "id": "B14",
+      "prioridad": "P1",
+      "responsable_sugerido": "QA",
+      "tarea": "Completar aceptación Android y matriz de estados",
+      "rutas": [
+        "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/",
+        "informe Tabla 7 P01–P14"
+      ],
+      "dependencias": [
+        "B07",
+        "B10",
+        "B12",
+        "B13"
+      ],
+      "criterios_aceptacion": [
+        "Dos dispositivos/cuentas distintas; identificar build, Android, red e IDs",
+        "Probar P01–P14 con resultado observado, esperado, estado y evidencia por caso",
+        "Validar cargas, vacíos, errores, reintentos, navegación/rotación y listeners",
+        "Emulador Firebase no se presenta como FCM ni MQTT real"
+      ],
+      "riesgo": "13 tests SDK no equivalen a demostración en dos teléfonos",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B15",
+      "prioridad": "P1",
+      "responsable_sugerido": "QA/Usabilidad",
+      "tarea": "Realizar tres sesiones con participantes reales",
+      "rutas": [
+        "informe §7 protocolo de usabilidad"
+      ],
+      "dependencias": [
+        "B14"
+      ],
+      "criterios_aceptacion": [
+        "Tres participantes reales, tareas, dificultades, consentimiento y actas sin datos innecesarios",
+        "Registrar mejoras aplicadas y una comprobación posterior",
+        "No inventar participantes ni convertir pruebas de IA en estudio humano"
+      ],
+      "riesgo": "Requisito docente pendiente de evidencia humana",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B16",
+      "prioridad": "P2",
+      "responsable_sugerido": "QA",
+      "tarea": "Medir rendimiento en entorno autorizado",
+      "rutas": [
+        "informe §7 rendimiento",
+        "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java:188"
+      ],
+      "dependencias": [
+        "B14"
+      ],
+      "criterios_aceptacion": [
+        "Indicar equipos, red, clientes, mensajes, duración, repeticiones y herramienta",
+        "Medir carga de 50 mensajes, latencia escritura/PUBACK/aviso por separado, CPU/memoria",
+        "Conservar trazas y distribución de resultados; no publicar cifras de diseño como mediciones"
+      ],
+      "riesgo": "No hay mediciones en fuentes inspeccionadas",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    },
+    {
+      "id": "B17",
+      "prioridad": "P1",
+      "responsable_sugerido": "Documentación/Defensa",
+      "tarea": "Reconciliar informe, evidencias y defensa con versión final",
+      "rutas": [
+        "Informe técnico §§5–10",
+        "README.md",
+        "referencias FUENTES.md y ARQUITECTURA.md"
+      ],
+      "dependencias": [
+        "B14",
+        "B15",
+        "B16"
+      ],
+      "criterios_aceptacion": [
+        "Mantener diseño/implementación/prueba separados; anexar resultados reales y commits",
+        "Resolver referencias a archivos inexistentes y manual completo de flavors/emisor/broker",
+        "Preparar presentación y demostración en dos equipos; validar comprensión del estudiante",
+        "Reevaluar rúbrica limpia, sin usar x preexistentes ni L26 fijo como nota"
+      ],
+      "riesgo": "No se puede inferir dominio oral ni calificación docente de este audit",
+      "base_commit": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921"
+    }
+  ],
+  "conclusion": "Línea base compilable y con pruebas locales verificables. No cumple aún el alcance completo: MQTT, incidentes/lecturas y vendido faltan, y FCM real, aceptación completa, usabilidad y rendimiento requieren evidencia. No se declara producto listo ni calificación docente. En Android API35 pasaron dos validaciones de interfaz y falló el recorrido de registro/perfil; su causa raíz queda pendiente de diagnóstico.",
+  "implementation_handoff": {
+    "starting_sha": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921",
+    "recommended_order": [
+      "B02",
+      "B06 + B04",
+      "B03",
+      "B05",
+      "B11",
+      "B12",
+      "B14",
+      "B15/B16",
+      "B17"
+    ],
+    "parallel_independent": [
+      "B07",
+      "B08",
+      "B09",
+      "B01"
+    ],
+    "external_prerequisites": [
+      "Broker de pruebas autorizado con endpoint TLS y credenciales individuales",
+      "Proyecto Firebase de prueba, configuración Android y credenciales Admin SDK en entorno privado",
+      "Dos dispositivos Android o AVD válidos; participantes reales para usabilidad"
+    ],
+    "never_infer": [
+      "PUBACK no implica recepción ni lectura",
+      "Test Firebase SDK no equivale a dos teléfonos",
+      "Build production sin google-services.json no prueba FCM",
+      "Archivos de test o casillas x no prueban ejecución",
+      "Commit a4bd8d6 tiene el mismo árbol que su padre a76815d"
+    ]
+  },
+  "instrumentation_attempts": [
+    {
+      "id": "API37",
+      "tests": 3,
+      "failures": 3,
+      "skipped": 0,
+      "status": "Falló inyector de eventos Espresso: NoSuchMethodException android.hardware.input.InputManager.getInstance; los recorridos no quedaron validados",
+      "evidence": "reports/api37/TEST-goal1-audit(AVD) - 17-_app-emulator.xml"
+    },
+    {
+      "id": "API35",
+      "status": "3 tests de interfaz, 1 fallos y 0 omitidos",
+      "completed": false,
+      "evidence": "backend-android-instrumentation-api35-final.log",
+      "tests": 3,
+      "passed": 2,
+      "failures": 1
+    }
+  ],
+  "test_totals": {
+    "base_jvm_node_firebase_passed": 24,
+    "api35_ui_passed": 2,
+    "api35_ui_failed": 1,
+    "api35_ui_skipped": 0,
+    "passed_base_and_api35": 26,
+    "previous_api37_injector_failures": 3
+  },
+  "execution_notes": {
+    "kind": "audit_notes",
+    "recorded_utc": "2026-12-01T18:08:10.996329+00:00",
+    "notes": [
+      "Se interrumpió un arranque CLI API35 que no entregaba reporte; no se contabiliza como prueba de aplicación y no se dispone de su log completo.",
+      "Un intento directo con Node24 rechazó puerto9000; al inspeccionar no había listener persistente. Comprobaciones breves de bind con Node26 y Node24 pasaron. No se afirma una causa raíz del bloqueo transitorio.",
+      "El intento final con Node26, CI y NO_UPDATE_NOTIFIER inició emuladores y Gradle; tuvo 2 validaciones UI aprobadas y 1 fallo del recorrido de registro/perfil en API35.",
+      "El CLI final advirtió múltiples instancias demo-comunidad. Antes del reintento no se observaban listeners en9000/9099; se conserva la advertencia y no se afirma aislamiento absoluto de toda la máquina.",
+      "El primer intento de instrumentación falló por directorio Gradle backend; el segundo en API37 falló por inyección Espresso. Ninguno acredita el recorrido de aplicación."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+Extracto literal filtrado del logcat producido por la instrumentación.
+Fuente: app/build/outputs/androidTest-results/connected/debug/flavors/emulator/goal1-api35(AVD) - 15/logcat-cl.aik1a.comunidadconectada.ui.FirebaseFlowTest-registerChatProductProfileLogoutAndLogin.txt
+SHA256 original: 298e7d2fb3ca22c75b8f74fe375be4c90248488700b29b30e601baa91ae86166
+Solo proceso de la app de auditoría, PID4480; cuentas y UID sintéticos. No prueba aceptación de perfil RTDB.
+
+L1: 12-01 18:04:27.919  4480  4495 I TestRunner: started: registerChatProductProfileLogoutAndLogin(cl.aik1a.comunidadconectada.ui.FirebaseFlowTest)
+L940: 12-01 18:04:35.054  4480  4480 I FirebaseAuth: Creating user with ui549341121900@example.test with empty reCAPTCHA token
+L963: 12-01 18:04:36.028  4480  4632 D FirebaseAuth: Notifying id token listeners about user ( 4DlredTaynD8T9ZI9kIZ65vZxTVV ).
+L964: 12-01 18:04:36.049  4480  4632 D FirebaseAuth: Notifying auth state listeners about user ( 4DlredTaynD8T9ZI9kIZ65vZxTVV ).
+L1057: 12-01 18:05:06.061  4480  4495 E TestRunner: failed: registerChatProductProfileLogoutAndLogin(cl.aik1a.comunidadconectada.ui.FirebaseFlowTest)
+L1060: 12-01 18:05:06.063  4480  4495 E TestRunner: java.lang.AssertionError: Expected UI text: Vecino UI
+L1062: 12-01 18:05:06.063  4480  4495 E TestRunner: 	at cl.aik1a.comunidadconectada.ui.FirebaseFlowTest.waitText(FirebaseFlowTest.java:27)
+L1063: 12-01 18:05:06.063  4480  4495 E TestRunner: 	at cl.aik1a.comunidadconectada.ui.FirebaseFlowTest.registerChatProductProfileLogoutAndLogin(FirebaseFlowTest.java:37)

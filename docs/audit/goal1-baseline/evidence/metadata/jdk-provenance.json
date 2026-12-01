@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2",
+  "release": "jdk-17.0.21.1+2",
+  "sha256": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+  "checksum_verified": true
+}

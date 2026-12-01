@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cl.aik1a.comunidadconectada.ui.AuthUiTest" tests="3" failures="3" errors="0" skipped="0" time="9.071" timestamp="2026-12-01T17:49:18" hostname="localhost">
+  <properties>
+    <property name="device" value="goal1-audit(AVD) - 17" />
+    <property name="flavor" value="emulator" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="emptyLoginShowsValidation" classname="cl.aik1a.comunidadconectada.ui.AuthUiTest" time="1.776">
+    <failure>java.lang.RuntimeException: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:99)
+at androidx.test.espresso.base.BaseLayerModule.provideEventInjector(BaseLayerModule.java:128)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.provideEventInjector(BaseLayerModule_ProvideEventInjectorFactory.java:36)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:28)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:10)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:52)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:11)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:34)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:12)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.DaggerBaseLayerComponent$ViewInteractionComponentImpl.viewInteraction(DaggerBaseLayerComponent.java:161)
+at androidx.test.espresso.Espresso.onView(Espresso.java:88)
+at cl.aik1a.comunidadconectada.ui.AuthUiTest.emptyLoginShowsValidation(AuthUiTest.java:13)
+... 32 trimmed
+Caused by: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at java.lang.Class.getMethod(Class.java:2942)
+at java.lang.Class.getDeclaredMethod(Class.java:2921)
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:60)
+... 47 more
+</failure>
+  </testcase>
+  <testcase name="registrationRequiresName" classname="cl.aik1a.comunidadconectada.ui.AuthUiTest" time="1.069">
+    <failure>java.lang.RuntimeException: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:99)
+at androidx.test.espresso.base.BaseLayerModule.provideEventInjector(BaseLayerModule.java:128)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.provideEventInjector(BaseLayerModule_ProvideEventInjectorFactory.java:36)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:28)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:10)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:52)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:11)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:34)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:12)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.DaggerBaseLayerComponent$ViewInteractionComponentImpl.viewInteraction(DaggerBaseLayerComponent.java:161)
+at androidx.test.espresso.Espresso.onView(Espresso.java:88)
+at cl.aik1a.comunidadconectada.ui.AuthUiTest.registrationRequiresName(AuthUiTest.java:17)
+... 32 trimmed
+Caused by: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at java.lang.Class.getMethod(Class.java:2942)
+at java.lang.Class.getDeclaredMethod(Class.java:2921)
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:60)
+... 47 more
+</failure>
+  </testcase>
+  <testcase name="registerChatProductProfileLogoutAndLogin" classname="cl.aik1a.comunidadconectada.ui.FirebaseFlowTest" time="0.821">
+    <failure>java.lang.RuntimeException: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:99)
+at androidx.test.espresso.base.BaseLayerModule.provideEventInjector(BaseLayerModule.java:128)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.provideEventInjector(BaseLayerModule_ProvideEventInjectorFactory.java:36)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:28)
+at androidx.test.espresso.base.BaseLayerModule_ProvideEventInjectorFactory.get(BaseLayerModule_ProvideEventInjectorFactory.java:10)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:52)
+at androidx.test.espresso.base.UiControllerImpl_Factory.get(UiControllerImpl_Factory.java:11)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:34)
+at androidx.test.espresso.base.UiControllerModule_ProvideUiControllerFactory.get(UiControllerModule_ProvideUiControllerFactory.java:12)
+at androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck.get(DoubleCheck.java:47)
+at androidx.test.espresso.DaggerBaseLayerComponent$ViewInteractionComponentImpl.viewInteraction(DaggerBaseLayerComponent.java:161)
+at androidx.test.espresso.Espresso.onView(Espresso.java:88)
+at cl.aik1a.comunidadconectada.ui.FirebaseFlowTest.registerChatProductProfileLogoutAndLogin(FirebaseFlowTest.java:31)
+... 32 trimmed
+Caused by: java.lang.NoSuchMethodException: android.hardware.input.InputManager.getInstance []
+at java.lang.Class.getMethod(Class.java:2942)
+at java.lang.Class.getDeclaredMethod(Class.java:2921)
+at androidx.test.espresso.base.InputManagerEventInjectionStrategy.initialize(InputManagerEventInjectionStrategy.java:60)
+... 47 more
+</failure>
+  </testcase>
+</testsuite>

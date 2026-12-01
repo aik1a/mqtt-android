@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cl.aik1a.comunidadconectada.ui.AuthUiTest" tests="3" failures="1" errors="0" skipped="0" time="47.333" timestamp="2026-12-01T18:05:08" hostname="localhost">
+  <properties>
+    <property name="device" value="goal1-api35(AVD) - 15" />
+    <property name="flavor" value="emulator" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="emptyLoginShowsValidation" classname="cl.aik1a.comunidadconectada.ui.AuthUiTest" time="3.666" />
+  <testcase name="registrationRequiresName" classname="cl.aik1a.comunidadconectada.ui.AuthUiTest" time="1.534" />
+  <testcase name="registerChatProductProfileLogoutAndLogin" classname="cl.aik1a.comunidadconectada.ui.FirebaseFlowTest" time="38.158">
+    <failure>java.lang.AssertionError: Expected UI text: Vecino UI
+at org.junit.Assert.fail(Assert.java:89)
+at cl.aik1a.comunidadconectada.ui.FirebaseFlowTest.waitText(FirebaseFlowTest.java:27)
+at cl.aik1a.comunidadconectada.ui.FirebaseFlowTest.registerChatProductProfileLogoutAndLogin(FirebaseFlowTest.java:37)
+</failure>
+  </testcase>
+</testsuite>

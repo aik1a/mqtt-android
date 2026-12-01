@@ -1,0 +1,122 @@
+!  emulators: You are not currently authenticated so some features may not work correctly. Please run firebase login to authenticate the CLI.
+i  emulators: Starting emulators: auth, database
+i  emulators: Detected demo project ID "demo-comunidad", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+!  emulators: It seems that you are running multiple instances of the emulator suite for project demo-comunidad. This may result in unexpected behavior.
+i  database: Database Emulator logging to database-debug.log
+i  Running script: ..\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preEmulatorDebugBuild UP-TO-DATE
+> Task :app:generateEmulatorDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileEmulatorDebug UP-TO-DATE
+> Task :app:checkEmulatorDebugAarMetadata UP-TO-DATE
+> Task :app:generateEmulatorDebugResValues UP-TO-DATE
+> Task :app:mapEmulatorDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateEmulatorDebugResources UP-TO-DATE
+> Task :app:mergeEmulatorDebugResources UP-TO-DATE
+> Task :app:packageEmulatorDebugResources UP-TO-DATE
+> Task :app:parseEmulatorDebugLocalResources UP-TO-DATE
+> Task :app:createEmulatorDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksEmulatorDebug UP-TO-DATE
+> Task :app:processEmulatorDebugMainManifest UP-TO-DATE
+> Task :app:processEmulatorDebugManifest UP-TO-DATE
+> Task :app:processEmulatorDebugManifestForPackage UP-TO-DATE
+> Task :app:processEmulatorDebugResources UP-TO-DATE
+> Task :app:compileEmulatorDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleEmulatorDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preEmulatorDebugAndroidTestBuild SKIPPED
+> Task :app:processEmulatorDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateEmulatorDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:checkEmulatorDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateEmulatorDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mapEmulatorDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateEmulatorDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestResources UP-TO-DATE
+> Task :app:processEmulatorDebugAndroidTestResources UP-TO-DATE
+> Task :app:compileEmulatorDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :app:mergeEmulatorDebugShaders UP-TO-DATE
+> Task :app:compileEmulatorDebugShaders NO-SOURCE
+> Task :app:generateEmulatorDebugAssets UP-TO-DATE
+> Task :app:mergeEmulatorDebugAssets UP-TO-DATE
+> Task :app:compressEmulatorDebugAssets UP-TO-DATE
+> Task :app:desugarEmulatorDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderEmulatorDebug UP-TO-DATE
+> Task :app:mergeEmulatorDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processEmulatorDebugJavaRes NO-SOURCE
+> Task :app:mergeEmulatorDebugJavaResource UP-TO-DATE
+> Task :app:checkEmulatorDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexEmulatorDebug UP-TO-DATE
+> Task :app:mergeLibDexEmulatorDebug UP-TO-DATE
+> Task :app:mergeProjectDexEmulatorDebug UP-TO-DATE
+> Task :app:mergeEmulatorDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeEmulatorDebugNativeLibs NO-SOURCE
+> Task :app:stripEmulatorDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningEmulatorDebug UP-TO-DATE
+> Task :app:writeEmulatorDebugAppMetadata UP-TO-DATE
+> Task :app:writeEmulatorDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageEmulatorDebug UP-TO-DATE
+> Task :app:createEmulatorDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestShaders UP-TO-DATE
+> Task :app:compileEmulatorDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateEmulatorDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressEmulatorDebugAndroidTestAssets UP-TO-DATE
+> Task :app:desugarEmulatorDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:dexBuilderEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processEmulatorDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:mergeEmulatorDebugAndroidTestJavaResource UP-TO-DATE
+> Task :app:checkEmulatorDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:mergeProjectDexEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeEmulatorDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripEmulatorDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:writeEmulatorDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:packageEmulatorDebugAndroidTest UP-TO-DATE
+> Task :app:createEmulatorDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+
+> Task :app:connectedEmulatorDebugAndroidTest
+Starting 3 tests on goal1-api35(AVD) - 15
+
+goal1-api35(AVD) - 15 Tests 2/3 completed. (0 skipped) (0 failed)
+
+> Task :app:connectedEmulatorDebugAndroidTest
+
+cl.aik1a.comunidadconectada.ui.FirebaseFlowTest > registerChatProductProfileLogoutAndLogin[goal1-api35(AVD) - 15] [31mFAILED [0m
+	java.lang.AssertionError: Expected UI text: Vecino UI
+	at org.junit.Assert.fail(Assert.java:89)
+Tests on goal1-api35(AVD) - 15 failed: There was 1 failure(s).
+
+Finished 3 tests on goal1-api35(AVD) - 15
+
+> Task :app:connectedEmulatorDebugAndroidTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:connectedEmulatorDebugAndroidTest'.
+> There were failing tests. See the report at: file:///D:/ChatGPT/2026-12-01/referenced-chatgpt-conversation-this-is-an-2/work/repository/app/build/reports/androidTests/connected/debug/flavors/emulator/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 38s
+61 actionable tasks: 1 executed, 60 up-to-date
+!  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  database: Stopping Database Emulator
+!  Database Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "..\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest" exited with code 1

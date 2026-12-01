@@ -1,0 +1,14 @@
+✔ recipients isolate community, roles and duplicate tokens (2.8771ms)
+✔ announcement requires authorized administrator and complete content (0.2481ms)
+✔ data-only notification carries detail route without exposing body (0.146ms)
+✔ successful delivery is persisted before/after and never repeated (0.241ms)
+✔ uncertain transport outcomes never automatically resend (0.5419ms)
+✔ invalid token is marked permanently (0.1614ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.2567

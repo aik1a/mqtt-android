@@ -1,0 +1,144 @@
+{
+  "repository": "aik1a/mqtt-android",
+  "baseline_branch": "ev5/mvp",
+  "baseline_sha": "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921",
+  "baseline_tree": "209139447a77924445423ba7c1cf55343fc9aa41",
+  "parent_sha": "a76815dbd5c364b54128e5266ee420f5866b84bf",
+  "parent_tree": "209139447a77924445423ba7c1cf55343fc9aa41",
+  "main_sha_at_clone": "c0e5abf867b467be54ff576e04a7f119d01c19a4",
+  "audit_branch": "audit/goal1-baseline",
+  "tracked_file_count": 43,
+  "tracked_files": [
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "app/build.gradle",
+    "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/AuthUiTest.java",
+    "app/src/androidTest/java/cl/aik1a/comunidadconectada/ui/FirebaseFlowTest.java",
+    "app/src/emulator/AndroidManifest.xml",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/cl/aik1a/comunidadconectada/CommunityApp.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/auth/AuthRepository.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/auth/Validation.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/data/CommunityRepository.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/model/Profile.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/notifications/AnnouncementMessagingService.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/notifications/DeviceTokens.java",
+    "app/src/main/java/cl/aik1a/comunidadconectada/ui/MainActivity.java",
+    "app/src/main/res/drawable/ic_notification.xml",
+    "app/src/main/res/layout/activity_main.xml",
+    "app/src/main/res/layout/screen_auth.xml",
+    "app/src/main/res/layout/screen_detail.xml",
+    "app/src/main/res/layout/screen_feed.xml",
+    "app/src/main/res/layout/screen_home.xml",
+    "app/src/main/res/layout/screen_profile.xml",
+    "app/src/main/res/layout/screen_register.xml",
+    "app/src/main/res/values/styles.xml",
+    "app/src/test/java/cl/aik1a/comunidadconectada/auth/ValidationTest.java",
+    "backend/delivery.js",
+    "backend/package-lock.json",
+    "backend/package.json",
+    "backend/seed-emulator.js",
+    "backend/sender.js",
+    "backend/test/delivery.test.js",
+    "backend/test/integration/auth.test.js",
+    "backend/test/integration/database.test.js",
+    "build.gradle",
+    "database.rules.json",
+    "firebase.json",
+    "gradle.properties",
+    "gradle/wrapper/gradle-wrapper.jar",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "gradlew",
+    "gradlew.bat",
+    "settings.gradle"
+  ],
+  "application_unchanged": true,
+  "source_history": [
+    "a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921 2026-11-25T17:16:43-03:00 209139447a77924445423ba7c1cf55343fc9aa41 fix: isolate emulator Firebase options from private production configuration",
+    "a76815dbd5c364b54128e5266ee420f5866b84bf 2026-11-25T17:14:46-03:00 209139447a77924445423ba7c1cf55343fc9aa41 feat: implement I1 authentication community feeds secured RTDB and trusted FCM sender",
+    "c0e5abf867b467be54ff576e04a7f119d01c19a4 2026-11-25T17:04:53-03:00 e1b5eed08f22dba451181dd7a821f6825bfbd28f chore: initialize native Android Java XML Groovy skeleton",
+    "a3e2e7a6f707f82e629643ea7b0b856f223fd3f1 2026-11-25T17:00:08-03:00 353beb7451d827c25291a437f835b1571a6eb043 chore: initialize Comunidad Conectada repository"
+  ],
+  "apk_artifacts": [
+    {
+      "path": "app/build/outputs/apk/androidTest/emulator/debug/app-emulator-debug-androidTest.apk",
+      "bytes": 577735,
+      "sha256": "10ca13ca1aafb5dfb5c3a473e70e56895ebd5144e2bddcfa3b0148d2903c649b"
+    },
+    {
+      "path": "app/build/outputs/apk/emulator/debug/app-emulator-debug.apk",
+      "bytes": 4503530,
+      "sha256": "c9d120a377c90c719ba11a5b40e414bfebb90ecca6761bf887ac5a16e4895c99"
+    },
+    {
+      "path": "app/build/outputs/apk/production/debug/app-production-debug.apk",
+      "bytes": 4503366,
+      "sha256": "ff2c76f431a69d0fa946147fe82f62b2d348d184c48c03b8759748d74c387a76"
+    }
+  ],
+  "lint": [
+    {
+      "path": "app/build/reports/lint-results-emulatorDebug.xml",
+      "errors": 0,
+      "warnings": 44,
+      "issue_counts": {
+        "GradleDependency": 5,
+        "DataExtractionRules": 1,
+        "Overdraw": 1,
+        "MissingApplicationIcon": 1,
+        "Autofill": 3,
+        "SetTextI18n": 5,
+        "HardcodedText": 28
+      }
+    },
+    {
+      "path": "app/build/reports/lint-results-productionDebug.xml",
+      "errors": 0,
+      "warnings": 44,
+      "issue_counts": {
+        "GradleDependency": 5,
+        "DataExtractionRules": 1,
+        "Overdraw": 1,
+        "MissingApplicationIcon": 1,
+        "Autofill": 3,
+        "SetTextI18n": 5,
+        "HardcodedText": 28
+      }
+    }
+  ],
+  "junit": [
+    {
+      "path": "app/build/outputs/androidTest-results/connected/debug/flavors/emulator/TEST-goal1-api35(AVD) - 15-_app-emulator.xml",
+      "name": "cl.aik1a.comunidadconectada.ui.AuthUiTest",
+      "tests": "3",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-01T18:05:08",
+      "time": "47.333",
+      "cases": [
+        "emptyLoginShowsValidation",
+        "registrationRequiresName",
+        "registerChatProductProfileLogoutAndLogin"
+      ]
+    },
+    {
+      "path": "app/build/test-results/testEmulatorDebugUnitTest/TEST-cl.aik1a.comunidadconectada.auth.ValidationTest.xml",
+      "name": "cl.aik1a.comunidadconectada.auth.ValidationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-01T17:35:53",
+      "time": "0.004",
+      "cases": [
+        "rejectsMissingFields",
+        "rejectsBlankAndOversizedContent",
+        "validatesProductPrices",
+        "rejectsBadEmailHomeAndShortPassword",
+        "acceptsAlphanumericHomeAndSharedHome"
+      ]
+    }
+  ]
+}

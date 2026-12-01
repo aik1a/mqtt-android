@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.aik1a.comunidadconectada.auth.ValidationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T17:35:53" hostname="AIK1A" time="0.004">
+  <properties/>
+  <testcase name="rejectsMissingFields" classname="cl.aik1a.comunidadconectada.auth.ValidationTest" time="0.002"/>
+  <testcase name="rejectsBlankAndOversizedContent" classname="cl.aik1a.comunidadconectada.auth.ValidationTest" time="0.001"/>
+  <testcase name="validatesProductPrices" classname="cl.aik1a.comunidadconectada.auth.ValidationTest" time="0.0"/>
+  <testcase name="rejectsBadEmailHomeAndShortPassword" classname="cl.aik1a.comunidadconectada.auth.ValidationTest" time="0.0"/>
+  <testcase name="acceptsAlphanumericHomeAndSharedHome" classname="cl.aik1a.comunidadconectada.auth.ValidationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

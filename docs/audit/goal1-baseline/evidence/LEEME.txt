@@ -1,0 +1,11 @@
+GOAL1 — Evidencias de auditoría
+
+Base: a4bd8d68a6bb28c13422b7ba89a0fbe1e4cfb921
+
+Los logs y XML pertenecen a ejecuciones reales del 1 de diciembre de 2026.
+Se mantienen los intentos fallidos de entorno y sus reintentos para no ocultar resultados.
+Los códigos de recuperación de Auth Emulator se redactaron; no son credenciales de producción.
+MANIFEST.json identifica huellas entregadas y originales.
+No se incluyen los DOCX/XLSX completos ni google-services.json, ADC, secretos de broker, node_modules o SDK.
+No confundir FCM unitario, Firebase Emulator ni instrumentación local con entrega FCM/MQTT real.
+Leer GOAL1_Auditoria.html y GOAL1_Datos.json para alcance, limitaciones y backlog.

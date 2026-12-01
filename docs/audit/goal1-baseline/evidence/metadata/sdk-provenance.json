@@ -1,0 +1,12 @@
+{
+  "url": "https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip",
+  "sha256": "90ae805d20434428bffcb699c290860f19bb5f66a67e6b330067e3de801fb04a",
+  "command": [
+    "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\toolchain\\android-sdk\\cmdline-tools\\latest\\bin\\sdkmanager.bat",
+    "--sdk_root=D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\toolchain\\android-sdk",
+    "platforms;android-35",
+    "build-tools;35.0.0",
+    "platform-tools"
+  ],
+  "exit_code": 0
+}

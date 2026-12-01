@@ -1,0 +1,11 @@
+{
+  "kind": "audit_notes",
+  "recorded_utc": "2026-12-01T18:08:10.996329+00:00",
+  "notes": [
+    "Se interrumpió un arranque CLI API35 que no entregaba reporte; no se contabiliza como prueba de aplicación y no se dispone de su log completo.",
+    "Un intento directo con Node24 rechazó puerto9000; al inspeccionar no había listener persistente. Comprobaciones breves de bind con Node26 y Node24 pasaron. No se afirma una causa raíz del bloqueo transitorio.",
+    "El intento final con Node26, CI y NO_UPDATE_NOTIFIER inició emuladores y Gradle; tuvo 2 validaciones UI aprobadas y 1 fallo del recorrido de registro/perfil en API35.",
+    "El CLI final advirtió múltiples instancias demo-comunidad. Antes del reintento no se observaban listeners en9000/9099; se conserva la advertencia y no se afirma aislamiento absoluto de toda la máquina.",
+    "El primer intento de instrumentación falló por directorio Gradle backend; el segundo en API37 falló por inyección Espresso. Ninguno acredita el recorrido de aplicación."
+  ]
+}

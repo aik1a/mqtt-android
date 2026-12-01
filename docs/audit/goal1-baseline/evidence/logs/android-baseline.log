@@ -1,0 +1,73 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preEmulatorDebugBuild UP-TO-DATE
+> Task :app:mergeEmulatorDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateEmulatorDebugBuildConfig
+> Task :app:javaPreCompileEmulatorDebug
+> Task :app:generateEmulatorDebugResValues
+> Task :app:checkEmulatorDebugAarMetadata
+> Task :app:mapEmulatorDebugSourceSetPaths
+> Task :app:generateEmulatorDebugResources
+> Task :app:packageEmulatorDebugResources
+> Task :app:mergeEmulatorDebugResources
+> Task :app:createEmulatorDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksEmulatorDebug
+> Task :app:parseEmulatorDebugLocalResources
+> Task :app:processEmulatorDebugMainManifest
+> Task :app:processEmulatorDebugManifest
+> Task :app:mergeEmulatorDebugShaders
+> Task :app:compileEmulatorDebugShaders NO-SOURCE
+> Task :app:generateEmulatorDebugAssets UP-TO-DATE
+> Task :app:mergeEmulatorDebugAssets
+> Task :app:compressEmulatorDebugAssets
+> Task :app:desugarEmulatorDebugFileDependencies
+> Task :app:processEmulatorDebugJavaRes NO-SOURCE
+> Task :app:mergeEmulatorDebugJniLibFolders
+> Task :app:checkEmulatorDebugDuplicateClasses
+> Task :app:mergeEmulatorDebugNativeLibs NO-SOURCE
+> Task :app:mergeEmulatorDebugJavaResource
+> Task :app:stripEmulatorDebugDebugSymbols NO-SOURCE
+> Task :app:mergeLibDexEmulatorDebug
+> Task :app:validateSigningEmulatorDebug
+> Task :app:processEmulatorDebugManifestForPackage
+> Task :app:writeEmulatorDebugAppMetadata
+> Task :app:mergeExtDexEmulatorDebug
+> Task :app:writeEmulatorDebugSigningConfigVersions
+> Task :app:preEmulatorDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileEmulatorDebugUnitTest
+> Task :app:processEmulatorDebugUnitTestJavaRes NO-SOURCE
+> Task :app:preEmulatorDebugAndroidTestBuild SKIPPED
+> Task :app:generateEmulatorDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:processEmulatorDebugResources
+
+> Task :app:compileEmulatorDebugJavaWithJavac
+Note: D:\ChatGPT\2026-12-01\referenced-chatgpt-conversation-this-is-an-2\work\repository\app\src\main\java\cl\aik1a\comunidadconectada\ui\MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderEmulatorDebug
+> Task :app:mergeEmulatorDebugGlobalSynthetics
+> Task :app:bundleEmulatorDebugClassesToRuntimeJar
+> Task :app:bundleEmulatorDebugClassesToCompileJar
+> Task :app:mergeProjectDexEmulatorDebug
+> Task :app:generateEmulatorDebugLintReportModel
+> Task :app:compileEmulatorDebugUnitTestJavaWithJavac
+> Task :app:testEmulatorDebugUnitTest
+> Task :app:generateEmulatorDebugAndroidTestLintModel
+> Task :app:generateEmulatorDebugUnitTestLintModel
+> Task :app:packageEmulatorDebug
+> Task :app:createEmulatorDebugApkListingFileRedirect
+> Task :app:assembleEmulatorDebug
+> Task :app:lintAnalyzeEmulatorDebugAndroidTest
+> Task :app:lintAnalyzeEmulatorDebugUnitTest
+> Task :app:lintAnalyzeEmulatorDebug
+
+> Task :app:lintReportEmulatorDebug
+Wrote HTML report to file:///D:/ChatGPT/2026-12-01/referenced-chatgpt-conversation-this-is-an-2/work/repository/app/build/reports/lint-results-emulatorDebug.html
+
+> Task :app:lintEmulatorDebug
+
+BUILD SUCCESSFUL in 2m 17s
+48 actionable tasks: 48 executed

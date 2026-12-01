@@ -1,0 +1,271 @@
+{
+  "description": "Evidencias de ejecución real Goal1; los enlaces de recuperación locales se redactaron al empaquetar. Las huellas originales permiten distinguir la copia de trabajo de la entregada.",
+  "files": [
+    {
+      "file": "logs/android-baseline.log",
+      "bytes": 3841,
+      "sha256": "afcf4997eb1790e3900248ef299ef12e4197fea9541605361ec3e28646b9e6c6",
+      "original_sha256": "afcf4997eb1790e3900248ef299ef12e4197fea9541605361ec3e28646b9e6c6",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/android-production-unconfigured.log",
+      "bytes": 3715,
+      "sha256": "3eb092d522049210ab7eee5afb3e5948636e6687f72eb676dc7c212250f1dc83",
+      "original_sha256": "3eb092d522049210ab7eee5afb3e5948636e6687f72eb676dc7c212250f1dc83",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/android35-install.log",
+      "bytes": 17961,
+      "sha256": "f073eec2cdc3af30f20d8025a861fc723fcfc3f4dbecddc305c63f51dd1d9ed6",
+      "original_sha256": "f073eec2cdc3af30f20d8025a861fc723fcfc3f4dbecddc305c63f51dd1d9ed6",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/api35-flow-diagnostic.log",
+      "bytes": 1578,
+      "sha256": "508871ba197fb0f654cadda04e69d02042cd61d414a9ea91f94cf3153bad9f89",
+      "original_sha256": "508871ba197fb0f654cadda04e69d02042cd61d414a9ea91f94cf3153bad9f89",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/avd-prepare.log",
+      "bytes": 87,
+      "sha256": "f8a408665fb80180169a6ef44d3f071b0da14c493f2dabc40e26871ce45952c8",
+      "original_sha256": "f8a408665fb80180169a6ef44d3f071b0da14c493f2dabc40e26871ce45952c8",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-android-instrumentation-api35-direct.log",
+      "bytes": 823,
+      "sha256": "a716af2f9263bac54bbba4781af0be0eed2fe408491f8810a5f7721a997e3659",
+      "original_sha256": "a716af2f9263bac54bbba4781af0be0eed2fe408491f8810a5f7721a997e3659",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-android-instrumentation-api35-final.log",
+      "bytes": 7176,
+      "sha256": "e2efa7a29c109e1f0a91c2233ef1c5953f3028c070b64afa27cbd7623ae694d0",
+      "original_sha256": "e2efa7a29c109e1f0a91c2233ef1c5953f3028c070b64afa27cbd7623ae694d0",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-android-instrumentation-retry.log",
+      "bytes": 7708,
+      "sha256": "c1fdee953465ab68d2d4755a25685b1a15ce75f4bb02c74e9fe8aa6fb89bf020",
+      "original_sha256": "c1fdee953465ab68d2d4755a25685b1a15ce75f4bb02c74e9fe8aa6fb89bf020",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-android-instrumentation.log",
+      "bytes": 1887,
+      "sha256": "426bbed865763d898915aa993a49ddd173f844c4b71b8258569cac3cdf4dba46",
+      "original_sha256": "426bbed865763d898915aa993a49ddd173f844c4b71b8258569cac3cdf4dba46",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-install.log",
+      "bytes": 2139,
+      "sha256": "8cb110e4042951cb69cd104cf91c349e419a436cc54e88c56394b2ed2c85d08e",
+      "original_sha256": "8cb110e4042951cb69cd104cf91c349e419a436cc54e88c56394b2ed2c85d08e",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-integration.log",
+      "bytes": 6784,
+      "sha256": "45da46a29f255d9d29a060396cb3fde4bb7c193af6c0bcbc13aec542f1754f66",
+      "original_sha256": "d89e3bbd6b3d149d6fe6e7d08011e4ec28725625b96103c1fdd63f4a654c20fd",
+      "redacted_local_reset_code": true
+    },
+    {
+      "file": "logs/backend-unit-retry.log",
+      "bytes": 562,
+      "sha256": "d26d00d42e094a953d6a56e11f8770032fe55472582a6b5ad306b9980baff32c",
+      "original_sha256": "d26d00d42e094a953d6a56e11f8770032fe55472582a6b5ad306b9980baff32c",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/backend-unit.log",
+      "bytes": 927,
+      "sha256": "4d5935c9d9948083e41641fdf121983225aa9029530273e3b1d583025ed2c902",
+      "original_sha256": "4d5935c9d9948083e41641fdf121983225aa9029530273e3b1d583025ed2c902",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "logs/gradle-version.log",
+      "bytes": 1118,
+      "sha256": "0244ab0f1ab4844b17aa98fb65742601e78e092ecdac13aab98290c1613c9b79",
+      "original_sha256": "0244ab0f1ab4844b17aa98fb65742601e78e092ecdac13aab98290c1613c9b79",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/android-baseline.json",
+      "bytes": 535,
+      "sha256": "faa8eda997204d5a6316e1a00f800c42ed86e71fc1e7435abcd98aff033a8ccb",
+      "original_sha256": "faa8eda997204d5a6316e1a00f800c42ed86e71fc1e7435abcd98aff033a8ccb",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/android-production-unconfigured.json",
+      "bytes": 535,
+      "sha256": "ddfbd2662ccd4f9b7f3f6754f3ef10225316529e2ac3af45fd32fde3aa2c9831",
+      "original_sha256": "ddfbd2662ccd4f9b7f3f6754f3ef10225316529e2ac3af45fd32fde3aa2c9831",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/android35-boot.json",
+      "bytes": 102,
+      "sha256": "feeaef8fb35884207cd20ff328abdb6670787719dd16f17c44577ed404c8e841",
+      "original_sha256": "feeaef8fb35884207cd20ff328abdb6670787719dd16f17c44577ed404c8e841",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/android35-install.json",
+      "bytes": 364,
+      "sha256": "2b66783ab5f8df0067a833d294992370d60ec8474b44fae18b44264bf9c0de6e",
+      "original_sha256": "2b66783ab5f8df0067a833d294992370d60ec8474b44fae18b44264bf9c0de6e",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-android-instrumentation-api35-direct.json",
+      "bytes": 794,
+      "sha256": "eea9748cf0601225d60dfa5d114de76bddc3f40ee0a0b6dbb065f1e0e165d219",
+      "original_sha256": "eea9748cf0601225d60dfa5d114de76bddc3f40ee0a0b6dbb065f1e0e165d219",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-android-instrumentation-api35-final.json",
+      "bytes": 690,
+      "sha256": "534b568c6540b0e960022c30b7c3ae3f7d81f0aa50f8be1106c9a253a58cee6a",
+      "original_sha256": "534b568c6540b0e960022c30b7c3ae3f7d81f0aa50f8be1106c9a253a58cee6a",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-android-instrumentation-retry.json",
+      "bytes": 717,
+      "sha256": "cc5a07cb8ca5406ed4dba99120f545fff6f699bd9c28170ae98cec1c45b3fe3b",
+      "original_sha256": "cc5a07cb8ca5406ed4dba99120f545fff6f699bd9c28170ae98cec1c45b3fe3b",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-android-instrumentation.json",
+      "bytes": 699,
+      "sha256": "a30f142d6b53298ec2cb2312fd8f5e5387659f033387fdf4213f20b554f3a2ea",
+      "original_sha256": "a30f142d6b53298ec2cb2312fd8f5e5387659f033387fdf4213f20b554f3a2ea",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-install.json",
+      "bytes": 387,
+      "sha256": "5ba5fded51d432d285be9d85c2a04dfcfa52d9d2f94611a71be78f8ab45c1a13",
+      "original_sha256": "5ba5fded51d432d285be9d85c2a04dfcfa52d9d2f94611a71be78f8ab45c1a13",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-integration.json",
+      "bytes": 359,
+      "sha256": "35eae0783fe446d82f9214e6e19c812589b9b6683daa088b24f32bafced43ccf",
+      "original_sha256": "35eae0783fe446d82f9214e6e19c812589b9b6683daa088b24f32bafced43ccf",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-unit-retry.json",
+      "bytes": 361,
+      "sha256": "5fadbd7e93b6c3f7409e72b2a3f3ece07ebcb30bbb6e4863b0a9d79267f2d7f2",
+      "original_sha256": "5fadbd7e93b6c3f7409e72b2a3f3ece07ebcb30bbb6e4863b0a9d79267f2d7f2",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/backend-unit.json",
+      "bytes": 349,
+      "sha256": "58d0a9ef0ff00ab1c833fca159c51c917f7fc494bb82d29872eff863e1d7bf4d",
+      "original_sha256": "58d0a9ef0ff00ab1c833fca159c51c917f7fc494bb82d29872eff863e1d7bf4d",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/execution-notes.json",
+      "bytes": 1047,
+      "sha256": "64f73916866cc569ae48d31f09fdfb110d2b90c8ee6198e47cb559b5ec5fa043",
+      "original_sha256": "64f73916866cc569ae48d31f09fdfb110d2b90c8ee6198e47cb559b5ec5fa043",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/gradle-version.json",
+      "bytes": 413,
+      "sha256": "fca3ceda9ce8409e376c6a5173ca604fa9cf0e1c922a8330f1f8f78f51972c0a",
+      "original_sha256": "fca3ceda9ce8409e376c6a5173ca604fa9cf0e1c922a8330f1f8f78f51972c0a",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/repository-snapshot.json",
+      "bytes": 5879,
+      "sha256": "78b38d512f30fcb8c3376731698b86322dac668e805bfd16cb2f13e334b1cd91",
+      "original_sha256": "78b38d512f30fcb8c3376731698b86322dac668e805bfd16cb2f13e334b1cd91",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/sources.json",
+      "bytes": 565,
+      "sha256": "e68d09e0fb96f2758c589acc21f9f11eefc8238375294bd1c2a237daf4dd8c3f",
+      "original_sha256": "e68d09e0fb96f2758c589acc21f9f11eefc8238375294bd1c2a237daf4dd8c3f",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "reports/api37/TEST-goal1-audit(AVD) - 17-_app-emulator.xml",
+      "bytes": 7282,
+      "sha256": "d249c2b1b156e9a140a789679d52849ec447d6dbce1fc780892aba0c2293bc1c",
+      "original_sha256": "d249c2b1b156e9a140a789679d52849ec447d6dbce1fc780892aba0c2293bc1c",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "reports/lint-results-emulatorDebug.xml",
+      "bytes": 104795,
+      "sha256": "24653fedda98680832781efea07560c5ba89ee08cc19ce8cdcf2719afe004c8a",
+      "original_sha256": "24653fedda98680832781efea07560c5ba89ee08cc19ce8cdcf2719afe004c8a",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "reports/lint-results-productionDebug.xml",
+      "bytes": 104795,
+      "sha256": "24653fedda98680832781efea07560c5ba89ee08cc19ce8cdcf2719afe004c8a",
+      "original_sha256": "24653fedda98680832781efea07560c5ba89ee08cc19ce8cdcf2719afe004c8a",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "reports/outputs/androidTest-results/connected/debug/flavors/emulator/TEST-goal1-api35(AVD) - 15-_app-emulator.xml",
+      "bytes": 1124,
+      "sha256": "79087080951cb7bd6e4fdbb94c2f2e9691e8eb37d53da5c3528832d05e59f43a",
+      "original_sha256": "79087080951cb7bd6e4fdbb94c2f2e9691e8eb37d53da5c3528832d05e59f43a",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "reports/test-results/testEmulatorDebugUnitTest/TEST-cl.aik1a.comunidadconectada.auth.ValidationTest.xml",
+      "bytes": 947,
+      "sha256": "848a9580e4d1ebf25b0efe32dfdadae5b86bf646431dc312cc42dfc672e18590",
+      "original_sha256": "848a9580e4d1ebf25b0efe32dfdadae5b86bf646431dc312cc42dfc672e18590",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/jdk-provenance.json",
+      "bytes": 241,
+      "sha256": "b6ec61495dbead94df293ea68da00d3714f87b71c4a8f40357642521837bd607",
+      "original_sha256": "b6ec61495dbead94df293ea68da00d3714f87b71c4a8f40357642521837bd607",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/sdk-provenance.json",
+      "bytes": 569,
+      "sha256": "558379d1b1d0d2712fff884bec044c70394421c2a0798fb51b85743d30f94ded",
+      "original_sha256": "558379d1b1d0d2712fff884bec044c70394421c2a0798fb51b85743d30f94ded",
+      "redacted_local_reset_code": false
+    },
+    {
+      "file": "metadata/jdk17.sha256.txt",
+      "bytes": 117,
+      "sha256": "1a618672e132e5a57ae7cf9f760351433527b281b3d08cb47d362febe0fe889f",
+      "original_sha256": "1a618672e132e5a57ae7cf9f760351433527b281b3d08cb47d362febe0fe889f",
+      "redacted_local_reset_code": false
+    }
+  ]
+}

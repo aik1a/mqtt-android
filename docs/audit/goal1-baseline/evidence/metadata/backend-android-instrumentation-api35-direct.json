@@ -1,0 +1,20 @@
+{
+  "id": "backend-android-instrumentation-api35-direct",
+  "started_utc": "2026-12-01T18:02:21.587521+00:00",
+  "duration_seconds": 3.44,
+  "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+  "command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "node_modules/firebase-tools/lib/bin/firebase.js",
+    "emulators:exec",
+    "--project",
+    "demo-comunidad",
+    "--config",
+    "../firebase.json",
+    "--only",
+    "auth,database",
+    "..\\gradlew.bat -p .. --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+  ],
+  "exit_code": 1,
+  "log": "backend-android-instrumentation-api35-direct.log"
+}

@@ -1,0 +1,8 @@
+{
+  "command": [
+    "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\toolchain\\android-sdk\\cmdline-tools\\latest\\bin\\sdkmanager.bat",
+    "--sdk_root=D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\toolchain\\android35",
+    "system-images;android-35;google_apis;x86_64"
+  ],
+  "exit_code": 0
+}

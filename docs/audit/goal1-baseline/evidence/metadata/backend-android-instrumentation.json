@@ -1,0 +1,19 @@
+{
+  "id": "backend-android-instrumentation",
+  "started_utc": "2026-12-01T17:43:11.195953+00:00",
+  "duration_seconds": 122.98,
+  "cwd": "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend",
+  "command": [
+    "D:\\ChatGPT\\2026-12-01\\referenced-chatgpt-conversation-this-is-an-2\\work\\repository\\backend\\node_modules\\.bin\\firebase.cmd",
+    "emulators:exec",
+    "--project",
+    "demo-comunidad",
+    "--config",
+    "../firebase.json",
+    "--only",
+    "auth,database",
+    "..\\gradlew.bat --no-daemon --console=plain connectedEmulatorDebugAndroidTest"
+  ],
+  "exit_code": 1,
+  "log": "backend-android-instrumentation.log"
+}
