@@ -96,3 +96,40 @@ test('invalid and incomplete profiles are rejected',async()=>{
   for(const patch of [{name:''},{name:'   '},{home:'311/A'},{home:null},{role:'owner'},{communityId:null},{other:true}])
     await assertFails(set(ref(db('new'),'users/new'),{...profile(),...patch}));
 });
+
+
+test('alerts enforce owner, community, QoS delivery states and administrator transitions', async () => {
+  const incident={id:'a1',communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
+    createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
+  await assertFails(set(ref(db('two'),path+'alerts/a1'),incident));
+  await assertFails(set(ref(db('one'),path+'alerts/a1'),{...incident,id:'forged'}));
+  await assertFails(set(ref(db('one'),path+'alerts/a2'),{...incident,id:'a2',createdAt:123}));
+  await assertSucceeds(set(ref(db('one'),path+'alerts/a1'),incident));
+  assert.equal((await assertSucceeds(get(feed('two','alerts')))).child('a1/state').val(),'active');
+  await assertFails(update(ref(db('two'),path+'alerts/a1'),{deliveryState:'sent'}));
+  await assertFails(update(ref(db('one'),path+'alerts/a1'),{state:'closed'}));
+  await assertSucceeds(update(ref(db('one'),path+'alerts/a1'),{deliveryState:'sent'}));
+  await assertFails(update(ref(db('one'),path+'alerts/a1'),{deliveryState:'pending'}));
+  await assertSucceeds(update(ref(db('admin'),path+'alerts/a1'),{state:'attended'}));
+  await assertSucceeds(update(ref(db('admin'),path+'alerts/a1'),{state:'closed'}));
+  await assertFails(update(ref(db('admin'),path+'alerts/a1'),{state:'active'}));
+  await assertFails(update(ref(db('admin'),path+'alerts/a1'),{home:'999'}));
+  await assertFails(get(ref(db('foreign'),path+'alerts/a1')));
+  await assertFails(get(ref(db(null),path+'alerts/a1')));
+  await assertFails(get(ref(db('two'),path+'alerts')));
+});
+
+test('alert read receipts are per-UID, once only, and count unique residents', async () => {
+  const alarm={id:'a1',communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
+    createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
+  await assertFails(set(ref(db('two'),path+'alertReads/missing/two'),{readAt:serverTimestamp()}));
+  await assertSucceeds(set(ref(db('one'),path+'alerts/a1'),alarm));
+  await assertFails(set(ref(db('one'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('foreign'),path+'alertReads/a1/foreign'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:1}));
+  await assertSucceeds(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertSucceeds(set(ref(db('one'),path+'alertReads/a1/one'),{readAt:serverTimestamp()}));
+  const reads=await assertSucceeds(get(ref(db('admin'),path+'alertReads/a1')));
+  assert.equal(reads.size,2);
+});
