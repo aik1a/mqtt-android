@@ -62,3 +62,15 @@ jobs:
             app/build/reports/
             app/build/test-results/
             app/build/outputs/apk/emulator/debug/
+
+  mqtt_tls_acl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Mosquitto CLI and broker
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y mosquitto mosquitto-clients openssl
+      - name: Test TLS, QoS 1 and broker topic ACL with two clients
+        run: bash scripts/test_mqtt_tls_acl.sh
