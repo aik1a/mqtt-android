@@ -21,11 +21,14 @@ import cl.aik1a.comunidadconectada.auth.*;
 import cl.aik1a.comunidadconectada.data.*;
 import cl.aik1a.comunidadconectada.model.Profile;
 import cl.aik1a.comunidadconectada.notifications.DeviceTokens;
+import cl.aik1a.comunidadconectada.mqtt.MqttAlertClient;
 
 public class MainActivity extends Activity {
     private FirebaseAuth auth;
     private AuthRepository accounts;
     private CommunityRepository store;
+    private AlertRepository alertStore;
+    private MqttAlertClient mqtt;
     private Profile profile;
     private FrameLayout content;
     private TextView status;
@@ -35,7 +38,7 @@ public class MainActivity extends Activity {
     private ValueEventListener connectionListener;
     private boolean active, busy;
     private int screen;
-    private String page="home", feed="messages", pendingId, pendingCommunity;
+    private String page="home", feed="messages", pendingId, pendingCommunity, pendingAlertId, pendingAlertCommunity;
     private final ArrayList<DataSnapshot> items=new ArrayList<>();
 
     @Override public void onCreate(Bundle state) {
@@ -48,9 +51,14 @@ public class MainActivity extends Activity {
             v.setPadding(p+bars.left,p+bars.top,p+bars.right,p+bars.bottom);return insets;
         });
         captureIntent(getIntent());
-        if(state!=null) {pendingId=state.getString("announcementId",pendingId);pendingCommunity=state.getString("communityId",pendingCommunity);}
+        if(state!=null) {
+            pendingId=state.getString("announcementId",pendingId);pendingCommunity=state.getString("communityId",pendingCommunity);
+            pendingAlertId=state.getString("alertId",pendingAlertId);pendingAlertCommunity=state.getString("alertCommunityId",pendingAlertCommunity);
+        }
         if(!CommunityApp.configured) {status.setText("Falta configurar Firebase. Agrega google-services.json y recompila productionDebug, o usa el flavor emulator.");return;}
         auth=FirebaseAuth.getInstance();accounts=new AuthRepository();store=new CommunityRepository();
+        alertStore=new AlertRepository();
+        mqtt=new MqttAlertClient(this,alertStore,message->runOnUiThread(()->note(message)));
     }
     @Override protected void onStart() {
         super.onStart();active=true;
@@ -70,12 +78,27 @@ public class MainActivity extends Activity {
     }
     @Override public void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);out.putString("announcementId",pendingId);out.putString("communityId",pendingCommunity);
+        out.putString("alertId",pendingAlertId);out.putString("alertCommunityId",pendingAlertCommunity);
+    }
+    @Override protected void onDestroy() {
+        if(mqtt!=null) mqtt.close();
+        super.onDestroy();
     }
     @Override protected void onNewIntent(Intent intent) {super.onNewIntent(intent);setIntent(intent);captureIntent(intent);if(profile!=null) route();}
     private void captureIntent(Intent intent) {
-        if(intent!=null && intent.hasExtra("announcementId")) {
-            String id=intent.getStringExtra("announcementId"),cid=intent.getStringExtra("communityId");
-            if(id!=null && cid!=null && id.matches("[-A-Za-z0-9_]{1,128}") && cid.matches("[A-Za-z0-9_-]{1,64}")) {pendingId=id;pendingCommunity=cid;}
+        if(intent==null) return;
+        String cid=intent.getStringExtra("communityId");
+        if(intent.hasExtra("announcementId")) {
+            String id=intent.getStringExtra("announcementId");
+            if(id!=null && cid!=null && id.matches("[-A-Za-z0-9_]{1,128}") && cid.matches("[A-Za-z0-9_-]{1,64}")) {
+                pendingId=id;pendingCommunity=cid;
+            }
+        }
+        if(intent.hasExtra("alertId")) {
+            String id=intent.getStringExtra("alertId");
+            if(id!=null && cid!=null && id.matches("[-A-Za-z0-9_]{1,128}") && cid.matches("[A-Za-z0-9_-]{1,64}")) {
+                pendingAlertId=id;pendingAlertCommunity=cid;
+            }
         }
     }
     private void detach() {if(watched!=null && listener!=null) watched.removeEventListener(listener);watched=null;listener=null;}
@@ -145,7 +168,12 @@ public class MainActivity extends Activity {
         });
     }
     private void route() {
-        if(pendingId!=null) {
+        if(pendingAlertId!=null) {
+            if(!profile.communityId.equals(pendingAlertCommunity)) {
+                pendingAlertId=null;pendingAlertCommunity=null;home();note("La alerta no pertenece a tu comunidad.");return;
+            }
+            String id=pendingAlertId;pendingAlertId=null;pendingAlertCommunity=null;alertDetail(id);
+        } else if(pendingId!=null) {
             if(!profile.communityId.equals(pendingCommunity)) {pendingId=null;pendingCommunity=null;home();note("El anuncio no pertenece a tu comunidad.");return;}
             String id=pendingId;pendingId=null;pendingCommunity=null;detail(id);
         } else home();
@@ -153,13 +181,14 @@ public class MainActivity extends Activity {
     private void home() {
         show(R.layout.screen_home,"home");((TextView)findViewById(R.id.identity)).setText(profile.identity()+" · "+(profile.isAdmin()?"Administrador":"Vecino"));
         if(BuildConfig.USE_EMULATORS) note("Firebase local · FCM real deshabilitado");
-        click(R.id.chat,()->feed("messages"));click(R.id.announcements,()->feed("announcements"));click(R.id.products,()->feed("products"));click(R.id.profile,this::editProfile);
+        click(R.id.chat,()->feed("messages"));click(R.id.announcements,()->feed("announcements"));click(R.id.products,()->feed("products"));click(R.id.alerts,this::alerts);click(R.id.profile,this::editProfile);
         click(R.id.logout,()-> {
             running("Retirando dispositivo…");detach();
             DeviceTokens.remove(this).addOnCompleteListener(this,t->{
                 busy=false;
                 if(!t.isSuccessful()) {note("No se pudo retirar el dispositivo. Reintenta el cierre cuando tengas conexión.");return;}
-                getSystemService(android.app.NotificationManager.class).cancelAll();auth.signOut();profile=null;pendingId=null;pendingCommunity=null;login();
+                if(mqtt!=null) mqtt.close();
+                getSystemService(android.app.NotificationManager.class).cancelAll();auth.signOut();profile=null;pendingId=null;pendingCommunity=null;pendingAlertId=null;pendingAlertCommunity=null;login();
             });
         });
     }
@@ -222,6 +251,113 @@ public class MainActivity extends Activity {
             } else note(error(t.getException()));
         });
     }
+
+    private void alerts() {
+        show(R.layout.screen_alerts,"alerts");items.clear();
+        ((TextView)findViewById(R.id.alerts_title)).setText("Alertas comunitarias · últimos 50");
+        click(R.id.back,this::home);
+        click(R.id.retry,this::alerts);
+        click(R.id.mqtt_connect,()->{
+            String uri=value(R.id.mqtt_url),user=value(R.id.mqtt_username);
+            String password=((EditText)findViewById(R.id.mqtt_password)).getText().toString();
+            try {
+                mqtt.connect(uri,user,password,profile.communityId,auth.getUid());
+                ((EditText)findViewById(R.id.mqtt_password)).setText("");
+                note("Conectando por TLS; esperando autorización del broker…");
+            } catch (Exception e) {note(e instanceof IllegalArgumentException?e.getMessage():"No se pudo iniciar MQTT.");}
+        });
+        click(R.id.activate_alert,()->{
+            if(!mqtt.connected()) {note("Conecta primero al broker MQTT para intentar distribuir la alerta.");return;}
+            new android.app.AlertDialog.Builder(this).setTitle("Activar alerta comunitaria")
+                .setMessage("Se informará a la comunidad que solicitas ayuda. ¿Confirmas?")
+                .setNegativeButton("Cancelar",null).setPositiveButton("Activar",(dialog,which)->{
+                    String id=UUID.randomUUID().toString(),uid=auth.getUid();
+                    running("Guardando alerta en Realtime Database…");
+                    alertStore.create(profile,uid,id).addOnCompleteListener(this,t->{
+                        busy=false;
+                        if(t.isSuccessful()) {
+                            mqtt.publish(profile.communityId,uid,id,profile.name,profile.home,System.currentTimeMillis());
+                            note("Alerta registrada. Esperando confirmación del broker MQTT…");
+                        } else note(error(t.getException()));
+                    });
+                }).show();
+        });
+        ArrayAdapter<String> adapter=new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,new ArrayList<>());
+        ListView list=findViewById(R.id.alert_list);list.setAdapter(adapter);
+        list.setOnItemClickListener((parent,v,index,id)->alertDetail(items.get(index).getKey()));
+        int generation=screen;String uid=auth.getUid();
+        watched=alertStore.recent(profile.communityId);
+        listener=new ValueEventListener() {
+            @Override public void onDataChange(DataSnapshot snapshot) {
+                if(!current(generation,uid)) return;
+                items.clear();adapter.clear();
+                for(DataSnapshot item:snapshot.getChildren()) {
+                    items.add(item);adapter.add(renderAlert(item));
+                }
+                note(snapshot.exists()?"Historial actualizado.":"Sin alertas registradas.");
+            }
+            @Override public void onCancelled(DatabaseError e) {
+                if(current(generation,uid)) note("No se pudo leer el historial; comprueba sesión y reglas.");
+            }
+        };
+        watched.addValueEventListener(listener);
+    }
+
+    private String renderAlert(DataSnapshot s) {
+        Long date=s.child("createdAt").getValue(Long.class);
+        String when=date==null?"Pendiente de servidor":DateFormat.getDateTimeInstance().format(new Date(date));
+        return str(s,"name")+" · #"+str(s,"home")+"\n"+when+
+            "\nIncidente: "+str(s,"state")+" · MQTT: "+str(s,"deliveryState");
+    }
+
+    private void alertDetail(String id) {
+        show(R.layout.screen_alert_detail,"alertDetail");
+        click(R.id.back,this::alerts);
+        click(R.id.retry,()->alertDetail(id));
+        int generation=screen;String uid=auth.getUid(),cid=profile.communityId;
+        running("Cargando incidente…");
+        alertStore.alert(cid,id).get().addOnCompleteListener(this,t->{
+            if(!current(generation,uid)) return;
+            busy=false;
+            if(!t.isSuccessful()) {note(error(t.getException()));return;}
+            if(!t.getResult().exists()) {note("Alerta no disponible.");return;}
+            DataSnapshot incident=t.getResult();
+            ((TextView)findViewById(R.id.alert_detail_text)).setText(
+                renderAlert(incident)+"\nID: "+id+"\nEmisor UID: "+str(incident,"uid"));
+            boolean owner=uid.equals(str(incident,"uid"));
+            boolean activeAlert="active".equals(str(incident,"state"));
+            findViewById(R.id.alert_attend).setVisibility(profile.isAdmin() && activeAlert?View.VISIBLE:View.GONE);
+            findViewById(R.id.alert_close).setVisibility(profile.isAdmin() && !"closed".equals(str(incident,"state"))?View.VISIBLE:View.GONE);
+            findViewById(R.id.alert_resend).setVisibility(owner && activeAlert && !"sent".equals(str(incident,"deliveryState"))?View.VISIBLE:View.GONE);
+            click(R.id.alert_attend,()->updateIncident(id,"attended"));
+            click(R.id.alert_close,()->updateIncident(id,"closed"));
+            click(R.id.alert_resend,()->{
+                if(!mqtt.connected()) {note("Conecta primero al broker MQTT desde la pantalla de alertas.");return;}
+                mqtt.publish(cid,uid,id,str(incident,"name"),str(incident,"home"),System.currentTimeMillis());
+                note("Reintentando el mismo incidente sin generar otro ID.");
+            });
+            click(R.id.alert_read,()->alertStore.read(cid,id,uid).addOnCompleteListener(this,task->{
+                if(!current(generation,uid)) return;
+                if(task.isSuccessful()) alertDetail(id);
+                else note("Lectura ya registrada o rechazada por permisos.");
+            }));
+            alertStore.reads(cid,id).get().addOnSuccessListener(reads->{
+                if(!current(generation,uid)) return;
+                ((TextView)findViewById(R.id.alert_detail_text)).append(
+                    "\nConfirmaciones únicas: "+reads.getChildrenCount());
+                findViewById(R.id.alert_read).setVisibility(reads.hasChild(uid)?View.GONE:View.VISIBLE);
+            });
+            note("");
+        });
+    }
+
+    private void updateIncident(String id,String state) {
+        alertStore.attend(profile.communityId,id,state).addOnCompleteListener(this,t->{
+            if(t.isSuccessful()) alertDetail(id);
+            else note(error(t.getException()));
+        });
+    }
+
     private void detail(String id) {
         show(R.layout.screen_detail,"detail");click(R.id.back,()->feed("announcements"));click(R.id.retry,()->detail(id));
         int generation=screen;String uid=auth.getUid();running("Cargando anuncio…");
