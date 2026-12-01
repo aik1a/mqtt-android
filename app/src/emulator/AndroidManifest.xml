@@ -1,1 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:usesCleartextTraffic="true" /></manifest>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- This override applies only to emulator builds, never production. -->
+    <application android:networkSecurityConfig="@xml/emulator_network_security_config"
+        android:usesCleartextTraffic="true" />
+</manifest>
