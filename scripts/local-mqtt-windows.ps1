@@ -72,18 +72,50 @@ function Generate-Certs() {
   $csr=Join-Path $certs 'server.csr'
   $crt=Join-Path $certs 'server.crt'
   $ext=Join-Path $certs 'server.ext'
-  if((Test-Path $ca) -and (Test-Path $key) -and (Test-Path $crt)) { return }
-  & $openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 30 -keyout $caKey -out $ca -subj '/CN=Comunidad-Conectada-Local-Test-CA' -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' 2>$null
-  Check-Exit 'Crear CA local'
-  & $openssl req -new -newkey rsa:2048 -nodes -keyout $key -out $csr -subj '/CN=10.0.2.2' 2>$null
-  Check-Exit 'Crear certificado de servidor'
+  if((Test-Path $ca) -and (Test-Path $caKey) -and (Test-Path $crt)) { return }
+
+  # OpenSSL prints key generation progress to stderr even on success.
+  # Capture native stderr without turning progress into a PowerShell 5.1
+  # NativeCommandError; still fail on a nonzero process exit code.
+  function Invoke-OpenSsl([string[]]$arguments,[string]$stage) {
+    $stdout=Join-Path $certs 'openssl-stdout.tmp'
+    $stderr=Join-Path $certs 'openssl-stderr.tmp'
+    $argsLine=($arguments | ForEach-Object {
+      if($_ -match '[\s"]') { '"' + $_.Replace('"','\"') + '"' }
+      else { $_ }
+    }) -join ' '
+    try {
+      $process=Start-Process -FilePath $openssl -ArgumentList $argsLine -NoNewWindow -Wait -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+      if($process.ExitCode -ne 0) {
+        $details=if(Test-Path $stderr) {
+          (Get-Content -Tail 8 -Path $stderr -ErrorAction SilentlyContinue) -join ' '
+        } else { '' }
+        throw "$stage falló (código $($process.ExitCode)). $details"
+      }
+    } finally {
+      Remove-Item -Path $stdout,$stderr -Force -ErrorAction SilentlyContinue
+    }
+  }
+
+  Invoke-OpenSsl @(
+    'req','-x509','-newkey','rsa:2048','-nodes','-sha256','-days','30',
+    '-keyout',$caKey,'-out',$ca,'-subj','/CN=Comunidad-Conectada-Local-Test-CA',
+    '-addext','basicConstraints=critical,CA:TRUE',
+    '-addext','keyUsage=critical,keyCertSign,cRLSign'
+  ) 'Crear CA local'
+  Invoke-OpenSsl @(
+    'req','-new','-newkey','rsa:2048','-nodes','-keyout',$key,
+    '-out',$csr,'-subj','/CN=10.0.2.2'
+  ) 'Crear certificado de servidor'
   @(
     'subjectAltName=IP:10.0.2.2,IP:127.0.0.1,DNS:localhost',
     'extendedKeyUsage=serverAuth',
     'keyUsage=digitalSignature,keyEncipherment'
   ) | Set-Content -Encoding ascii -Path $ext
-  & $openssl x509 -req -in $csr -CA $ca -CAkey $caKey -CAcreateserial -days 30 -sha256 -extfile $ext -out $crt 2>$null
-  Check-Exit 'Firmar certificado del broker'
+  Invoke-OpenSsl @(
+    'x509','-req','-in',$csr,'-CA',$ca,'-CAkey',$caKey,
+    '-CAcreateserial','-days','30','-sha256','-extfile',$ext,'-out',$crt
+  ) 'Firmar certificado del broker'
 }
 function Ensure-Users([string[]]$names) {
   $passwordTool=MosquittoPasswd
