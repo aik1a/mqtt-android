@@ -4,7 +4,7 @@
 **Repositorio:** `aik1a/mqtt-android`
 **Rama auditada:** `feat/chat-autonomous-20261201` (PR #1, borrador; **no fusionar**).
 **Commit de referencia inicial:** `1f0e3e42dedbc5f42cfd6ea2c7173707e2155f67`.
-**Issue de seguimiento:** se crea separado y enlaza este plan.
+**Issue de seguimiento:** [#2 — encargo a Terra](https://github.com/aik1a/mqtt-android/issues/2), abierto y pendiente de ejecución.
 
 ## 1. Diagnóstico confirmado y límites
 
