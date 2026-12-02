@@ -6,6 +6,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 public class CommunityApp extends Application {
     public static boolean configured;
+    private static FirebaseDatabase database;
+    public static FirebaseDatabase database() {
+        if (database == null) throw new IllegalStateException("Firebase no está configurado.");
+        return database;
+    }
     @Override public void onCreate() {
         super.onCreate();
         if (BuildConfig.USE_EMULATORS) {
@@ -17,10 +22,13 @@ public class CommunityApp extends Application {
                 .setApiKey("demo-key").setProjectId("demo-comunidad")
                 .setDatabaseUrl("https://demo-comunidad-default-rtdb.firebaseio.com").build());
             FirebaseAuth.getInstance().useEmulator("10.0.2.2", 9099);
-            FirebaseDatabase.getInstance().useEmulator("10.0.2.2", 9000);
+            database = FirebaseDatabase.getInstance();
+            database.useEmulator("10.0.2.2", 9000);
             configured = true;
         } else {
             configured = FirebaseApp.initializeApp(this) != null;
+            if (configured) database = FirebaseDatabase.getInstance();
         }
     }
 }
+

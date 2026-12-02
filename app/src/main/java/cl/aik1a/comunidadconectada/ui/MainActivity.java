@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
     @Override protected void onStart() {
         super.onStart();active=true;
         if(auth!=null) {
-            connection=FirebaseDatabase.getInstance().getReference(".info/connected");
+            connection=CommunityApp.database().getReference(".info/connected");
             connectionListener=new ValueEventListener() {
                 public void onDataChange(DataSnapshot s) {if(active && !Boolean.TRUE.equals(s.getValue(Boolean.class))) note("Sin conexión. Los envíos quedan pendientes; reconecta o reintenta sin duplicarlos.");}
                 public void onCancelled(DatabaseError e) {note("No se pudo comprobar la conexión.");}
@@ -156,7 +156,7 @@ public class MainActivity extends Activity {
     private void loadProfile() {
         detach();int generation=++screen;String uid=auth.getUid();if(uid==null) {login();return;}
         running("Cargando perfil…");
-        FirebaseDatabase.getInstance().getReference("users").child(uid).get().addOnCompleteListener(this,t->{
+        CommunityApp.database().getReference("users").child(uid).get().addOnCompleteListener(this,t->{
             if(!current(generation,uid)) return;busy=false;
             if(!t.isSuccessful()) {login();note(error(t.getException()));return;}
             profile=t.getResult().getValue(Profile.class);
@@ -389,3 +389,4 @@ public class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
