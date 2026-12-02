@@ -60,3 +60,28 @@ Los tokens son privados por UID/instalación. Se registran al iniciar sesión/re
 `users/UID` contiene nombre, vivienda, comunidad y rol. Solo el dueño lee ese perfil; puede cambiar su nombre. Vivienda, comunidad y rol quedan inmutables desde el cliente. Chat, productos y anuncios guardan identidad y fecha de servidor. Los anuncios y publicaciones son inmutables en esta versión. Las reglas validan autoría, campos y membresía, y deniegan por defecto las demás rutas.
 
 Las listas consultan los últimos 50 registros mediante `orderByChild('createdAt').limitToLast(50)`; las reglas rechazan lecturas de listas sin ese límite. Un anuncio concreto permite lectura a miembros para abrir notificaciones. Al cerrar una pantalla se retira su listener. Un envío pendiente conserva su operación mientras el proceso sigue vivo y no puede enviarse otra vez desde la misma cuenta/canal hasta completarse. Las pruebas Node con Emulator Suite verifican permisos directamente, fuera de la interfaz.
+
+## Extensión de alertas, productos e integración CI
+
+La rama de trabajo del PR #1 incluye un cliente MQTT con TLS/QoS1, registro de incidentes RTDB, confirmaciones de lectura por UID y cambio de disponibilidad de productos. **El broker real, su política ACL y las pruebas interdispositivo siguen siendo requisitos de puesta en marcha; que el proyecto compile no prueba recepción MQTT o FCM real.**
+
+- [Contrato MQTT, configuración del broker y pruebas P07–P14](docs/MQTT_BROKER_Y_PRUEBAS.md).
+- [Estado auditado, evidencia CI y condiciones pendientes](docs/ESTADO_AUDITORIA_2026-12-01.md).
+- [Verificación GitHub Actions](.github/workflows/verify.yml): Gradle, lint, tests Node y reglas Firebase.
+
+Para producción, además de `google-services.json` y el backend de FCM ya explicados, configurar un broker accesible por `ssl://HOST:8883` con certificado de confianza y credenciales individuales por usuario, publicando solo en su UID y suscribiéndose a alertas de su comunidad. El campo de contraseña de MQTT es temporal y no se almacena. El servicio MQTT corre asociado a la actividad: Android en segundo plano o cerrado puede suspenderlo; **no se garantiza avisar a todos en cualquier estado**.
+
+## Laboratorio autónomo de integración (Windows)
+
+Guía: [Firebase Emulator Suite + dos Android + broker MQTT TLS local](docs/LAB_LOCAL_FIREBASE_MQTT.md).
+
+Desde la raíz del repositorio en Windows **sin Docker** (Mosquitto nativo instalado con winget):
+
+    winget install -e --id EclipseFoundation.Mosquitto
+    .\scripts\local-mqtt-windows.ps1 start
+
+Git para Windows aporta OpenSSL si no está en PATH. El script genera certificados y contraseñas en .local-mqtt/windows, que Git ignora. Para detenerlo ejecutar .\scripts\local-mqtt-windows.ps1 stop. El script anterior scripts/local-mqtt.mjs requiere Docker y queda como alternativa de CI. Para el proyecto Firebase existente mqtt-45087, guardar el google-services.json original en app/ y ejecutar:
+
+    node scripts/check-firebase-config.mjs
+
+**Diferencia de entornos:** emulatorDebug usa demo-comunidad y no entrega FCM real; productionDebug requiere mqtt-45087 y configuración externa. No confundir los tests sintéticos aprobados de CI con una prueba de recepción real en un Android.

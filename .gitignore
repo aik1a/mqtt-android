@@ -17,3 +17,6 @@ node_modules/
 .firebase/
 .emulator-data/
 notification-state.json*
+
+# Temporary local MQTT keys, CA and credentials
+.local-mqtt/
