@@ -13,6 +13,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.io.DataInputStream;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -50,6 +54,39 @@ public class FirebaseFlowTest {
             socket.connect(new InetSocketAddress("10.0.2.2",9000),2000);
             return "reachable";
         } catch(Exception error) { return "unreachable_"+error.getClass().getSimpleName(); }
+    }
+    // Anonymous probe; never print the greeting, session ID, or other payload.
+    private String rtdbWebSocketState() {
+        try(Socket socket=new Socket()) {
+            socket.connect(new InetSocketAddress("10.0.2.2",9000),2000);
+            socket.setSoTimeout(4000);
+            String request="GET /.ws?ns=demo-comunidad-default-rtdb&v=5 HTTP/1.1\r\n"
+                +"Host: 10.0.2.2:9000\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                +"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n";
+            socket.getOutputStream().write(request.getBytes(StandardCharsets.US_ASCII));
+            DataInputStream in=new DataInputStream(socket.getInputStream());
+            ByteArrayOutputStream header=new ByteArrayOutputStream();
+            int current, end=0;
+            while(header.size()<8192 && (current=in.read())!=-1) {
+                header.write(current);
+                end=((end<<8)|current);
+                if(end==0x0d0a0d0a) break;
+            }
+            String response=header.toString("US-ASCII");
+            if(!response.startsWith("HTTP/1.1 101")) return "upgrade_failed";
+            int first=in.readUnsignedByte(), second=in.readUnsignedByte();
+            int length=second&127;
+            if(length==126) length=in.readUnsignedShort();
+            else if(length==127) return "frame_too_large";
+            if((first&15)!=1 || (second&128)!=0 || length>8192) return "unexpected_frame";
+            byte[] frame=new byte[length]; in.readFully(frame);
+            JSONObject greeting=new JSONObject(new String(frame,StandardCharsets.UTF_8));
+            String value=greeting.getJSONObject("d").getJSONObject("d").optString("h","");
+            if(value.isEmpty()) return "greeting_without_host";
+            if(value.startsWith("127.0.0.1:") || value.startsWith("localhost:")) return "host_loopback";
+            if(value.startsWith("10.0.2.2:")) return "host_android_gateway";
+            return "host_other";
+        } catch(Exception error) {return "probe_failed_"+error.getClass().getSimpleName();}
     }
     private void waitText(int id,String expected) throws Exception {
         Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
@@ -92,7 +129,8 @@ public class FirebaseFlowTest {
         fail("Expected UI text: "+expected+"; screen="+ui[0]+"; status="+ui[1]
             +"; auth="+(uid==null?"absent":"present")+"; profile_local_or_server="+profileState
             +"; rtdb_connected_seen="+sawConnected.get()+"; rtdb_disconnected_seen="+sawDisconnected.get()
-            +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState());
+            +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState()
+            +"; rtdb_websocket="+rtdbWebSocketState());
     }
     @Test public void registerChatProductProfileLogoutAndLogin() throws Exception {
         String email="ui"+System.nanoTime()+"@example.test", password="DemoPass123";
