@@ -1,6 +1,8 @@
 package cl.aik1a.comunidadconectada.ui;
 import org.junit.Rule;
 import org.junit.Test;
+import org.junit.Before;
+import org.junit.After;
 import android.app.Instrumentation;
 import android.widget.TextView;
 import android.view.View;
@@ -8,6 +10,13 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 import static androidx.test.espresso.Espresso.onView;
@@ -18,6 +27,30 @@ import static org.junit.Assert.fail;
 import cl.aik1a.comunidadconectada.R;
 public class FirebaseFlowTest {
     @Rule public ActivityTestRule<MainActivity> activity=new ActivityTestRule<>(MainActivity.class);
+    private DatabaseReference connectionRef;
+    private final AtomicBoolean sawConnected=new AtomicBoolean(false);
+    private final AtomicBoolean sawDisconnected=new AtomicBoolean(false);
+    private final AtomicBoolean connectionCancelled=new AtomicBoolean(false);
+    private final ValueEventListener connectionObserver=new ValueEventListener() {
+        @Override public void onDataChange(DataSnapshot snapshot) {
+            if(Boolean.TRUE.equals(snapshot.getValue(Boolean.class))) sawConnected.set(true);
+            else sawDisconnected.set(true);
+        }
+        @Override public void onCancelled(DatabaseError error) { connectionCancelled.set(true); }
+    };
+    @Before public void observeConnection() {
+        connectionRef=FirebaseDatabase.getInstance().getReference(".info/connected");
+        connectionRef.addValueEventListener(connectionObserver);
+    }
+    @After public void stopObservingConnection() {
+        if(connectionRef!=null) connectionRef.removeEventListener(connectionObserver);
+    }
+    private String rtdbTcpState() {
+        try(Socket socket=new Socket()) {
+            socket.connect(new InetSocketAddress("10.0.2.2",9000),2000);
+            return "reachable";
+        } catch(Exception error) { return "unreachable_"+error.getClass().getSimpleName(); }
+    }
     private void waitText(int id,String expected) throws Exception {
         Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
         for(int i=0;i<150;i++) {
@@ -57,7 +90,9 @@ public class FirebaseFlowTest {
             } catch(Exception error) {profileState="read_failed_"+error.getClass().getSimpleName();}
         }
         fail("Expected UI text: "+expected+"; screen="+ui[0]+"; status="+ui[1]
-            +"; auth="+(uid==null?"absent":"present")+"; profile="+profileState);
+            +"; auth="+(uid==null?"absent":"present")+"; profile_local_or_server="+profileState
+            +"; rtdb_connected_seen="+sawConnected.get()+"; rtdb_disconnected_seen="+sawDisconnected.get()
+            +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState());
     }
     @Test public void registerChatProductProfileLogoutAndLogin() throws Exception {
         String email="ui"+System.nanoTime()+"@example.test", password="DemoPass123";

@@ -141,6 +141,29 @@ jobs:
           emulator-boot-timeout: 600
           disable-linux-hw-accel: false
           script: ./gradlew --no-daemon connectedEmulatorDebugAndroidTest --stacktrace
+      - name: Summarize Firebase emulator diagnostics
+        if: always()
+        env:
+          FIREBASE_LOG: ${{ runner.temp }}/firebase.log
+          SAFE_REPORT: ${{ runner.temp }}/firebase-diagnostics.txt
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          source = pathlib.Path(os.environ['FIREBASE_LOG'])
+          report = pathlib.Path(os.environ['SAFE_REPORT'])
+          if not source.exists():
+              report.write_text('firebase_log=unavailable\n')
+          else:
+              log = source.read_text(errors='replace')
+              patterns = {
+                  'permission_denied': r'permission.denied',
+                  'connection_refused': r'connection.refused|ECONNREFUSED',
+                  'namespace_mentions': r'namespace',
+                  'emulator_errors': r'\berror\b',
+              }
+              report.write_text(''.join(k + '=' + str(len(re.findall(v, log, re.I))) + '\n'
+                                        for k, v in patterns.items()))
+          PY
       - name: Collect instrumented test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -152,3 +175,4 @@ jobs:
             app/build/reports/androidTests/
             app/build/outputs/androidTest-results/
             app/build/outputs/logs/
+            ${{ runner.temp }}/firebase-diagnostics.txt
