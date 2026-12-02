@@ -3,7 +3,6 @@ import cl.aik1a.comunidadconectada.CommunityApp;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.FirebaseDatabase;
 import cl.aik1a.comunidadconectada.model.Profile;
 public class AuthRepository {
     private final FirebaseAuth auth=FirebaseAuth.getInstance();

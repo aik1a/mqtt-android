@@ -12,9 +12,15 @@
 
 En Firebase Database Android 21.0.0, `FirebaseDatabaseComponent` guarda instancias en un mapa cuya clave es `RepoInfo`. La primera referencia aplica los ajustes de emulador y modifica el host de esa misma clave, que participa en su hash. En `MainActivity.onCreate`, `CommunityRepository` obtiene esa primera referencia; posteriores llamadas a `FirebaseDatabase.getInstance()` pueden devolver otra instancia sin configurar. Auth utiliza el emulador, mientras la escritura de perfil queda pendiente en una instancia distinta. Esta secuencia concuerda con los datos observados; el run corregido debe confirmar la reparación de extremo a extremo.
 
+La versión está incluida en [Firebase Android BoM 33.7.0](https://firebase.google.com/support/release-notes/android#bom_v33-7-0); se revisó el [código fuente oficial de Firebase Database 21.0.0](https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-database/21.0.0/firebase-database-21.0.0-sources.jar), en particular `FirebaseDatabaseComponent`, `FirebaseDatabase.ensureRepo` y `RepoInfo`.
+
 La aplicación conserva ahora una instancia configurada en `CommunityApp` y todos los consumidores la comparten. La prueba instrumentada comprueba que el destino siga siendo el emulador después de obtener una referencia, y mantiene el flujo original. No se cambia la configuración Firebase de producción ni las reglas.
 
-## Matriz de estado
+El saludo WebSocket que anuncia loopback puede afectar reconexiones en Android; no se ha demostrado que sea la causa de este fallo y la prueba P0 no valida reconexión tras `goOffline()`/`goOnline()`. Sigue como riesgo pendiente de ensayo específico.
+
+## Matriz al momento de la reparación, antes de CI
+
+Los resultados posteriores de la reparación se registran en el [PR borrador #3](https://github.com/aik1a/mqtt-android/pull/3).
 
 | Comprobación | Estado y alcance |
 |---|---|
