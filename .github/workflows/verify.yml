@@ -74,6 +74,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y mosquitto mosquitto-clients openssl
+      - name: Check native Windows launcher PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens=$null; $errors=$null
+          [System.Management.Automation.Language.Parser]::ParseFile('scripts/local-mqtt-windows.ps1',[ref]$tokens,[ref]$errors) | Out-Null
+          if($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_ }; exit 1 }
       - name: Test TLS, QoS 1 and broker topic ACL with two clients
         run: bash scripts/test_mqtt_tls_acl.sh
       - name: Smoke test local broker launcher

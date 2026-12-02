@@ -75,11 +75,12 @@ Para producción, además de `google-services.json` y el backend de FCM ya expli
 
 Guía: [Firebase Emulator Suite + dos Android + broker MQTT TLS local](docs/LAB_LOCAL_FIREBASE_MQTT.md).
 
-Desde la raíz del repo, con Docker Desktop y Node 20+:
+Desde la raíz del repositorio en Windows **sin Docker** (Mosquitto nativo instalado con winget):
 
-    node scripts/local-mqtt.mjs start
+    winget install -e --id EclipseFoundation.Mosquitto
+    .\scripts\local-mqtt-windows.ps1 start
 
-Los certificados, usuarios y contraseñas locales se generan solo en la carpeta ignorada .local-mqtt. Para el proyecto Firebase existente mqtt-45087, guardar el google-services.json original en app/ y ejecutar:
+Git para Windows aporta OpenSSL si no está en PATH. El script genera certificados y contraseñas en .local-mqtt/windows, que Git ignora. Para detenerlo ejecutar .\scripts\local-mqtt-windows.ps1 stop. El script anterior scripts/local-mqtt.mjs requiere Docker y queda como alternativa de CI. Para el proyecto Firebase existente mqtt-45087, guardar el google-services.json original en app/ y ejecutar:
 
     node scripts/check-firebase-config.mjs
 

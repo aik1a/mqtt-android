@@ -2,9 +2,15 @@
 
 **Alcance:** pruebas en dos emuladores Android sin usar ni modificar Firebase real. Proyecto de prueba: demo-comunidad. Proyecto existente del estudiante: mqtt-45087.
 
-## 1. Preparación Windows (Node 20+, JDK 17, Android Studio y Docker Desktop)
+## 1. Preparación Windows SIN Docker
 
-Usar la rama feat/chat-autonomous-20261201. Encender Docker Desktop.
+Usar la rama feat/chat-autonomous-20261201. Se requiere Node 20+, JDK 17, Android Studio y Eclipse Mosquitto instalado directamente en Windows.
+
+Primera instalación (PowerShell):
+
+    winget install -e --id EclipseFoundation.Mosquitto
+
+Para generar TLS, el script utiliza openssl.exe desde PATH o Git para Windows (habitualmente C:\Program Files\Git\usr\bin\openssl.exe). Si no tienes Git para Windows, instala OpenSSL en PATH. No instalar Docker.
 
 Terminal 1, desde backend:
 
@@ -24,23 +30,33 @@ Crea dos identidades ficticias:
 
 Las claves de inicio de sesión quedan en backend/.emulator-data/credentials.json, ignorado por Git.
 
-Terminal 3, desde la raíz:
+Terminal 3, desde la raíz, PowerShell:
 
-    node scripts/local-mqtt.mjs start
+    .\scripts\local-mqtt-windows.ps1 start
 
-El comando crea una CA temporal (30 días), certificados, ACL por UID y broker TLS Mosquitto en Docker. Solo escucha en el host local; Android Emulator lo ve como ssl://10.0.2.2:8883. Las contraseñas para demo-neighbor y demo-admin están en .local-mqtt/credentials.json. La carpeta completa está ignorada por Git. No se crea ningún broker público.
+El script ejecuta Mosquitto como proceso local, sin Docker. Genera una CA de prueba de 30 días, certificados, permisos MQTT por UID y dos contraseñas aleatorias. Escucha solo en 127.0.0.1:8883, que los emuladores Android alcanzan por ssl://10.0.2.2:8883. Las identidades y contraseñas están en .local-mqtt/windows/credentials.json (ignorado por Git). El cierre usa .\scripts\local-mqtt-windows.ps1 stop. El antiguo script Node con Docker se conserva únicamente como opción alternativa y para CI.
 
 ## 2. Instalar la CA de prueba en ambos emuladores
 
-Copiar .local-mqtt/config/ca.crt a cada emulador:
+Copiar .local-mqtt/windows/certs/ca.crt a cada emulador:
 
     adb devices
-    adb -s emulator-5554 push .local-mqtt/config/ca.crt /sdcard/Download/cc-mqtt-ca.crt
-    adb -s emulator-5556 push .local-mqtt/config/ca.crt /sdcard/Download/cc-mqtt-ca.crt
+    adb -s emulator-5554 push .local-mqtt/windows/certs/ca.crt /sdcard/Download/cc-mqtt-ca.crt
+    adb -s emulator-5556 push .local-mqtt/windows/certs/ca.crt /sdcard/Download/cc-mqtt-ca.crt
 
 Adaptar los seriales al resultado de adb devices. Luego en cada Android abrir Ajustes > Seguridad > Cifrado y credenciales > Instalar certificado > CA, elegir cc-mqtt-ca.crt. Android puede pedir configurar un bloqueo de pantalla.
 
 Solo el flavor emulator confía en CA de usuario. El flavor production conserva el trust store estándar. Nunca instalar la CA de pruebas en equipos de uso habitual.
+
+**Comprobación rápida del broker:**
+
+    .\scripts\local-mqtt-windows.ps1 status
+
+Si Windows bloquea la ejecución de scripts por política, ejecutar solo este proceso como:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\local-mqtt-windows.ps1 start
+
+No hace falta abrir puertos del router ni instalar servicios. La configuración es exclusivamente de laboratorio local.
 
 ## 3. Compilar e instalar
 
@@ -63,7 +79,7 @@ Instalar el APK resultante en dos emuladores (Android Studio o adb install). Amb
 
 Broker local detenido con:
 
-    node scripts/local-mqtt.mjs stop
+    .\scripts\local-mqtt-windows.ps1 stop
 
 ## 5. Firebase real existente: mqtt-45087
 
