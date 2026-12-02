@@ -12,6 +12,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -41,7 +42,9 @@ public class FirebaseFlowTest {
         @Override public void onCancelled(DatabaseError error) { connectionCancelled.set(true); }
     };
     @Before public void observeConnection() {
-        assertSame(CommunityApp.database(), CommunityApp.database());
+        FirebaseDatabase database=CommunityApp.database();
+        database.getReference();
+        assertSame(database, CommunityApp.database());
         assertEquals("http://10.0.2.2:9000", CommunityApp.database().getReference().toString());
         connectionRef=CommunityApp.database().getReference(".info/connected");
         connectionRef.addValueEventListener(connectionObserver);
