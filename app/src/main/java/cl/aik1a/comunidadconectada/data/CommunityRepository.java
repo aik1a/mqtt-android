@@ -1,4 +1,5 @@
 package cl.aik1a.comunidadconectada.data;
+import cl.aik1a.comunidadconectada.CommunityApp;
 import java.util.HashMap;
 import java.util.Map;
 import com.google.android.gms.tasks.Task;
@@ -16,7 +17,7 @@ public class CommunityRepository {
         task.addOnCompleteListener(t->pending.remove(key));
         return task;
     }
-    private final DatabaseReference root=FirebaseDatabase.getInstance().getReference();
+    private final DatabaseReference root=CommunityApp.database().getReference();
     public DatabaseReference channel(String cid,String kind) { return root.child("communities").child(cid).child(kind); }
     public Query feed(Profile p, String kind) {
         return root.child("communities").child(p.communityId).child(kind).orderByChild("createdAt").limitToLast(50);
@@ -50,3 +51,4 @@ public class CommunityRepository {
         require(Validation.name(name)); return root.child("users").child(uid).child("name").setValue(name.trim());
     }
 }
+

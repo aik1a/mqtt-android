@@ -1,4 +1,5 @@
 package cl.aik1a.comunidadconectada.notifications;
+import cl.aik1a.comunidadconectada.CommunityApp;
 import android.content.Context;
 import java.util.*;
 import com.google.android.gms.tasks.*;
@@ -16,7 +17,7 @@ public final class DeviceTokens {
     public static Task<Void> save(Context c,String uid,String token) {
         if(retiring || !uid.equals(FirebaseAuth.getInstance().getUid())) return Tasks.forResult(null);
         Map<String,Object> data=new HashMap<>();data.put("token",token);data.put("updatedAt",ServerValue.TIMESTAMP);
-        return FirebaseDatabase.getInstance().getReference("deviceTokens").child(uid).child(installation(c)).setValue(data);
+        return CommunityApp.database().getReference("deviceTokens").child(uid).child(installation(c)).setValue(data);
     }
     public static Task<Void> sync(Context c) {
         retiring=false;
@@ -28,6 +29,7 @@ public final class DeviceTokens {
         retiring=true;
         String uid=FirebaseAuth.getInstance().getUid();
         if(uid==null || BuildConfig.USE_EMULATORS) return Tasks.forResult(null);
-        return FirebaseDatabase.getInstance().getReference("deviceTokens").child(uid).child(installation(c)).removeValue();
+        return CommunityApp.database().getReference("deviceTokens").child(uid).child(installation(c)).removeValue();
     }
 }
+

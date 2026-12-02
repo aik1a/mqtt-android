@@ -1,4 +1,5 @@
 package cl.aik1a.comunidadconectada.notifications;
+import cl.aik1a.comunidadconectada.CommunityApp;
 import android.Manifest;
 import android.app.*;
 import android.content.*;
@@ -27,12 +28,12 @@ public class AnnouncementMessagingService extends FirebaseMessagingService {
         // authorized lookups within this callback rather than leaving orphaned
         // async work that Android may terminate once onMessageReceived returns.
         try {
-            DataSnapshot user=Tasks.await(FirebaseDatabase.getInstance()
+            DataSnapshot user=Tasks.await(CommunityApp.database()
                 .getReference("users").child(uid).get(),7,TimeUnit.SECONDS);
             Profile profile=user.getValue(Profile.class);
             if(profile==null || !cid.equals(profile.communityId) ||
                 !uid.equals(FirebaseAuth.getInstance().getUid())) return;
-            DataSnapshot announcement=Tasks.await(FirebaseDatabase.getInstance()
+            DataSnapshot announcement=Tasks.await(CommunityApp.database()
                 .getReference("communities").child(cid).child("announcements")
                 .child(id).get(),7,TimeUnit.SECONDS);
             if(!announcement.exists() || !uid.equals(FirebaseAuth.getInstance().getUid())) return;
@@ -55,3 +56,4 @@ public class AnnouncementMessagingService extends FirebaseMessagingService {
             .setContentIntent(tap).setAutoCancel(true).build());
     }
 }
+

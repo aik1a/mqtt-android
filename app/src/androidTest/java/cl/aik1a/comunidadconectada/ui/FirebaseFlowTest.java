@@ -29,6 +29,9 @@ import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.junit.Assert.fail;
 import cl.aik1a.comunidadconectada.R;
+import cl.aik1a.comunidadconectada.CommunityApp;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 public class FirebaseFlowTest {
     @Rule public ActivityTestRule<MainActivity> activity=new ActivityTestRule<>(MainActivity.class);
     private DatabaseReference connectionRef;
@@ -43,7 +46,9 @@ public class FirebaseFlowTest {
         @Override public void onCancelled(DatabaseError error) { connectionCancelled.set(true); }
     };
     @Before public void observeConnection() {
-        connectionRef=FirebaseDatabase.getInstance().getReference(".info/connected");
+        assertSame(CommunityApp.database(), CommunityApp.database());
+        assertEquals("http://10.0.2.2:9000", CommunityApp.database().getReference().toString());
+        connectionRef=CommunityApp.database().getReference(".info/connected");
         connectionRef.addValueEventListener(connectionObserver);
     }
     @After public void stopObservingConnection() {
@@ -54,39 +59,6 @@ public class FirebaseFlowTest {
             socket.connect(new InetSocketAddress("10.0.2.2",9000),2000);
             return "reachable";
         } catch(Exception error) { return "unreachable_"+error.getClass().getSimpleName(); }
-    }
-    // Anonymous probe; never print the greeting, session ID, or other payload.
-    private String rtdbWebSocketState() {
-        try(Socket socket=new Socket()) {
-            socket.connect(new InetSocketAddress("10.0.2.2",9000),2000);
-            socket.setSoTimeout(4000);
-            String request="GET /.ws?ns=demo-comunidad-default-rtdb&v=5 HTTP/1.1\r\n"
-                +"Host: 10.0.2.2:9000\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
-                +"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n";
-            socket.getOutputStream().write(request.getBytes(StandardCharsets.US_ASCII));
-            DataInputStream in=new DataInputStream(socket.getInputStream());
-            ByteArrayOutputStream header=new ByteArrayOutputStream();
-            int current, end=0;
-            while(header.size()<8192 && (current=in.read())!=-1) {
-                header.write(current);
-                end=((end<<8)|current);
-                if(end==0x0d0a0d0a) break;
-            }
-            String response=header.toString("US-ASCII");
-            if(!response.startsWith("HTTP/1.1 101")) return "upgrade_failed";
-            int first=in.readUnsignedByte(), second=in.readUnsignedByte();
-            int length=second&127;
-            if(length==126) length=in.readUnsignedShort();
-            else if(length==127) return "frame_too_large";
-            if((first&15)!=1 || (second&128)!=0 || length>8192) return "unexpected_frame";
-            byte[] frame=new byte[length]; in.readFully(frame);
-            JSONObject greeting=new JSONObject(new String(frame,StandardCharsets.UTF_8));
-            String value=greeting.getJSONObject("d").getJSONObject("d").optString("h","");
-            if(value.isEmpty()) return "greeting_without_host";
-            if(value.startsWith("127.0.0.1:") || value.startsWith("localhost:")) return "host_loopback";
-            if(value.startsWith("10.0.2.2:")) return "host_android_gateway";
-            return "host_other";
-        } catch(Exception error) {return "probe_failed_"+error.getClass().getSimpleName();}
     }
     private void waitText(int id,String expected) throws Exception {
         Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
@@ -122,15 +94,14 @@ public class FirebaseFlowTest {
         String profileState=uid==null?"not_checked_no_auth":"unknown";
         if(uid!=null) {
             try {
-                profileState=Tasks.await(FirebaseDatabase.getInstance().getReference("users").child(uid).get(),5,TimeUnit.SECONDS).exists()
+                profileState=Tasks.await(CommunityApp.database().getReference("users").child(uid).get(),5,TimeUnit.SECONDS).exists()
                     ?"present":"absent";
             } catch(Exception error) {profileState="read_failed_"+error.getClass().getSimpleName();}
         }
         fail("Expected UI text: "+expected+"; screen="+ui[0]+"; status="+ui[1]
             +"; auth="+(uid==null?"absent":"present")+"; profile_local_or_server="+profileState
             +"; rtdb_connected_seen="+sawConnected.get()+"; rtdb_disconnected_seen="+sawDisconnected.get()
-            +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState()
-            +"; rtdb_websocket="+rtdbWebSocketState());
+            +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState());
     }
     @Test public void registerChatProductProfileLogoutAndLogin() throws Exception {
         String email="ui"+System.nanoTime()+"@example.test", password="DemoPass123";
@@ -158,3 +129,4 @@ public class FirebaseFlowTest {
         onView(withId(R.id.logout)).perform(scrollTo(),click());waitText(R.id.login,"Iniciar sesión");
     }
 }
+
