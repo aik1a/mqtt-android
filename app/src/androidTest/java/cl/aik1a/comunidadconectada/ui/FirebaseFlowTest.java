@@ -124,7 +124,11 @@ public class FirebaseFlowTest {
         waitText(R.id.login,"Iniciar sesión");
         onView(withId(R.id.email)).perform(typeText(email));onView(withId(R.id.password)).perform(typeText(password),closeSoftKeyboard());
         onView(withId(R.id.login)).perform(click());waitText(R.id.identity,"Vecino Editado");
-        onView(withId(R.id.logout)).perform(scrollTo(),click());waitText(R.id.login,"Iniciar sesión");
+        CommunityApp.database().goOffline();
+        try {
+            onView(withId(R.id.logout)).perform(scrollTo(),click());waitText(R.id.login,"Iniciar sesión");
+            org.junit.Assert.assertNull(FirebaseAuth.getInstance().getUid());
+        } finally { CommunityApp.database().goOnline(); }
     }
 }
 

@@ -53,7 +53,7 @@ El emisor escucha anuncios desde su primer arranque; omite el historial anterior
 
 FCM usa mensajes de datos con `announcementId` y `communityId`, sin título/contenido en el payload. El servicio Android vuelve a consultar el perfil y el anuncio con la sesión activa antes de mostrar una notificación. Al tocarla, la actividad vuelve a validar comunidad y acceso. El permiso Android 13+ se solicita al entrar; si se deniega, los anuncios siguen disponibles en la lista. `force-stop`, políticas de batería y ausencia de Google Play Services pueden impedir recibir FCM. Probar los estados reales; no se garantiza entrega a todos.
 
-Los tokens son privados por UID/instalación. Se registran al iniciar sesión/refrescar y se eliminan antes de cerrar sesión. Si falla esa eliminación, se solicita reintentar el cierre con conexión. El APK no contiene claves Admin SDK.
+Los tokens son privados por UID/instalación. El cierre de sesión local no espera a RTDB: conserva la retirada pendiente, cambia el identificador de instalación y bloquea el registro del token anterior. Al volver a iniciar sesión, invalida primero el token FCM anterior; si falla, las notificaciones quedan sin registrar hasta reintentar. La retirada RTDB se reintenta solo cuando vuelve a autenticarse su propietario. Un registro remoto antiguo puede permanecer hasta esa limpieza; el receptor exige sesión y comunidad autorizada. El APK no contiene claves Admin SDK.
 
 ## Datos y permisos
 

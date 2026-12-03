@@ -93,6 +93,10 @@ jobs:
 
   android_instrumentation:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 33]
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -133,14 +137,17 @@ jobs:
       - name: Run instrumented Android UI flow
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_4
           disable-animations: true
           emulator-boot-timeout: 600
           disable-linux-hw-accel: false
-          script: ./gradlew --no-daemon connectedEmulatorDebugAndroidTest --stacktrace
+          script: |
+            if [ "${{ matrix.api }}" = "33" ]; then ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest --stacktrace; fi
+            if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/; fi
+            ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest --stacktrace
       - name: Summarize Firebase emulator diagnostics
         if: always()
         env:
@@ -168,10 +175,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: android-device-test-results
+          name: android-device-test-results-api-${{ matrix.api }}
           retention-days: 7
           if-no-files-found: ignore
           path: |
+            app/build/permission-regression/
             app/build/reports/androidTests/
             app/build/outputs/androidTest-results/
             app/build/outputs/logs/
