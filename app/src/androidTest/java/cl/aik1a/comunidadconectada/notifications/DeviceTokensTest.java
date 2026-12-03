@@ -18,7 +18,7 @@ public class DeviceTokensTest {
     private final Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
     private final FirebaseAuth auth=FirebaseAuth.getInstance();
     private SharedPreferences prefs;
-    private String uid;
+    private String uid, email;
     private static class Messaging implements DeviceTokens.Messaging {
         final TaskCompletionSource<Void> deletion=new TaskCompletionSource<>();
         final TaskCompletionSource<String> token=new TaskCompletionSource<>();
@@ -29,7 +29,8 @@ public class DeviceTokensTest {
     @Before public void setup() throws Exception {
         CommunityApp.database().goOnline();auth.signOut();
         prefs=c.getSharedPreferences("device",0);prefs.edit().clear().commit();
-        Tasks.await(new AuthRepository().register("Tokens demo","311A","tokens"+System.nanoTime()+"@example.test","DemoPass123"),20,TimeUnit.SECONDS);
+        email="tokens"+System.nanoTime()+"@example.test";
+        Tasks.await(new AuthRepository().register("Tokens demo","311A",email,"DemoPass123"),20,TimeUnit.SECONDS);
         uid=auth.getUid();
     }
     @After public void cleanup() {
@@ -72,4 +73,20 @@ public class DeviceTokensTest {
         assertFalse(Tasks.await(CommunityApp.database().getReference("deviceTokens").child(next).get(),10,TimeUnit.SECONDS).exists());
         assertTrue(prefs.getBoolean("rotate-token",false));
     }
+    @Test public void ownerReauthenticationCleansOnlyRetiredInstallation() throws Exception {
+        prefs.edit().putString("id","owner-old-installation").commit();
+        Messaging initial=new Messaging();initial.token.setResult("initial-synthetic-token");
+        Tasks.await(DeviceTokens.sync(c,initial),10,TimeUnit.SECONDS);
+        CommunityApp.database().goOffline();
+        DeviceTokens.remove(c);auth.signOut();
+        String replacement=prefs.getString("id",null);
+        CommunityApp.database().goOnline();
+        Tasks.await(auth.signInWithEmailAndPassword(email,"DemoPass123"),20,TimeUnit.SECONDS);
+        Messaging renewed=new Messaging();renewed.deletion.setResult(null);renewed.token.setResult("renewed-synthetic-token");
+        Tasks.await(DeviceTokens.sync(c,renewed),10,TimeUnit.SECONDS);
+        waitFor(()->!prefs.getStringSet("pending-removals",java.util.Collections.emptySet()).contains(uid+"/owner-old-installation"));
+        assertFalse(Tasks.await(CommunityApp.database().getReference("deviceTokens").child(uid).child("owner-old-installation").get(),10,TimeUnit.SECONDS).exists());
+        assertEquals("renewed-synthetic-token",Tasks.await(CommunityApp.database().getReference("deviceTokens").child(uid).child(replacement).child("token").get(),10,TimeUnit.SECONDS).getValue(String.class));
+    }
+
 }

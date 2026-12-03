@@ -145,9 +145,12 @@ jobs:
           emulator-boot-timeout: 600
           disable-linux-hw-accel: false
           script: |
+            adb reverse tcp:9000 tcp:9000
             if [ "${{ matrix.api }}" = "33" ]; then ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest --stacktrace; fi
-            if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/; fi
-            ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest --stacktrace
+            if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression/request; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/request/; adb shell pm revoke cl.aik1a.comunidadconectada android.permission.POST_NOTIFICATIONS; fi
+            if [ "${{ matrix.api }}" = "33" ]; then ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
+            if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression/recovery; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/recovery/; fi
+            ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace
       - name: Summarize Firebase emulator diagnostics
         if: always()
         env:
