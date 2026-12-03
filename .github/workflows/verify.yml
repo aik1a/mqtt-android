@@ -146,11 +146,15 @@ jobs:
           disable-linux-hw-accel: false
           script: |
             adb reverse tcp:9000 tcp:9000
+            adb shell settings put system screen_off_timeout 1800000
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard
             if [ "${{ matrix.api }}" = "33" ]; then ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest --stacktrace; fi
             if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression/request; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/request/; adb shell pm revoke cl.aik1a.comunidadconectada android.permission.POST_NOTIFICATIONS; fi
-            if [ "${{ matrix.api }}" = "33" ]; then ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
-            if [ "${{ matrix.api }}" = "33" ]; then mkdir -p app/build/permission-regression/recovery; cp -r app/build/reports/androidTests app/build/outputs/androidTest-results app/build/permission-regression/recovery/; fi
-            ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace
+            if [ "${{ matrix.api }}" = "33" ]; then adb shell am instrument -w -e class cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/recovery.txt; grep -Fq 'OK (1 test)' app/build/permission-regression/recovery.txt; fi
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard
+            if [ "${{ matrix.api }}" = "33" ]; then adb shell am instrument -w -e notClass cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/general.txt; grep -Fq 'OK (6 tests)' app/build/permission-regression/general.txt; else ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
       - name: Summarize Firebase emulator diagnostics
         if: always()
         env:
