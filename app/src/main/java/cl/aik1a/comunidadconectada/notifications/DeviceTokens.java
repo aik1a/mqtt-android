@@ -37,6 +37,14 @@ public final class DeviceTokens {
     }
     public static synchronized Task<Void> save(Context c, String uid, String token) {
         if (BuildConfig.USE_EMULATORS) return Tasks.forResult(null);
+        return refresh(c, uid, token);
+    }
+    static synchronized Task<Void> refresh(Context c, String uid, String token) {
+        if (uid == null || !uid.equals(FirebaseAuth.getInstance().getUid()) ||
+            preferences(c).getBoolean("rotate-token", false)) return Tasks.forResult(null);
+        // A token refresh can start a new process while the Activity is closed.
+        // Restore the authenticated owner only when no persisted retirement is pending.
+        if (activeUid == null) activeUid = uid;
         return save(c, uid, token, generation);
     }
     private static synchronized Task<Void> save(Context c, String uid, String token, long expected) {

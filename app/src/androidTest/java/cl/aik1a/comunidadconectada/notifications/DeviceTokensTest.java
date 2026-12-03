@@ -89,4 +89,16 @@ public class DeviceTokensTest {
         assertEquals("renewed-synthetic-token",Tasks.await(CommunityApp.database().getReference("deviceTokens").child(uid).child(replacement).child("token").get(),10,TimeUnit.SECONDS).getValue(String.class));
     }
 
+    @Test public void backgroundRefreshAfterProcessRestartHonorsRetirementBarrier() throws Exception {
+        // Simulate the in-memory owner being absent after Android recreated the process.
+        java.lang.reflect.Field owner=DeviceTokens.class.getDeclaredField("activeUid");
+        owner.setAccessible(true);owner.set(null,null);
+        prefs.edit().putString("id","cold-installation").commit();
+        Tasks.await(DeviceTokens.refresh(c,uid,"background-synthetic-token"),10,TimeUnit.SECONDS);
+        assertEquals("background-synthetic-token",Tasks.await(CommunityApp.database().getReference("deviceTokens").child(uid).child("cold-installation").child("token").get(),10,TimeUnit.SECONDS).getValue(String.class));
+        DeviceTokens.remove(c);
+        Tasks.await(DeviceTokens.refresh(c,uid,"retired-synthetic-token"),10,TimeUnit.SECONDS);
+        assertFalse(Tasks.await(CommunityApp.database().getReference("deviceTokens").child(uid).child(prefs.getString("id",null)).get(),10,TimeUnit.SECONDS).exists());
+    }
+
 }
