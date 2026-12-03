@@ -66,6 +66,14 @@ Desde la raíz del repositorio en PowerShell:
 
 Instalar el APK resultante en dos emuladores (Android Studio o adb install). Ambos apuntan a la misma RTDB emulada mediante 10.0.2.2.
 
+Antes de ensayar desconexión/reconexión RTDB, establecer el retorno local en cada emulador:
+
+    adb -s emulator-5554 reverse tcp:9000 tcp:9000
+    adb -s emulator-5556 reverse tcp:9000 tcp:9000
+
+La instancia Android conserva el endpoint inicial 10.0.2.2. El servidor RTDB local anuncia una dirección loopback en el saludo; el túnel permite que ese destino siga llegando al anfitrión al reconectar. Repetir tras reiniciar el dispositivo y comprobar con `adb -s SERIAL reverse --list`. La CI configura el mismo túnel antes de las regresiones offline. Esto solo corresponde al laboratorio; no cambia Firebase productivo ni la instancia compartida de CommunityApp.
+
+
 ## 4. Pruebas Android A → Android B
 
 1. Iniciar sesión con vecino en emulador A y administrador en emulador B.

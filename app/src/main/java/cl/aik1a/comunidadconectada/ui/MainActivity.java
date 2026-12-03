@@ -163,7 +163,7 @@ public class MainActivity extends Activity {
             if(profile==null) {registration(true);return;}
             if(!profile.valid()) {login();note("Perfil incompleto. Solicita revisión al administrador.");return;}
             DeviceTokens.sync(this).addOnFailureListener(e->note("No se pudo registrar este dispositivo para notificaciones. Reintenta al volver al inicio."));
-            if(!BuildConfig.USE_EMULATORS && Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
+            if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
                 requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},10);
             route();
         });
@@ -184,13 +184,14 @@ public class MainActivity extends Activity {
         if(BuildConfig.USE_EMULATORS) note("Firebase local · FCM real deshabilitado");
         click(R.id.chat,()->feed("messages"));click(R.id.announcements,()->feed("announcements"));click(R.id.products,()->feed("products"));click(R.id.alerts,this::alerts);click(R.id.profile,this::editProfile);
         click(R.id.logout,()-> {
-            running("Retirando dispositivo…");detach();
-            DeviceTokens.remove(this).addOnCompleteListener(this,t->{
-                busy=false;
-                if(!t.isSuccessful()) {note("No se pudo retirar el dispositivo. Reintenta el cierre cuando tengas conexión.");return;}
-                if(mqtt!=null) mqtt.close();
-                getSystemService(android.app.NotificationManager.class).cancelAll();auth.signOut();profile=null;pendingId=null;pendingCommunity=null;pendingAlertId=null;pendingAlertCommunity=null;login();
-            });
+            detach();screen++;
+            // Retirement is persisted before signOut; network completion never gates local logout.
+            DeviceTokens.remove(this);
+            auth.signOut();
+            if(mqtt!=null) mqtt.close();
+            getSystemService(android.app.NotificationManager.class).cancelAll();
+            profile=null;pendingId=null;pendingCommunity=null;pendingAlertId=null;pendingAlertCommunity=null;
+            login();
         });
     }
     private void editProfile() {

@@ -46,6 +46,8 @@ public final class MqttAlertClient {
     private MqttAsyncClient client;
     private String communityId;
     private String currentUid;
+    private volatile long session;
+    private static final Object NOTICE_LOCK = new Object();
 
     public MqttAlertClient(Context context, AlertRepository records, Events events) {
         this.context = context.getApplicationContext();
@@ -143,6 +145,7 @@ public final class MqttAlertClient {
 
     private void receive(String topic, MqttMessage message) {
         if (message == null || message.getPayload().length > 4096) return;
+        long receivedSession = session;
         String cid = communityId, self = FirebaseAuth.getInstance().getUid();
         if (self == null || cid == null || !self.equals(currentUid)) return;
         try {
@@ -152,7 +155,8 @@ public final class MqttAlertClient {
                 !cid.equals(event.optString("communityId")) ||
                 !topic.equals("comunidades/" + cid + "/alertas/" + uid)) return;
             records.alert(cid, id).get().addOnSuccessListener(snapshot -> {
-                if (!self.equals(FirebaseAuth.getInstance().getUid()) ||
+                if (receivedSession != session || !self.equals(currentUid) || !cid.equals(communityId) ||
+                    !self.equals(FirebaseAuth.getInstance().getUid()) ||
                     !snapshot.exists() || !id.equals(snapshot.child("id").getValue(String.class)) ||
                     !uid.equals(snapshot.child("uid").getValue(String.class)) ||
                     !cid.equals(snapshot.child("communityId").getValue(String.class))) return;
@@ -161,16 +165,29 @@ public final class MqttAlertClient {
                 String name = snapshot.child("name").getValue(String.class);
                 String home = snapshot.child("home").getValue(String.class);
                 if (name == null || home == null) return;
-                if (markSeen(cid + "/" + self + "/" + uid + "/" + id)) notifyAlert(cid, id, name, home);
+                synchronized (this) {
+                    if (receivedSession != session || !self.equals(FirebaseAuth.getInstance().getUid())) return;
+                    notifyOnce(cid + "/" + self + "/" + uid + "/" + id, cid, id, name, home);
+                }
             });
         } catch (Exception ignored) {
             // Malformed payloads must never trigger a local notification.
         }
     }
 
-    private synchronized boolean markSeen(String key) {
+    // Called only after canonical RTDB and session validation. Serialize check/post/record
+    // across clients so concurrent QoS 1 callbacks cannot both post the same notice.
+    boolean notifyOnce(String key, String cid, String id, String name, String home) {
+        synchronized (NOTICE_LOCK) {
+            SharedPreferences seen = context.getSharedPreferences("handled-alerts", Context.MODE_PRIVATE);
+            if (seen.contains(key) || !notifyAlert(cid, id, name, home)) return false;
+            markSeen(key);
+            return true;
+        }
+    }
+
+    private void markSeen(String key) {
         SharedPreferences seen = context.getSharedPreferences("handled-alerts", Context.MODE_PRIVATE);
-        if (seen.contains(key)) return false;
         SharedPreferences.Editor editor = seen.edit().putLong(key, System.currentTimeMillis());
         Map<String, ?> entries = seen.getAll();
         if (entries.size() >= 200) {
@@ -179,31 +196,45 @@ public final class MqttAlertClient {
             for (int i = 0; i < sorted.size() - 198; i++) editor.remove(sorted.get(i).getKey());
         }
         editor.apply();
-        return true;
     }
 
-    private void notifyAlert(String cid, String id, String name, String home) {
+    private boolean notifyAlert(String cid, String id, String name, String home) {
         if (Build.VERSION.SDK_INT >= 33 &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false;
         NotificationManager manager = context.getSystemService(NotificationManager.class);
-        if (Build.VERSION.SDK_INT >= 26)
+        if (manager == null || !manager.areNotificationsEnabled()) return false;
+        if (Build.VERSION.SDK_INT >= 26) {
             manager.createNotificationChannel(new NotificationChannel("community_alerts",
                 "Alertas comunitarias", NotificationManager.IMPORTANCE_HIGH));
+            NotificationChannel channel = manager.getNotificationChannel("community_alerts");
+            if (channel == null || channel.getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
+            if (Build.VERSION.SDK_INT >= 28 && channel.getGroup() != null) {
+                android.app.NotificationChannelGroup group = manager.getNotificationChannelGroup(channel.getGroup());
+                if (group != null && group.isBlocked()) return false;
+            }
+        }
         Intent open = new Intent(context, MainActivity.class)
             .putExtra("alertId", id).putExtra("communityId", cid)
             .setData(android.net.Uri.parse("comunidad://alert/" + cid + "/" + id))
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent tap = PendingIntent.getActivity(context, 0, open,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        manager.notify(cid + "/" + id, 1, new NotificationCompat.Builder(context, "community_alerts")
+        try {
+            manager.notify(cid + "/" + id, 1, new NotificationCompat.Builder(context, "community_alerts")
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Alerta comunitaria")
             .setContentText(name + " · #"+ home + " solicita ayuda.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true).setContentIntent(tap).build());
+            // Acceptance by NotificationManager is not proof of visibility or human delivery.
+            return true;
+        } catch (SecurityException denied) {
+            return false; // Permission may have been revoked between the check and notify.
+        }
     }
 
     public synchronized void close() {
+        session++;currentUid = null;communityId = null;
         if (client != null) {
             try { client.disconnectForcibly(1000, 1000); } catch (MqttException ignored) { }
             try { client.close(); } catch (MqttException ignored) { }
