@@ -18,7 +18,8 @@ def run(args, **kw):
     kw.setdefault("timeout",60)
     result=subprocess.run([str(a) for a in args], capture_output=True, **kw)
     if result.returncode:
-        raise RuntimeError(pathlib.Path(str(args[0])).name+" exited "+str(result.returncode))
+        safe=result.stderr.decode(errors="replace")[:700] if pathlib.Path(str(args[0])).name in ("adb","avdmanager") else ""
+        raise RuntimeError(pathlib.Path(str(args[0])).name+" exited "+str(result.returncode)+" "+safe)
     return result
 def adb(role,*args,**kw):
     return run([SDK/"platform-tools/adb","-s",SERIALS[role],*args],**kw)
@@ -27,9 +28,14 @@ def broker():
     if BROKER is not None:
         BROKER.terminate();BROKER.wait(timeout=15)
     log=open(PRIVATE/"broker.log","ab")
-    BROKER=subprocess.Popen(["mosquitto","-c",str(PRIVATE/"mosquitto.conf")],stdout=log,stderr=log)
+    native=PRIVATE/"mosquitto-native"
+    if not native.exists():
+        shutil.copy2(shutil.which("mosquitto"),native)
+    BROKER=subprocess.Popen([str(native),"-c",str(PRIVATE/"mosquitto.conf")],stdout=log,stderr=log)
     time.sleep(2)
-    assert BROKER.poll() is None, "Native TLS broker failed to start"
+    if BROKER.poll() is not None:
+        print((PRIVATE/"broker.log").read_text(errors="replace")[-4000:],flush=True)
+        raise RuntimeError("Native TLS broker failed to start")
 def prepare_broker():
     PRIVATE.mkdir(parents=True,exist_ok=True)
     run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-sha256","-days","2",
@@ -172,6 +178,9 @@ try:
     summary["result"]="PASS_EXECUTED_CASES; FCM and full P13/P14 remain separate"
 except Exception as e:
     summary["result"]="FAILED";summary["error"]=type(e).__name__+": "+str(e)
+    for log in PRIVATE.glob("emulator-*.log"):
+        lines=[line for line in log.read_text(errors="replace").splitlines() if any(word in line for word in ["ERROR","FATAL","error while loading"]) and "token" not in line.lower()]
+        print(log.name,"\n".join(lines[-10:]),flush=True)
     raise
 finally:
     for role in SERIALS:
