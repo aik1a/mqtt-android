@@ -81,8 +81,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 def boot(role):
     name="CC_CI_"+role
+    avd_home=pathlib.Path(os.environ["ANDROID_AVD_HOME"])
+    avd_path=avd_home/(name+".avd")
     run([SDK/"cmdline-tools/latest/bin/avdmanager","create","avd","--force","--name",name,
-         "--package","system-images;android-33;google_apis;x86_64","--device","pixel_4"],input=b"no\n")
+         "--package","system-images;android-33;google_apis;x86_64","--device","pixel_4","--path",avd_path],input=b"no\n")
+    (avd_home/(name+".ini")).write_text("avd.ini.encoding=UTF-8\npath="+str(avd_path)+"\ntarget=android-33\n")
     log=open(PRIVATE/("emulator-"+role+".log"),"wb")
     proc=subprocess.Popen([str(SDK/"emulator/emulator"),"-avd",name,"-port",SERIALS[role].split("-")[1],
         "-no-window","-no-audio","-no-snapshot","-no-boot-anim","-gpu","swiftshader_indirect",
@@ -93,7 +96,7 @@ def boot(role):
         if proc.poll() is not None: raise RuntimeError("Emulator exited: "+role)
         try:
             if adb(role,"shell","getprop","sys.boot_completed",timeout=10).stdout.strip()==b"1": break
-        except (subprocess.SubprocessError,OSError): pass
+        except (subprocess.SubprocessError,OSError,RuntimeError): pass
         time.sleep(3)
     else: raise TimeoutError("Android boot timed out: "+role)
     # Emulator debug-only user CA store. Standard certificate and hostname
@@ -148,6 +151,9 @@ summary={"head_sha":os.environ.get("GITHUB_SHA"),"date":time.strftime("%Y-%m-%dT
          "variant":"emulatorDebug","firebase_project":"demo-comunidad","fcm_real":"BLOCKED: no authorized production configuration",
          "cases":{}}
 try:
+    os.environ["ANDROID_AVD_HOME"]=str(PRIVATE/"avds")
+    pathlib.Path(os.environ["ANDROID_AVD_HOME"]).mkdir(parents=True,exist_ok=True)
+    run([SDK/"platform-tools/adb","start-server"])
     MQTT=prepare_broker()
     ACCOUNTS=json.loads((ROOT/"backend/.emulator-data/credentials.json").read_text())
     server=http.server.ThreadingHTTPServer(("0.0.0.0",8765),Handler)
