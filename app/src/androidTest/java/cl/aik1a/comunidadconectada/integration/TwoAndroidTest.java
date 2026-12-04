@@ -42,7 +42,11 @@ public class TwoAndroidTest {
     private void until(String label,Check check) throws Exception {
         long end=System.currentTimeMillis()+60000;
         while(System.currentTimeMillis()<end) { if(check.ready()) return; Thread.sleep(200); }
-        throw new AssertionError("Timeout: "+label);
+        String[] state={"unavailable"};
+        ins.runOnMainSync(()->{TextView v=activity.getActivity().findViewById(R.id.status);state[0]=v==null?"no status":v.getText().toString();});
+        shot("failure"); report("failure_status",state[0]);
+        if(id!=null) report("failure_canonical_state",String.valueOf(await(alert(id).child("state").get()).getValue()));
+        throw new AssertionError("Timeout: "+label+"; UI status="+state[0]);
     }
     private <T> T await(Task<T> task) throws Exception { return Tasks.await(task,30,TimeUnit.SECONDS); }
     private void barrier(String name) throws Exception {
@@ -171,7 +175,7 @@ public class TwoAndroidTest {
                 assertEquals(1,await(new AlertRepository().reads("comunidad01",id).get()).getChildrenCount());
                 shot("P12-one-read");report("P12","second read rejected; one UID");
                 tap(R.id.alert_attend);until("attended incident",()->text(R.id.alert_detail_text,"Incidente: attended"));
-                shot("P11-attended");tap(R.id.alert_close);
+                shot("P11-attended");ins.waitForIdleSync();Thread.sleep(300);tap(R.id.alert_close);
                 until("closed incident",()->text(R.id.alert_detail_text,"Incidente: closed"));
                 assertTrue(text(R.id.alert_detail_text,"MQTT: sent"));shot("P11-closed");
             }

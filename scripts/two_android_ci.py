@@ -147,7 +147,7 @@ def collect(role):
             (dest/name).write_bytes(data)
 
 OUT.mkdir(exist_ok=True)
-summary={"head_sha":os.environ.get("GITHUB_SHA"),"date":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+summary={"head_sha":json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text()).get("pull_request",{}).get("head",{}).get("sha",os.environ.get("GITHUB_SHA")),"checkout_sha":os.environ.get("GITHUB_SHA"),"date":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
          "variant":"emulatorDebug","firebase_project":"demo-comunidad","fcm_real":"BLOCKED: no authorized production configuration",
          "cases":{}}
 try:
