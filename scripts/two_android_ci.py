@@ -15,7 +15,11 @@ SERIALS={"A":"emulator-5580","B":"emulator-5582"}
 PROCS=[]
 BROKER=None
 def run(args, **kw):
-    return subprocess.run([str(a) for a in args], check=True, capture_output=True, **kw)
+    kw.setdefault("timeout",60)
+    result=subprocess.run([str(a) for a in args], capture_output=True, **kw)
+    if result.returncode:
+        raise RuntimeError(pathlib.Path(str(args[0])).name+" exited "+str(result.returncode))
+    return result
 def adb(role,*args,**kw):
     return run([SDK/"platform-tools/adb","-s",SERIALS[role],*args],**kw)
 def broker():

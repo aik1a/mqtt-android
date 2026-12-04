@@ -106,6 +106,7 @@ public class TwoAndroidTest {
     }
     @Test public void coordinatedRealTransport() throws Exception {
         Assume.assumeTrue("Only the dedicated two-Android job supplies role",args.containsKey("role"));
+        assertTrue("Dedicated test requires local Firebase flavor",BuildConfig.USE_EMULATORS);
         sender="A".equals(args.getString("role"));
         try(InputStream in=new FileInputStream(new File(ctx.getFilesDir(),"ab-private.json"))) {
             ByteArrayOutputStream bytes=new ByteArrayOutputStream(); byte[] buf=new byte[1024]; int n;

@@ -151,7 +151,7 @@ public final class MqttAlertClient {
         try {
             JSONObject event = new JSONObject(new String(message.getPayload(), StandardCharsets.UTF_8));
             String id = event.optString("id"), uid = event.optString("uid");
-            if (!id.matches("[-A-Za-z0-9_]{1,128}") || !uid.matches("[A-Za-z0-9_]{1,128}") ||
+            if (!id.matches("[-A-Za-z0-9_]{1,128}") || !uid.matches("[-A-Za-z0-9_]{1,128}") ||
                 !cid.equals(event.optString("communityId")) ||
                 !topic.equals("comunidades/" + cid + "/alertas/" + uid)) return;
             records.alert(cid, id).get().addOnSuccessListener(snapshot -> {
