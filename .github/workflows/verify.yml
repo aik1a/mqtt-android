@@ -154,7 +154,7 @@ jobs:
             if [ "${{ matrix.api }}" = "33" ]; then adb shell pm revoke cl.aik1a.comunidadconectada android.permission.POST_NOTIFICATIONS; adb shell am instrument -w -e class cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/recovery.txt; grep -Fq 'OK (1 test)' app/build/permission-regression/recovery.txt; fi
             adb shell input keyevent KEYCODE_WAKEUP
             adb shell wm dismiss-keyguard
-            if [ "${{ matrix.api }}" = "33" ]; then adb shell am instrument -w -e notClass cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/general.txt; grep -Fq 'OK (7 tests)' app/build/permission-regression/general.txt; else ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
+            if [ "${{ matrix.api }}" = "33" ]; then adb shell am instrument -w -e notClass cl.aik1a.comunidadconectada.integration.TwoAndroidTest,cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/general.txt; grep -Fq 'OK (7 tests)' app/build/permission-regression/general.txt; else ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.integration.TwoAndroidTest,cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
       - name: Summarize Firebase emulator diagnostics
         if: always()
         env:
@@ -191,3 +191,61 @@ jobs:
             app/build/outputs/androidTest-results/
             app/build/outputs/logs/
             ${{ runner.temp }}/firebase-diagnostics.txt
+
+  two_android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install native broker and Android API 33
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y mosquitto mosquitto-clients openssl
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -print -quit)
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'emulator' 'system-images;android-33;google_apis;x86_64'
+      - name: Build both emulator APKs before starting Android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleEmulatorDebug assembleEmulatorDebugAndroidTest --stacktrace
+      - name: Start isolated Firebase and seed fictitious accounts
+        working-directory: backend
+        env:
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIREBASE_DATABASE_EMULATOR_HOST: 127.0.0.1:9000
+        run: |
+          npm ci
+          nohup npx firebase emulators:start --project demo-comunidad --config ../firebase.json --only auth,database > "$RUNNER_TEMP/two-android-firebase.log" 2>&1 &
+          python3 - <<'PYREADY'
+          import socket,time
+          for i in range(90):
+              try:
+                  for port in (9099,9000):
+                      socket.create_connection(('127.0.0.1',port),timeout=1).close()
+                  break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Local Firebase unavailable')
+          PYREADY
+          node seed-emulator.js
+      - name: Two simultaneous Android clients with real MQTT TLS
+        run: python3 scripts/two_android_ci.py
+      - name: Preserve allowlisted A/B results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: two-android-evidence
+          retention-days: 30
+          if-no-files-found: warn
+          path: ab-results/
