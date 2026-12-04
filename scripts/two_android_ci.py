@@ -111,6 +111,7 @@ def boot(role):
     account["mqttPassword"]=MQTT["demo-neighbor" if role=="A" else "demo-admin"]
     f=PRIVATE/("private-"+role+".json");f.write_text(json.dumps(account));f.chmod(0o600)
     adb(role,"push",f,"/data/local/tmp/ab-private.json")
+    adb(role,"shell","chmod","644","/data/local/tmp/ab-private.json")
     adb(role,"shell","run-as",PKG,"mkdir","-p","files")
     adb(role,"shell","run-as",PKG,"cp","/data/local/tmp/ab-private.json","files/ab-private.json")
     adb(role,"shell","rm","/data/local/tmp/ab-private.json")
@@ -126,6 +127,7 @@ def instrument(role,phase="full"):
     text=result.stdout.decode(errors="replace")
     (OUT/(role+"-"+phase+"-instrumentation.txt")).write_text(text)
     if "OK (1 test)" not in text or "FAILURES!!!" in text:
+        print(text[-12000:],flush=True)
         raise RuntimeError("Android instrumented test failed: "+role+" "+phase)
 def collect(role):
     dest=OUT/role;dest.mkdir(exist_ok=True)
