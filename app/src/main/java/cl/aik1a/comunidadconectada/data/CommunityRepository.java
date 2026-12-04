@@ -1,4 +1,5 @@
 package cl.aik1a.comunidadconectada.data;
+import cl.aik1a.comunidadconectada.CommunityApp;
 import java.util.HashMap;
 import java.util.Map;
 import com.google.android.gms.tasks.Task;
@@ -16,7 +17,7 @@ public class CommunityRepository {
         task.addOnCompleteListener(t->pending.remove(key));
         return task;
     }
-    private final DatabaseReference root=FirebaseDatabase.getInstance().getReference();
+    private final DatabaseReference root=CommunityApp.database().getReference();
     public DatabaseReference channel(String cid,String kind) { return root.child("communities").child(cid).child(kind); }
     public Query feed(Profile p, String kind) {
         return root.child("communities").child(p.communityId).child(kind).orderByChild("createdAt").limitToLast(50);
@@ -37,12 +38,17 @@ public class CommunityRepository {
         } else if("products".equals(kind)) {
             require(Validation.text(title,100)); Long cost=Validation.price(price);
             if(cost==null) throw new IllegalArgumentException("El precio debe ser un entero entre 0 y 1.000.000.000 CLP.");
-            m.put("ownerUid",uid); m.put("ownerName",p.name); m.put("home",p.home); m.put("name",title.trim()); m.put("priceCLP",cost);
+            m.put("ownerUid",uid); m.put("ownerName",p.name); m.put("home",p.home); m.put("name",title.trim()); m.put("priceCLP",cost); m.put("status","available");
         } else throw new IllegalArgumentException("Canal desconocido.");
         return m;
+    }
+    public Task<Void> markSold(Profile p,String uid,String productId) {
+        if(productId==null || !productId.matches("[-A-Za-z0-9_]{1,128}")) throw new IllegalArgumentException("Producto inválido.");
+        return channel(p.communityId,"products").child(productId).child("status").setValue("sold");
     }
     private void require(String e) { if(e!=null) throw new IllegalArgumentException(e); }
     public Task<Void> rename(String uid,String name) {
         require(Validation.name(name)); return root.child("users").child(uid).child("name").setValue(name.trim());
     }
 }
+

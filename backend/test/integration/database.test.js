@@ -64,10 +64,15 @@ test('two Firebase clients receive message live without refresh',async()=>{
   assert.equal((await result).home,'311A');
 });
 test('product publication syncs to second client with valid owner and price',async()=>{
-  const product={ownerUid:'one',ownerName:'Vecino Uno',home:'311A',name:'Pan',priceCLP:1500,createdAt:serverTimestamp()};
+  const product={ownerUid:'one',ownerName:'Vecino Uno',home:'311A',name:'Pan',priceCLP:1500,status:'available',createdAt:serverTimestamp()};
   await assertSucceeds(set(ref(db('one'),path+'products/p1'),product));
   assert.equal((await get(feed('two','products'))).child('p1/priceCLP').val(),1500);
-  for(const patch of [{priceCLP:-1},{priceCLP:1.5},{priceCLP:1000000001},{name:''},{ownerUid:'two'},{ownerName:'Falso'}])
+  await assertFails(update(ref(db('two'),path+'products/p1'),{status:'sold'}));
+  await assertSucceeds(update(ref(db('one'),path+'products/p1'),{status:'sold'}));
+  await assert.equal((await get(feed('two','products'))).child('p1/status').val(),'sold');
+  await assertFails(update(ref(db('one'),path+'products/p1'),{status:'available'}));
+  await assertFails(update(ref(db('one'),path+'products/p1'),{priceCLP:1}));
+  for(const patch of [{priceCLP:-1},{priceCLP:1.5},{priceCLP:1000000001},{name:''},{ownerUid:'two'},{ownerName:'Falso'},{status:'invalid'}])
     await assertFails(set(ref(db('one'),path+'products/p2'),{...product,...patch}));
 });
 test('unauthenticated and foreign community access is denied for every feed',async()=>{
@@ -90,4 +95,44 @@ test('unbounded collection queries are denied; bounded history is 50',async()=>{
 test('invalid and incomplete profiles are rejected',async()=>{
   for(const patch of [{name:''},{name:'   '},{home:'311/A'},{home:null},{role:'owner'},{communityId:null},{other:true}])
     await assertFails(set(ref(db('new'),'users/new'),{...profile(),...patch}));
+});
+
+
+test('alerts enforce owner, community, QoS delivery states and administrator transitions', async () => {
+  const incident={id:'a1',communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
+    createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
+  await assertFails(set(ref(db('two'),path+'alerts/a1'),incident));
+  await assertFails(set(ref(db('one'),path+'alerts/a1'),{...incident,id:'forged'}));
+  await assertFails(set(ref(db('one'),path+'alerts/a2'),{...incident,id:'a2',createdAt:123}));
+  await assertSucceeds(set(ref(db('one'),path+'alerts/a1'),incident));
+  assert.equal((await assertSucceeds(get(feed('two','alerts')))).child('a1/state').val(),'active');
+  await assertFails(update(ref(db('two'),path+'alerts/a1'),{deliveryState:'sent'}));
+  await assertFails(update(ref(db('one'),path+'alerts/a1'),{state:'closed'}));
+  await assertSucceeds(update(ref(db('one'),path+'alerts/a1'),{deliveryState:'sent'}));
+  await assertFails(update(ref(db('one'),path+'alerts/a1'),{deliveryState:'pending'}));
+  await assertSucceeds(update(ref(db('admin'),path+'alerts/a1'),{state:'attended'}));
+  await assertSucceeds(update(ref(db('admin'),path+'alerts/a1'),{state:'closed'}));
+  await assertFails(update(ref(db('admin'),path+'alerts/a1'),{state:'active'}));
+  await assertFails(update(ref(db('admin'),path+'alerts/a1'),{home:'999'}));
+  await assertFails(get(ref(db('foreign'),path+'alerts/a1')));
+  await assertFails(get(ref(db(null),path+'alerts/a1')));
+  await assertFails(get(ref(db('two'),path+'alerts')));
+});
+
+test('alert read receipts are per-UID, once only, and count unique residents', async () => {
+  const alarm={id:'a1',communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
+    createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
+  await assertFails(set(ref(db('two'),path+'alertReads/missing/two'),{readAt:serverTimestamp()}));
+  await env.withSecurityRulesDisabled(async ctx=>{
+    await set(ref(ctx.database('https://demo-comunidad-default-rtdb.firebaseio.com'),path+'alerts/a1'),
+      {...alarm,createdAt:Date.now()});
+  });
+  await assertFails(set(ref(db('one'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('foreign'),path+'alertReads/a1/foreign'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:1}));
+  await assertSucceeds(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertFails(set(ref(db('two'),path+'alertReads/a1/two'),{readAt:serverTimestamp()}));
+  await assertSucceeds(set(ref(db('one'),path+'alertReads/a1/one'),{readAt:serverTimestamp()}));
+  const reads=await assertSucceeds(get(ref(db('admin'),path+'alertReads/a1')));
+  assert.equal(reads.size,2);
 });

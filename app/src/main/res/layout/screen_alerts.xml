@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver" />
+    <TextView android:id="@+id/alerts_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Alertas comunitarias" android:textSize="20sp" />
+    <EditText android:id="@+id/mqtt_url" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textUri" android:singleLine="true" android:hint="Broker TLS: ssl://servidor:8883" />
+    <EditText android:id="@+id/mqtt_username" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="text" android:singleLine="true" android:hint="Usuario del broker" />
+    <EditText android:id="@+id/mqtt_password" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textPassword" android:singleLine="true" android:hint="Contraseña del broker (no se guarda)" />
+    <Button android:id="@+id/mqtt_connect" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Conectar MQTT mediante TLS" />
+    <Button android:id="@+id/activate_alert" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Activar alerta · solicitar ayuda" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Historial reciente · toca una alerta para leerla o gestionarla" />
+    <ListView android:id="@+id/alert_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <Button android:id="@+id/retry" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Actualizar historial" />
+</LinearLayout>

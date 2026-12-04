@@ -89,8 +89,8 @@
             "createdAt"
           ],
           "$id": {
-            ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && !data.exists() && newData.exists()",
-            ".validate": "newData.hasChildren([\"ownerUid\", \"ownerName\", \"home\", \"name\", \"priceCLP\", \"createdAt\"])",
+            ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && ((!data.exists() && newData.exists()) || (data.exists() && newData.exists() && data.child('ownerUid').val() == auth.uid && data.child('status').val() == 'available' && newData.child('status').val() == 'sold' && newData.child('ownerUid').val() == data.child('ownerUid').val() && newData.child('ownerName').val() == data.child('ownerName').val() && newData.child('home').val() == data.child('home').val() && newData.child('name').val() == data.child('name').val() && newData.child('priceCLP').val() == data.child('priceCLP').val() && newData.child('createdAt').val() == data.child('createdAt').val()))",
+            ".validate": "newData.hasChildren(['ownerUid','ownerName','home','name','priceCLP','createdAt','status'])",
             "ownerUid": {
               ".validate": "newData.val() == auth.uid"
             },
@@ -111,6 +111,62 @@
             },
             "$other": {
               ".validate": false
+            },
+            "status": {
+              ".validate": "newData.val() == 'available' || newData.val() == 'sold'"
+            }
+          }
+        },
+        "alerts": {
+          ".read": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && query.orderByChild == 'createdAt' && query.limitToLast != null && query.limitToLast <= 50",
+          ".indexOn": [
+            "createdAt"
+          ],
+          "$id": {
+            ".read": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid",
+            ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && newData.exists() && ((!data.exists() && newData.child('uid').val() == auth.uid && newData.child('id').val() == $id && newData.child('communityId').val() == $cid && newData.child('name').val() == root.child('users').child(auth.uid).child('name').val() && newData.child('home').val() == root.child('users').child(auth.uid).child('home').val() && newData.child('state').val() == 'active' && newData.child('deliveryState').val() == 'pending') || (data.exists() && data.child('uid').val() == auth.uid && newData.child('id').val() == data.child('id').val() && newData.child('communityId').val() == data.child('communityId').val() && newData.child('uid').val() == data.child('uid').val() && newData.child('name').val() == data.child('name').val() && newData.child('home').val() == data.child('home').val() && newData.child('createdAt').val() == data.child('createdAt').val() && newData.child('state').val() == data.child('state').val() && ((data.child('deliveryState').val() == 'pending' || data.child('deliveryState').val() == 'error') && (newData.child('deliveryState').val() == 'sent' || newData.child('deliveryState').val() == 'error'))) || (data.exists() && root.child('users').child(auth.uid).child('role').val() == 'admin' && newData.child('id').val() == data.child('id').val() && newData.child('communityId').val() == data.child('communityId').val() && newData.child('uid').val() == data.child('uid').val() && newData.child('name').val() == data.child('name').val() && newData.child('home').val() == data.child('home').val() && newData.child('createdAt').val() == data.child('createdAt').val() && newData.child('deliveryState').val() == data.child('deliveryState').val() && ((data.child('state').val() == 'active' && (newData.child('state').val() == 'attended' || newData.child('state').val() == 'closed')) || (data.child('state').val() == 'attended' && newData.child('state').val() == 'closed'))))",
+            ".validate": "newData.hasChildren(['id','communityId','uid','name','home','createdAt','state','deliveryState'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val() == $id && newData.val().matches(/^[-A-Za-z0-9_]{1,128}$/)"
+            },
+            "communityId": {
+              ".validate": "newData.isString() && newData.val() == $cid"
+            },
+            "uid": {
+              ".validate": "newData.isString() && newData.val().matches(/^[-A-Za-z0-9_]{1,128}$/)"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+            },
+            "home": {
+              ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9]{1,12}$/)"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber() && newData.val() == now"
+            },
+            "state": {
+              ".validate": "newData.val() == 'active' || newData.val() == 'attended' || newData.val() == 'closed'"
+            },
+            "deliveryState": {
+              ".validate": "newData.val() == 'pending' || newData.val() == 'sent' || newData.val() == 'error'"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "alertReads": {
+          "$alertId": {
+            ".read": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && root.child('communities').child($cid).child('alerts').child($alertId).exists()",
+            "$uid": {
+              ".write": "auth != null && root.child('users').child(auth.uid).child('communityId').val() == $cid && auth.uid == $uid && root.child('communities').child($cid).child('alerts').child($alertId).exists() && !data.exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['readAt'])",
+              "readAt": {
+                ".validate": "newData.isNumber() && newData.val() == now"
+              },
+              "$other": {
+                ".validate": false
+              }
             }
           }
         }
