@@ -171,6 +171,7 @@ try:
         if errors:raise RuntimeError("; ".join(errors))
     for case in ["P03","P06","P07","P08","P09","P10","P11","P12"]:
         summary["cases"][case]="PASS: coordinated Android A/B"
+    summary["cases"]["P04"]="PASS: Android neighbor direct RTDB SDK blocked announcement creation and self-assignment as admin (FCM real is separate P05)"
     summary["cases"]["P13"]="PARTIAL: Android RTDB denial; broker ACL covered separately"
     summary["cases"]["P14"]="PARTIAL: foreground and background observed; final-state checks follow"
     # After the B test finishes its Activity, use a real Android A publisher.
