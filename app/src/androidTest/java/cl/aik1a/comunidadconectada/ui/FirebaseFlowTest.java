@@ -110,6 +110,16 @@ public class FirebaseFlowTest {
         onView(withId(R.id.password)).perform(typeText(password),closeSoftKeyboard());
         onView(withId(R.id.submit)).perform(scrollTo(),click());
         waitText(R.id.identity,"Vecino UI");
+        // P01/P02: verify canonical UID, alphanumeric dwelling and default role
+        // against RTDB, rather than relying only on the rendered home screen.
+        String registeredUid=FirebaseAuth.getInstance().getUid();
+        org.junit.Assert.assertNotNull("Firebase Authentication UID",registeredUid);
+        DataSnapshot registeredProfile=Tasks.await(
+            CommunityApp.database().getReference("users").child(registeredUid).get(),
+            10,TimeUnit.SECONDS);
+        assertEquals("311A",registeredProfile.child("home").getValue(String.class));
+        assertEquals("neighbor",registeredProfile.child("role").getValue(String.class));
+        assertEquals("Vecino UI",registeredProfile.child("name").getValue(String.class));
         onView(withId(R.id.chat)).perform(click());
         onView(withId(R.id.body)).perform(typeText("Hola desde Android"),closeSoftKeyboard());
         onView(withId(R.id.send)).perform(click());waitText(R.id.status,"Enviado y confirmado");
