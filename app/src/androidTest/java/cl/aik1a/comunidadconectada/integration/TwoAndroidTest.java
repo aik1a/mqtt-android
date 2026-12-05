@@ -128,25 +128,6 @@ public class TwoAndroidTest {
             if("publish".equals(args.getString("phase"))) {
                 tap(R.id.alerts);connect();activate();shot("published-"+id);report("publish_id",id);return;
             }
-            // P04: attempt forbidden operations directly through the Android Firebase SDK.
-            // This checks RTDB rules, not merely hidden admin UI controls.
-            if(sender) {
-                String ownUid=FirebaseAuth.getInstance().getUid();
-                assertNotNull("Authenticated neighbor UID",ownUid);
-                DatabaseReference dbRoot=CommunityApp.database().getReference();
-                denied(dbRoot.child("users").child(ownUid).child("role").setValue("admin"));
-                assertEquals("neighbor",await(dbRoot.child("users").child(ownUid)
-                    .child("role").get()).getValue(String.class));
-                java.util.Map<String,Object> forged=new java.util.HashMap<>();
-                forged.put("authorUid",ownUid);
-                forged.put("authorName","Vecino Demo");
-                forged.put("title","Anuncio no autorizado");
-                forged.put("body","Un vecino no debe poder publicar avisos oficiales.");
-                forged.put("createdAt",ServerValue.TIMESTAMP);
-                denied(dbRoot.child("communities").child("comunidad01")
-                    .child("announcements").push().setValue(forged));
-                report("P04","PASS: neighbor cannot promote own role or publish announcement via Android RTDB SDK");
-            }
             tap(R.id.chat);barrier("chat-listening");
             if(sender) {fill(R.id.body,"AB-live-chat");tap(R.id.send);}
             until("live chat visible",()->text(R.id.list,"AB-live-chat"));
@@ -213,7 +194,28 @@ public class TwoAndroidTest {
             barrier("background-published");Thread.sleep(5000);
             if(!sender) {id=latest();report("P14_background_received",String.valueOf(notice(id)!=null));shot("P14-background");}
             barrier("finished");
-            report("completed","P03 P06 P07 P08 P09 P10 P11 P12 plus Android RTDB denial; P14 observation only");
+            // Validate P04 only after finishing the coordinated UI flow so that
+            // RTDB denial checks cannot perturb the initial Espresso navigation.
+            // P04: attempt forbidden operations directly through the Android Firebase SDK.
+            // This checks RTDB rules, not merely hidden admin UI controls.
+            if(sender) {
+                String ownUid=FirebaseAuth.getInstance().getUid();
+                assertNotNull("Authenticated neighbor UID",ownUid);
+                DatabaseReference dbRoot=CommunityApp.database().getReference();
+                denied(dbRoot.child("users").child(ownUid).child("role").setValue("admin"));
+                assertEquals("neighbor",await(dbRoot.child("users").child(ownUid)
+                    .child("role").get()).getValue(String.class));
+                java.util.Map<String,Object> forged=new java.util.HashMap<>();
+                forged.put("authorUid",ownUid);
+                forged.put("authorName","Vecino Demo");
+                forged.put("title","Anuncio no autorizado");
+                forged.put("body","Un vecino no debe poder publicar avisos oficiales.");
+                forged.put("createdAt",ServerValue.TIMESTAMP);
+                denied(dbRoot.child("communities").child("comunidad01")
+                    .child("announcements").push().setValue(forged));
+                report("P04","PASS: neighbor cannot promote own role or publish announcement via Android RTDB SDK");
+            }
+            report("completed","P03 P04 P06 P07 P08 P09 P10 P11 P12 plus Android RTDB denial; P14 observation only");
         } finally { activity.finishActivity(); }
     }
 }
