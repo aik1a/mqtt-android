@@ -109,6 +109,36 @@ public class FirebaseFlowTest {
             +"; rtdb_connected_seen="+sawConnected.get()+"; rtdb_disconnected_seen="+sawDisconnected.get()
             +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState());
     }
+    /**
+     * PERF-01: five real profile reads in the Firebase Emulator Suite.
+     * Snapshot only: one emulator/client, no claim of a concurrent load test.
+     * Values are numeric only; no UID, token, profile name or credentials in logs.
+     */
+    private void profileReadSample(DatabaseReference profileRef) throws Exception {
+        final int samples=5;
+        int uid=android.os.Process.myUid();
+        long rx0=android.net.TrafficStats.getUidRxBytes(uid);
+        long tx0=android.net.TrafficStats.getUidTxBytes(uid);
+        long cpu0=android.os.Process.getElapsedCpuTime();
+        long start=android.os.SystemClock.elapsedRealtimeNanos();
+        for(int i=0;i<samples;i++) {
+            DataSnapshot snap=Tasks.await(profileRef.get(),10,TimeUnit.SECONDS);
+            assertTrue("PERF-01 profile available",snap.exists());
+        }
+        long elapsedNs=android.os.SystemClock.elapsedRealtimeNanos()-start;
+        long cpuDelta=android.os.Process.getElapsedCpuTime()-cpu0;
+        long rx1=android.net.TrafficStats.getUidRxBytes(uid);
+        long tx1=android.net.TrafficStats.getUidTxBytes(uid);
+        long rx=rx0>=0 && rx1>=0 ? rx1-rx0 : -1L;
+        long tx=tx0>=0 && tx1>=0 ? tx1-tx0 : -1L;
+        int pssKb=android.os.Debug.getPss();
+        android.util.Log.i("MQ_PERF01","env=FirebaseEmulator;clients=1;operations="+samples+
+            ";total_ms="+(elapsedNs/1000000L)+
+            ";mean_ms="+String.format(java.util.Locale.ROOT,"%.2f",elapsedNs/1000000.0/samples)+
+            ";cpu_delta_ms="+cpuDelta+";pss_kb="+pssKb+
+            ";rx_bytes="+rx+";tx_bytes="+tx+
+            ";scope=local_profile_reads_not_load_test");
+    }
     private void permissionDenied(com.google.android.gms.tasks.Task<?> task) throws Exception {
         try {
             Tasks.await(task,10,TimeUnit.SECONDS);
@@ -150,6 +180,7 @@ public class FirebaseFlowTest {
         assertEquals("311A",profile.child("home").getValue(String.class));
         assertEquals("neighbor",profile.child("role").getValue(String.class));
         assertEquals("Vecino Editado",profile.child("name").getValue(String.class));
+        profileReadSample(root.child("users").child(uid));
         permissionDenied(root.child("users").child(uid).child("role").setValue("admin"));
         assertEquals("neighbor",Tasks.await(root.child("users").child(uid).child("role").get(),
             10,TimeUnit.SECONDS).getValue(String.class));
