@@ -155,6 +155,9 @@ jobs:
             adb shell input keyevent KEYCODE_WAKEUP
             adb shell wm dismiss-keyguard
             if [ "${{ matrix.api }}" = "33" ]; then adb shell am instrument -w -e notClass cl.aik1a.comunidadconectada.integration.TwoAndroidTest,cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest cl.aik1a.comunidadconectada.test/androidx.test.runner.AndroidJUnitRunner | tee app/build/permission-regression/general.txt; grep -Fq 'OK (7 tests)' app/build/permission-regression/general.txt; else ./gradlew --no-daemon connectedEmulatorDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=cl.aik1a.comunidadconectada.integration.TwoAndroidTest,cl.aik1a.comunidadconectada.mqtt.NotificationPermissionTest,cl.aik1a.comunidadconectada.mqtt.NotificationRecoveryTest --stacktrace; fi
+            # Preserve measured PERF-01 snapshot as an artifact, separate from load testing.
+            mkdir -p app/build/permission-regression
+            adb logcat -d -s MQ_PERF01:I > app/build/permission-regression/perf01-local-snapshot.log
       - name: Summarize Firebase emulator diagnostics
         if: always()
         env:
