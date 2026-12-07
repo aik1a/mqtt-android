@@ -131,7 +131,7 @@ public class FirebaseFlowTest {
         long tx1=android.net.TrafficStats.getUidTxBytes(uid);
         long rx=rx0>=0 && rx1>=0 ? rx1-rx0 : -1L;
         long tx=tx0>=0 && tx1>=0 ? tx1-tx0 : -1L;
-        int pssKb=android.os.Debug.getPss();
+        long pssKb=android.os.Debug.getPss();
         android.util.Log.i("MQ_PERF01","env=FirebaseEmulator;clients=1;operations="+samples+
             ";total_ms="+(elapsedNs/1000000L)+
             ";mean_ms="+String.format(java.util.Locale.ROOT,"%.2f",elapsedNs/1000000.0/samples)+
@@ -256,4 +256,3 @@ public class FirebaseFlowTest {
         } finally { CommunityApp.database().goOnline(); }
     }
 }
-
