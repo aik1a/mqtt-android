@@ -17,9 +17,15 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.database.ServerValue;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.concurrent.ExecutionException;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.onData;
+import static org.hamcrest.Matchers.anything;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
@@ -28,6 +34,8 @@ import cl.aik1a.comunidadconectada.R;
 import cl.aik1a.comunidadconectada.CommunityApp;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 public class FirebaseFlowTest {
     @Rule public ActivityTestRule<MainActivity> activity=new ActivityTestRule<>(MainActivity.class);
     private DatabaseReference connectionRef;
@@ -101,6 +109,15 @@ public class FirebaseFlowTest {
             +"; rtdb_connected_seen="+sawConnected.get()+"; rtdb_disconnected_seen="+sawDisconnected.get()
             +"; rtdb_connection_cancelled="+connectionCancelled.get()+"; rtdb_tcp="+rtdbTcpState());
     }
+    private void permissionDenied(com.google.android.gms.tasks.Task<?> task) throws Exception {
+        try {
+            Tasks.await(task,10,TimeUnit.SECONDS);
+            fail("Expected Firebase permission_denied");
+        } catch(ExecutionException e) {
+            assertTrue("Expected permission_denied, got: "+e.getCause(),
+                String.valueOf(e.getCause()).toLowerCase().contains("permission"));
+        }
+    }
     @Test public void registerChatProductProfileLogoutAndLogin() throws Exception {
         String email="ui"+System.nanoTime()+"@example.test", password="DemoPass123";
         onView(withId(R.id.register)).perform(click());
@@ -124,6 +141,83 @@ public class FirebaseFlowTest {
         waitText(R.id.login,"Iniciar sesión");
         onView(withId(R.id.email)).perform(typeText(email));onView(withId(R.id.password)).perform(typeText(password),closeSoftKeyboard());
         onView(withId(R.id.login)).perform(click());waitText(R.id.identity,"Vecino Editado");
+
+        // P01/P04: assertions against the real Firebase Emulator Suite, not UI-only role checks.
+        final String uid=FirebaseAuth.getInstance().getUid();
+        assertNotNull("Authenticated UID after login",uid);
+        final DatabaseReference root=CommunityApp.database().getReference();
+        DataSnapshot profile=Tasks.await(root.child("users").child(uid).get(),10,TimeUnit.SECONDS);
+        assertEquals("311A",profile.child("home").getValue(String.class));
+        assertEquals("neighbor",profile.child("role").getValue(String.class));
+        assertEquals("Vecino Editado",profile.child("name").getValue(String.class));
+        permissionDenied(root.child("users").child(uid).child("role").setValue("admin"));
+        assertEquals("neighbor",Tasks.await(root.child("users").child(uid).child("role").get(),
+            10,TimeUnit.SECONDS).getValue(String.class));
+        Map<String,Object> forged=new HashMap<>();
+        forged.put("authorUid",uid);
+        forged.put("authorName","Vecino Editado");
+        forged.put("title","Aviso falso");
+        forged.put("body","Un vecino no puede publicar anuncios oficiales.");
+        forged.put("createdAt",ServerValue.TIMESTAMP);
+        permissionDenied(root.child("communities/comunidad01/announcements")
+            .push().setValue(forged));
+
+        // P-ALM-OFF scenario A: Firebase online, MQTT deliberately NOT connected.
+        // The app must persist a single incident but MUST NOT report broker delivery.
+        DatabaseReference alerts=root.child("communities/comunidad01/alerts");
+        DataSnapshot before=Tasks.await(alerts.orderByChild("createdAt").limitToLast(50).get(),
+            10,TimeUnit.SECONDS);
+        final long initialCount=before.getChildrenCount();
+        onView(withId(R.id.alerts)).perform(click());
+        onView(withId(R.id.activate_alert)).perform(click());
+        onView(withText("Activar")).perform(click());
+        String incidentId=null;
+        long deadline=System.currentTimeMillis()+30000;
+        while(System.currentTimeMillis()<deadline) {
+            DataSnapshot snapshot=Tasks.await(alerts.orderByChild("createdAt").limitToLast(50).get(),
+                10,TimeUnit.SECONDS);
+            for(DataSnapshot candidate:snapshot.getChildren()) {
+                if(uid.equals(candidate.child("uid").getValue(String.class))
+                    && "error".equals(candidate.child("deliveryState").getValue(String.class))) {
+                    incidentId=candidate.getKey();
+                }
+            }
+            if(incidentId!=null) break;
+            Thread.sleep(200);
+        }
+        assertNotNull("P-ALM-OFF: persisted incident must record MQTT failure",incidentId);
+        DataSnapshot failed=Tasks.await(alerts.child(incidentId).get(),10,TimeUnit.SECONDS);
+        assertEquals("active",failed.child("state").getValue(String.class));
+        assertEquals("error",failed.child("deliveryState").getValue(String.class));
+        assertEquals(uid,failed.child("uid").getValue(String.class));
+        assertEquals("311A",failed.child("home").getValue(String.class));
+        assertEquals(initialCount+1,Tasks.await(alerts.orderByChild("createdAt").limitToLast(50).get(),
+            10,TimeUnit.SECONDS).getChildrenCount());
+        // Returning to the detail and attempting resend without broker MUST NOT mint another ID.
+        final String idToCheck=incidentId;
+        long uiDeadline=System.currentTimeMillis()+10000;
+        while(System.currentTimeMillis()<uiDeadline) {
+            final boolean[] ready={false};
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
+                android.widget.ListView list=activity.getActivity().findViewById(R.id.alert_list);
+                ready[0]=list!=null && list.getAdapter()!=null
+                    && list.getAdapter().getCount()>initialCount;
+            });
+            if(ready[0]) break;
+            Thread.sleep(100);
+        }
+        onData(anything()).inAdapterView(withId(R.id.alert_list)).atPosition((int)initialCount)
+            .perform(click());
+        waitText(R.id.alert_detail_text,"ID: "+idToCheck);
+        onView(withId(R.id.alert_resend)).perform(click());
+        waitText(R.id.status,"Conecta primero al broker MQTT");
+        assertEquals("error",Tasks.await(alerts.child(idToCheck).child("deliveryState").get(),
+            10,TimeUnit.SECONDS).getValue(String.class));
+        assertEquals(initialCount+1,Tasks.await(alerts.orderByChild("createdAt").limitToLast(50).get(),
+            10,TimeUnit.SECONDS).getChildrenCount());
+        onView(withId(R.id.back)).perform(click()); // alert detail -> alerts
+        onView(withId(R.id.back)).perform(click()); // alerts -> home
+
         CommunityApp.database().goOffline();
         try {
             onView(withId(R.id.logout)).perform(scrollTo(),click());waitText(R.id.login,"Iniciar sesión");
