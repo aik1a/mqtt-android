@@ -26,6 +26,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 import static org.junit.Assert.*;
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.onData;
+import static org.hamcrest.Matchers.anything;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 
@@ -137,7 +139,8 @@ public class TwoAndroidTest {
             until("product available",()->text(R.id.list,"DISPONIBLE"));
             shot("P06-available");barrier("product-available");
             if(sender) {
-                ins.runOnMainSync(()->{ListView list=activity.getActivity().findViewById(R.id.list);list.performItemClick(list.getChildAt(0),0,list.getAdapter().getItemId(0));});
+                // Espresso waits for the adapter row and performs a real UI click.
+                onData(anything()).inAdapterView(withId(R.id.list)).atPosition(0).perform(click());
                 onView(withText("Marcar vendido")).perform(click());
             }
             until("product sold live",()->text(R.id.list,"VENDIDO"));
