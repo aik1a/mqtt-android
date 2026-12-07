@@ -15,8 +15,9 @@ before(async()=>{
 });
 after(async()=>{await env?.cleanup();});
 beforeEach(async()=>{
-  await env.clearDatabase();await env.withSecurityRulesDisabled(async ctx=>{
-    await set(ref(ctx.database('https://demo-comunidad-default-rtdb.firebaseio.com'),'users'),{one:profile(),two:profile('Vecino Dos'),admin:profile('Administrador','comunidad01','admin'),foreign:profile('Ajeno','otra')});
+  await env.withSecurityRulesDisabled(async ctx=>{
+    // Reset the same emulator namespace used by db(); clearDatabase() targets projectId.
+    await set(ref(ctx.database('https://demo-comunidad-default-rtdb.firebaseio.com')),{users:{one:profile(),two:profile('Vecino Dos'),admin:profile('Administrador','comunidad01','admin'),foreign:profile('Ajeno','otra')}});
   });
 });
 test('new user may create own neighbor profile and share housing',async()=>{
