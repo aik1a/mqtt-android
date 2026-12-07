@@ -2,7 +2,7 @@ import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { ref, set, update, get, query, orderByChild, limitToLast, serverTimestamp, onValue } from 'firebase/database';
+import { ref, set, update, get, query, orderByChild, limitToLast, serverTimestamp, onValue, goOffline, goOnline } from 'firebase/database';
 let env;
 const profile = (name='Vecino Uno',communityId='comunidad01',role='neighbor') => ({name,home:'311A',communityId,role});
 const db = uid => uid ? env.authenticatedContext(uid).database('https://demo-comunidad-default-rtdb.firebaseio.com') : env.unauthenticatedContext().database('https://demo-comunidad-default-rtdb.firebaseio.com');
@@ -135,4 +135,31 @@ test('alert read receipts are per-UID, once only, and count unique residents', a
   await assertSucceeds(set(ref(db('one'),path+'alertReads/a1/one'),{readAt:serverTimestamp()}));
   const reads=await assertSucceeds(get(ref(db('admin'),path+'alertReads/a1')));
   assert.equal(reads.size,2);
+});
+
+test('P-ALM-OFF scenario B: RTDB offline write is pending, resumes once, and never claims MQTT sent',async()=>{
+  const database=db('one');
+  const id='offline-reconnect';
+  const record={id,communityId:'comunidad01',uid:'one',name:'Vecino Uno',home:'311A',
+    createdAt:serverTimestamp(),state:'active',deliveryState:'pending'};
+  goOffline(database);
+  try {
+    let acknowledged=false;
+    const write=set(ref(database,path+'alerts/'+id),record).then(()=>{acknowledged=true;});
+    await new Promise(resolve=>setTimeout(resolve,250));
+    assert.equal(acknowledged,false,'No false server acknowledgement while RTDB is offline');
+    goOnline(database);
+    await assertSucceeds(write);
+    const stored=await assertSucceeds(get(ref(database,path+'alerts/'+id)));
+    assert.equal(stored.child('id').val(),id);
+    assert.equal(stored.child('deliveryState').val(),'pending',
+      'RTDB reconnect cannot imply MQTT transport success');
+    // Record the missing MQTT transport as an explicit error, using this same incident ID.
+    await assertSucceeds(update(ref(database,path+'alerts/'+id),{deliveryState:'error'}));
+    const records=await assertSucceeds(get(feed('one','alerts')));
+    assert.equal(records.size,1,'Offline retries must not create duplicate incident records');
+    assert.equal(records.child(id+'/deliveryState').val(),'error');
+  } finally {
+    goOnline(database);
+  }
 });
