@@ -2,7 +2,10 @@ import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeApp, deleteApp } from 'firebase-admin/app';
 import { getDatabase } from 'firebase-admin/database';
-import { dispatchAnnouncement } from '../../dispatch.js';
+import { dispatchAnnouncement as dispatchToTestRecipients } from '../../dispatch.js';
+const dispatchAnnouncement = args => dispatchToTestRecipients({ ...args,
+  allowedRecipientUids: new Set(['administrator', 'neighbor', 'foreign'])
+});
 
 // This test exercises real Emulator Suite RTDB reads + sender decisions with
 // an injectable FCM gateway. It does not claim delivery by Google's FCM network.

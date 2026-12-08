@@ -3,7 +3,9 @@ import { getDatabase } from 'firebase-admin/database';
 import { getMessaging } from 'firebase-admin/messaging';
 import { readFile, writeFile, rename, mkdir, rmdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { dispatchAnnouncement } from './dispatch.js';
+import { dispatchAnnouncement, parseTestRecipientUids } from './dispatch.js';
+
+const allowedRecipientUids = parseTestRecipientUids(process.env.FCM_TEST_RECIPIENT_UIDS);
 
 const databaseURL = process.env.FIREBASE_DATABASE_URL;
 if (!databaseURL || !/^https:\/\/[^/]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(databaseURL))
@@ -28,7 +30,7 @@ let stopping = false;
 async function processAnnouncement(cid, id, value) {
   const result = await dispatchAnnouncement({
     db, send: message => getMessaging().send(message),
-    cid, id, value, state, persist
+    cid, id, value, state, persist, allowedRecipientUids
   });
   if (result.uncertain > 0)
     console.error('FCM outcomes uncertain:', result.uncertain,
