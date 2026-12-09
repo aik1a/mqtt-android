@@ -4,7 +4,7 @@
 
 ## 1. Preparación Windows SIN Docker
 
-Usar la rama feat/chat-autonomous-20261201. Se requiere Node 20+, JDK 17, Android Studio y Eclipse Mosquitto instalado directamente en Windows.
+Usar la rama `main` (versión consolidada). Se requiere Node 20+, JDK 17, Android Studio y Eclipse Mosquitto instalado directamente en Windows.
 
 Primera instalación (PowerShell):
 
@@ -105,7 +105,7 @@ Este flujo no despliega, modifica ni factura el proyecto real.
        $env:FIREBASE_DATABASE_URL="https://TU-INSTANCIA.firebasedatabase.app"
        npm run verify:production
 
-   Si hay FCM_TEST_TOKEN, se usa únicamente validateOnly: no genera una notificación real. El envío real exige el proceso npm start, Android con Google Play Services y una publicación nueva del administrador.
+   Si hay FCM_TEST_TOKEN, se usa únicamente validateOnly: no genera una notificación real. El envío real exige Android con Google Play Services, una publicación nueva del administrador y el emisor local. Para este último, configurar adicionalmente `$env:FCM_TEST_RECIPIENT_UIDS="UID_VECINO_DE_PRUEBA"` con el UID real de la cuenta ficticia autorizada (o varios UID separados por comas) y ejecutar `npm start` desde `backend`. Sin esa lista explícita el emisor no arranca.
 4. Publicar reglas de Firebase exclusivamente después de revisar su efecto sobre datos existentes; nunca enviar service-account ni tokens por chat.
 
 ## 6. Qué certifica cada prueba
@@ -114,8 +114,8 @@ Este flujo no despliega, modifica ni factura el proyecto real.
 |---|---|---|
 | 18 casos RTDB + 6 tests Node | reglas, perfiles, dispatcher con gateway FCM simulado | entrega FCM real |
 | 6 casos TLS/ACL Mosquitto CI | dos clientes sintéticos con TLS, QoS1 y permisos | dos Android reales |
-| Prueba instrumental Android | flujo visible en emulador, cuando apruebe | FCM productivo |
+| Prueba instrumental Android | flujo visible en emulador; API 30 y 33 aprobadas en la CI del 7 de diciembre | FCM productivo |
 | Demo 2 emuladores | funcionamiento conjunto del cliente Android + broker local | notificaciones tras force-stop |
-| Capturas real Firebase | entrega FCM en dispositivo, cuando se haga | compatibilidad con todos los Android |
+| Capturas real Firebase | entrega FCM en el dispositivo y las condiciones de la prueba | compatibilidad con todos los Android |
 
 **Cierre académico:** completar los 14 casos obligatorios, las pruebas de usabilidad con tres participantes reales y la auditoría final; no declarar aprobadas pruebas que no se ejecutaron.

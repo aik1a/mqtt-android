@@ -44,8 +44,11 @@ cd backend
 npm ci
 export GOOGLE_APPLICATION_CREDENTIALS=/ruta/privada/service-account.json
 export FIREBASE_DATABASE_URL=https://TU-INSTANCIA.firebasedatabase.app
+export FCM_TEST_RECIPIENT_UIDS=UID_VECINO_DE_PRUEBA
 npm start
 ```
+
+`FCM_TEST_RECIPIENT_UIDS` es obligatorio: reemplazar el marcador por el UID real de la cuenta ficticia autorizada, o una lista explícita separada por comas. Sin una lista válida el emisor no arranca; no se permiten comodines. Solo usar cuentas de prueba autorizadas. En PowerShell se configura con `$env:FCM_TEST_RECIPIENT_UIDS="UID_VECINO_DE_PRUEBA"`.
 
 La URL debe ser la de tu instancia RTDB (puede terminar en `firebaseio.com` según región). Las credenciales requieren acceso administrativo a esa instancia y envío FCM. Mantener el proceso abierto durante la demostración; no ofrece envío cuando el equipo está apagado.
 
@@ -57,16 +60,16 @@ Los tokens son privados por UID/instalación. El cierre de sesión local no espe
 
 ## Datos y permisos
 
-`users/UID` contiene nombre, vivienda, comunidad y rol. Solo el dueño lee ese perfil; puede cambiar su nombre. Vivienda, comunidad y rol quedan inmutables desde el cliente. Chat, productos y anuncios guardan identidad y fecha de servidor. Los anuncios y publicaciones son inmutables en esta versión. Las reglas validan autoría, campos y membresía, y deniegan por defecto las demás rutas.
+`users/UID` contiene nombre, vivienda, comunidad y rol. Solo el dueño lee ese perfil; puede cambiar su nombre. Vivienda, comunidad y rol quedan inmutables desde el cliente. Chat, productos y anuncios guardan identidad y fecha de servidor. Los mensajes y anuncios son inmutables. El propietario de un producto puede cambiar su estado de disponible a vendido. Las reglas validan autoría, campos y membresía, y deniegan por defecto las demás rutas.
 
 Las listas consultan los últimos 50 registros mediante `orderByChild('createdAt').limitToLast(50)`; las reglas rechazan lecturas de listas sin ese límite. Un anuncio concreto permite lectura a miembros para abrir notificaciones. Al cerrar una pantalla se retira su listener. Un envío pendiente conserva su operación mientras el proceso sigue vivo y no puede enviarse otra vez desde la misma cuenta/canal hasta completarse. Las pruebas Node con Emulator Suite verifican permisos directamente, fuera de la interfaz.
 
 ## Extensión de alertas, productos e integración CI
 
-La rama de trabajo del PR #1 incluye un cliente MQTT con TLS/QoS1, registro de incidentes RTDB, confirmaciones de lectura por UID y cambio de disponibilidad de productos. **El broker real, su política ACL y las pruebas interdispositivo siguen siendo requisitos de puesta en marcha; que el proyecto compile no prueba recepción MQTT o FCM real.**
+La rama `main` consolida el cliente MQTT con TLS/QoS 1, registro de incidentes RTDB, confirmaciones de lectura por UID y cambio de disponibilidad de productos. La [CI completa del 7 de diciembre](https://github.com/aik1a/mqtt-android/actions/runs/47908440027) aprobó los seis trabajos de verificación sobre `3e99da8`. La versión de código de entrega `ef68751` añade el filtro obligatorio de destinatarios FCM; el PR #10 registra tres pruebas focalizadas aprobadas, sin repetir la CI completa. El funcionamiento MQTT entre dos Android se verificó en laboratorio local; para una instalación externa se requiere un broker autorizado y su configuración TLS/ACL. No confundir la prueba local con un despliegue permanente.
 
 - [Contrato MQTT, configuración del broker y pruebas P07–P14](docs/MQTT_BROKER_Y_PRUEBAS.md).
-- [Estado auditado, evidencia CI y condiciones pendientes](docs/ESTADO_AUDITORIA_2026-12-01.md).
+- [Registro histórico de auditoría del 1 de diciembre](docs/ESTADO_AUDITORIA_2026-12-01.md).
 - [Verificación GitHub Actions](.github/workflows/verify.yml): Gradle, lint, tests Node y reglas Firebase.
 
 Para producción, además de `google-services.json` y el backend de FCM ya explicados, configurar un broker accesible por `ssl://HOST:8883` con certificado de confianza y credenciales individuales por usuario, publicando solo en su UID y suscribiéndose a alertas de su comunidad. El campo de contraseña de MQTT es temporal y no se almacena. El servicio MQTT corre asociado a la actividad: Android en segundo plano o cerrado puede suspenderlo; **no se garantiza avisar a todos en cualquier estado**.
